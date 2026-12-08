@@ -1,0 +1,89 @@
+# Publica opentepache-site de cada tag vX.Y.Z (specs/011-site-app de debfactory,
+# research D6). La PC solo instala binarios atestados por este workflow:
+#   gh attestation verify opentepache-site-linux-amd64 --repo opentepache/site \
+#     --signer-workflow opentepache/site/.github/workflows/release.yml
+# Cualquiera puede reproducir el binario: Go de go.mod, CGO_ENABLED=0,
+# -trimpath y la versión en -ldflags.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Prueba, compila y atesta, sin escritura del repositorio.
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: pruebas
+        run: go test ./...
+      # Fuera del checkout: un archivo nuevo en el árbol haría que go build
+      # grabe vcs.modified=true y el binario ya no sería reproducible.
+      - name: compilar
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          out="$RUNNER_TEMP/out"
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath \
+            -ldflags "-X opentepache-site/internal/version.Version=$version" \
+            -o "$out/opentepache-site-linux-amd64" ./cmd/opentepache-site
+          test -z "$(git status --porcelain)"
+          go version -m "$out/opentepache-site-linux-amd64" | grep -qx '.build.vcs.modified=false'
+          test "$("$out/opentepache-site-linux-amd64" version)" = "$version"
+          cd "$out" && sha256sum opentepache-site-linux-* > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/out/opentepache-site-linux-amd64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/out
+          retention-days: 1
+          if-no-files-found: error
+
+  # Solo publica lo atestado; no ejecuta código del repositorio.
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: out
+      - name: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        # Un release publicado no se reemplaza: la PC puede haberlo
+        # verificado e instalado.
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG ya existe; no se reemplaza"
+            exit 0
+          fi
+          gh release create "$TAG" out/opentepache-site-linux-amd64 out/SHA256SUMS \
+            --verify-tag --title "opentepache-site ${TAG#v}" \
+            --notes "Binario de opentepache-site ${TAG#v} (linux amd64), compilado y atestado por release.yml. Instalación en la PC de publicación: just site-install ${TAG#v} (debfactory). Verificación: gh attestation verify opentepache-site-linux-amd64 --repo $GH_REPO --signer-workflow $GH_REPO/.github/workflows/release.yml"
