@@ -28,8 +28,3 @@ site: bin
 # Sirve dist/site en http://127.0.0.1:8080.
 site-serve: site
     bin/opentepache-site serve --dir dist/site
-
-# Prueba de paridad con el generador de debfactory (SC-004): compila debfactory
-# en el commit de testdata/parity/debfactory.version (necesita red y git).
-parity:
-    go test -tags parity -run TestParity -count=1 ./internal/render/
