@@ -55,7 +55,7 @@ func TestUnknownField(t *testing.T) {
 // TestReservedNames (T013): un paquete con nombre de ruta del sitio o no
 // válido como ruta se rechaza.
 func TestReservedNames(t *testing.T) {
-	for _, name := range []string{"assets", "es", "", "a/b", ".."} {
+	for _, name := range []string{"assets", "es", "guide", "", "a/b", ".."} {
 		data := `{"schema": 1, "url": "https://x", "packages": [{"name": "` + name + `"}]}`
 		if _, err := Parse([]byte(data)); err == nil || !strings.Contains(err.Error(), "paquete") {
 			t.Errorf("%q: err = %v", name, err)

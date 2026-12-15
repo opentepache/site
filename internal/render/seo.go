@@ -22,11 +22,13 @@ func homeSEO(m *model.Model, t Strings, lang string) (title, desc string, ld tem
 	desc = t["seo_home_desc"]
 	site := map[string]any{
 		"@type":               "WebSite",
+		"@id":                 siteID(m, lang),
 		"name":                m.Name,
 		"url":                 m.URL + langRoot(lang),
 		"inLanguage":          lang,
 		"description":         desc,
 		"isAccessibleForFree": true,
+		"publisher":           map[string]any{"@id": orgID(m)},
 	}
 	// El catálogo: cada paquete con su página, para que buscadores y agentes
 	// lo encuentren sin recorrer la tabla.
@@ -36,8 +38,39 @@ func homeSEO(m *model.Model, t Strings, lang string) (title, desc string, ld tem
 			"url": m.URL + langRoot(lang) + "packages/" + p.Name + "/"})
 	}
 	list := map[string]any{"@type": "ItemList", "name": t["packages_title"], "numberOfItems": len(items), "itemListElement": items}
-	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{site, list}})
+	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), site, list}})
 	return title, desc, ld
+}
+
+// orgID y siteID son los @id del repositorio como organización y del sitio
+// en un idioma: las demás páginas los citan sin repetirlos enteros.
+func orgID(m *model.Model) string               { return m.URL + "/#organization" }
+func siteID(m *model.Model, lang string) string { return m.URL + langRoot(lang) + "#website" }
+
+// org es OpenTepache como Organization: quien empaqueta y publica (el
+// publisher de cada página), con su logo y su repositorio en GitHub.
+func org(m *model.Model) map[string]any {
+	o := map[string]any{
+		"@type": "Organization",
+		"@id":   orgID(m),
+		"name":  m.Name,
+		"url":   m.URL + "/",
+		"logo":  m.URL + "/apple-touch-icon.png",
+	}
+	if m.Source != "" {
+		o["sameAs"] = []string{m.Source}
+	}
+	return o
+}
+
+// crumbs es la BreadcrumbList de una página: la portada y luego cada nivel
+// (nombre y URL absoluta).
+func crumbs(m *model.Model, lang string, levels ...[2]string) map[string]any {
+	items := []map[string]any{{"@type": "ListItem", "position": 1, "name": m.Name, "item": m.URL + langRoot(lang)}}
+	for i, l := range levels {
+		items = append(items, map[string]any{"@type": "ListItem", "position": i + 2, "name": l[0], "item": l[1]})
+	}
+	return map[string]any{"@type": "BreadcrumbList", "itemListElement": items}
 }
 
 // packageSEO devuelve el título, la meta descripción y el JSON-LD de la
@@ -82,6 +115,11 @@ func packageSEO(m *model.Model, p *model.Package, t Strings, lang string) (title
 		"description":         summary,
 		"offers":              map[string]any{"@type": "Offer", "price": "0", "priceCurrency": "USD"},
 		"isAccessibleForFree": true,
+		// Se instala con apt, no con un archivo suelto: installUrl lleva a la
+		// orden de instalación (no hay downloadUrl de un .deb: cada suite y
+		// arquitectura tiene el suyo en pool/).
+		"installUrl": m.URL + langRoot(lang) + "packages/" + p.Name + "/#h-synopsis",
+		"publisher":  map[string]any{"@id": orgID(m)},
 	}
 	if p.License != "" {
 		app["license"] = "https://spdx.org/licenses/" + p.License
@@ -89,14 +127,62 @@ func packageSEO(m *model.Model, p *model.Package, t Strings, lang string) (title
 	if p.Homepage != "" {
 		app["sameAs"] = p.Homepage
 	}
-	crumbs := map[string]any{
-		"@type": "BreadcrumbList",
-		"itemListElement": []map[string]any{
-			{"@type": "ListItem", "position": 1, "name": m.Name, "item": m.URL + langRoot(lang)},
-			{"@type": "ListItem", "position": 2, "name": p.Name, "item": app["url"]},
+	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), app,
+		crumbs(m, lang, [2]string{p.Name, app["url"].(string)})}})
+	return title, desc, ld
+}
+
+// provenanceSEO devuelve la meta descripción y el JSON-LD de la página de
+// procedencia de una versión: un WebPage sobre esa versión del programa y la
+// BreadcrumbList hasta ella.
+func provenanceSEO(m *model.Model, p *model.Package, v *model.Version, t Strings, lang, title string) (desc string, ld template.JS) {
+	desc = fmt.Sprintf(t["prov_desc"], p.Name, v.Upstream, v.Version, v.Published)
+	pkgURL := m.URL + langRoot(lang) + "packages/" + p.Name + "/"
+	url := pkgURL + v.Version + "/"
+	pg := map[string]any{
+		"@type":         "WebPage",
+		"name":          title,
+		"url":           url,
+		"inLanguage":    lang,
+		"description":   desc,
+		"datePublished": v.Published,
+		"isPartOf":      map[string]any{"@id": siteID(m, lang)},
+		"publisher":     map[string]any{"@id": orgID(m)},
+		"about": map[string]any{
+			"@type":           "SoftwareApplication",
+			"name":            p.Name,
+			"softwareVersion": v.Upstream,
+			"url":             pkgURL,
 		},
 	}
-	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{app, crumbs}})
+	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), pg,
+		crumbs(m, lang, [2]string{p.Name, pkgURL}, [2]string{v.Version, url})}})
+	return desc, ld
+}
+
+// guideSEO devuelve el título, la meta descripción y el JSON-LD de la guía:
+// un HowTo con sus pasos (cada uno con su ancla) y la BreadcrumbList.
+func guideSEO(m *model.Model, t Strings, lang string) (title, desc string, ld template.JS) {
+	title = fmt.Sprintf(t["guide_seo_title"], m.Name)
+	desc = t["guide_seo_desc"]
+	url := m.URL + langRoot(lang) + GuidePath
+	var steps []map[string]any
+	for i, s := range GuideSteps {
+		steps = append(steps, map[string]any{"@type": "HowToStep", "position": i + 1, "name": t["guide_"+s+"_title"],
+			"url": url + "#" + s})
+	}
+	howto := map[string]any{
+		"@type":       "HowTo",
+		"name":        t["guide_title"],
+		"url":         url,
+		"inLanguage":  lang,
+		"description": desc,
+		"step":        steps,
+		"isPartOf":    map[string]any{"@id": siteID(m, lang)},
+		"publisher":   map[string]any{"@id": orgID(m)},
+	}
+	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), howto,
+		crumbs(m, lang, [2]string{t["guide_crumb"], url})}})
 	return title, desc, ld
 }
 
@@ -187,8 +273,14 @@ func sitemap(m *model.Model) []byte {
 		}
 	}
 	entry("", m.Updated)
+	entry(GuidePath, m.Updated)
 	for _, p := range m.Packages {
 		entry("packages/"+p.Name+"/", p.Versions[0].Published)
+		for _, v := range p.Versions {
+			if len(v.ProvenanceFile) > 0 {
+				entry("packages/"+p.Name+"/"+v.Version+"/", v.Published)
+			}
+		}
 	}
 	b.WriteString("</urlset>\n")
 	return b.Bytes()
@@ -214,6 +306,7 @@ func llms(m *model.Model, t Strings) []byte {
 		"install-tested on every supported release before it is signed and published.\n\n",
 		strings.Join(m.Repo.Architectures, " and "))
 	w("- Website: %s/ (English) and %s/es/ (Spanish), with a page per package.\n", m.URL, m.URL)
+	w("- Step-by-step guide (add, install, upgrade, downgrade, source, remove, troubleshooting): %s/%s\n", m.URL, GuidePath)
 	for _, f := range m.Repo.Keyring.Fingerprints {
 		w("- Signing key (master key) fingerprint: `%s`\n", f)
 	}

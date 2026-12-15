@@ -238,7 +238,7 @@ func TestSEO(t *testing.T) {
 	if err := xml.Unmarshal([]byte(read(t, out, "sitemap.xml")), &sm); err != nil {
 		t.Fatal(err)
 	}
-	if len(sm.URLs) != 2*(1+len(m.Packages)) {
+	if len(sm.URLs) != 2*(2+len(m.Packages)) { // portada, guía y paquetes
 		t.Errorf("sitemap con %d URL", len(sm.URLs))
 	}
 	locs := map[string]string{}
@@ -374,7 +374,7 @@ func TestLanguages(t *testing.T) {
 			en = append(en, n)
 		}
 	}
-	if strings.Join(en, ",") != strings.Join(es, ",") || len(en) != 1+len(m.Packages) {
+	if strings.Join(en, ",") != strings.Join(es, ",") || len(en) != 2+len(m.Packages) {
 		t.Fatalf("páginas en = %v, es = %v", en, es)
 	}
 	data2 := regexp.MustCompile(`<code[^>]*>[^<]*</code>|<time[^>]*>[^<]*</time>|<td class="ver">[^<]*</td>`)

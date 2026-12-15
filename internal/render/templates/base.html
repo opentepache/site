@@ -8,8 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#12161c">
 <meta name="generator" content="{{.Gen}}">
-{{if .NoIndex}}<meta name="robots" content="noindex, follow">
-{{end}}<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="{{.Icon}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="{{.M.URL}}{{.Self}}">
@@ -26,6 +25,7 @@
 <meta property="og:image" content="{{.OG}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{t .T "og_image_alt"}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{{.CSS}}">
 <script src="{{.JS}}"></script>
@@ -38,6 +38,7 @@
 <a class="brand" href="{{.Home}}"><span class="tag" aria-hidden="true">[ot]</span><span>{{.M.Name}}</span><span class="path" aria-hidden="true">/apt</span></a>
 <nav class="nav" aria-label="{{t .T "nav_label"}}">
 <a href="{{.Home}}#add">{{t .T "nav_install"}}</a>
+<a href="{{.Home}}{{guidePath}}">{{t .T "nav_guide"}}</a>
 <a href="{{.Home}}#packages">{{t .T "nav_packages"}}</a>
 <a href="{{.Home}}#key">{{t .T "nav_key"}}</a>
 {{if .M.Source}}<a href="{{.M.Source}}">{{t .T "nav_source"}}</a>{{end}}

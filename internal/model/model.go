@@ -197,10 +197,10 @@ type OwnCmd struct {
 const Schema = 1
 
 // ReservedNames son nombres de paquete que chocan con rutas de primer nivel
-// del sitio (assets/, es/). Es la copia de manifest.ReservedNames de
+// del sitio (assets/, es/, guide/). Es la copia de manifest.ReservedNames de
 // debfactory: si cambia en un repositorio, cambia en el otro en el mismo ciclo
 // (contracts/site-data.md).
-var ReservedNames = []string{"assets", "es"}
+var ReservedNames = []string{"assets", "es", "guide"}
 
 // SchemaError es un site.json con un schema que esta versión no entiende
 // (código de salida 5, contracts/cli.md).

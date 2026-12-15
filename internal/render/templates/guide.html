@@ -1,0 +1,136 @@
+{{define "content"}}{{$ex := examplePkg .M}}{{$src := fromSource .M}}
+<div class="wrap">
+<nav class="crumbs" aria-label="{{t .T "breadcrumb"}}"><ol><li><a href="{{.Home}}">{{.M.Name}}</a></li><li aria-current="page">{{t .T "guide_crumb"}}</li></ol></nav>
+<article class="guide">
+<h1>{{t .T "guide_title"}}</h1>
+<p class="lede">{{t .T "guide_intro"}}</p>
+<nav class="toc" aria-label="{{t .T "guide_toc"}}"><ol>{{range guideSteps}}
+<li><a href="#{{.}}">{{t $.T (key "guide_" . "_title")}}</a></li>{{end}}
+</ol></nav>
+
+<section class="section" id="suite" aria-labelledby="h-suite">
+<h2 id="h-suite">{{t .T "guide_suite_title"}}</h2>
+<p>{{t .T "guide_suite_body"}}</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="h-suite">
+<table>
+<thead><tr><th scope="col">{{t .T "col_distro"}}</th><th scope="col">{{t .T "guide_col_suite"}}</th></tr></thead>
+<tbody>{{range .M.Repo.Suites}}
+<tr><th scope="row">{{.Label}}</th><td><code>{{.Name}}</code></td></tr>{{end}}
+</tbody>
+</table>
+</div>
+<div class="block">
+<div class="panel-head"><p>{{t .T "guide_suite_check"}}</p><button class="copy" type="button" hidden data-copy="cmd-osrel" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_suite_title"}}"><code id="cmd-osrel">. /etc/os-release &amp;&amp; echo &#34;$ID $VERSION_CODENAME&#34;</code></pre>
+</div>
+<p class="hint">{{t .T "guide_suite_note"}}</p>
+</section>
+
+<section class="section" id="add" aria-labelledby="h-gadd">
+<h2 id="h-gadd">{{t .T "guide_add_title"}}</h2>
+<p>{{t .T "guide_add_body"}}</p>
+<div class="block">
+<div class="panel-head"><p>{{t .T "detect_note"}}</p><button class="copy" type="button" hidden data-copy="cmd-add" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_add_title"}}"><code id="cmd-add">{{.M.Commands.Detect.Script}}</code></pre>
+</div>
+<p class="hint">{{t .T "guide_add_note"}} <a href="{{.Home}}#add">{{t .T "add_title"}}</a>.</p>
+</section>
+
+<section class="section" id="key" aria-labelledby="h-gkey">
+<h2 id="h-gkey">{{t .T "guide_key_title"}}</h2>
+<p>{{t .T "verify_intro"}}</p>
+<dl class="fpr">{{range .M.Repo.Keyring.Fingerprints}}
+<dt>{{t $.T "fingerprint_label"}}</dt>
+<dd><code>{{.}}</code></dd>{{end}}
+</dl>
+<div class="block">
+<div class="panel-head"><p>gpg</p><button class="copy" type="button" hidden data-copy="cmd-verify" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_key_title"}}"><code id="cmd-verify">{{.M.Commands.Verify.Script}}</code></pre>
+</div>
+<p class="hint">{{t .T "verify_note"}}</p>
+</section>
+
+<section class="section" id="install" aria-labelledby="h-ginstall">
+<h2 id="h-ginstall">{{t .T "guide_install_title"}}</h2>
+<p>{{t .T "guide_install_body"}}</p>
+<div class="block">
+<div class="panel-head"><p>apt</p><button class="copy" type="button" hidden data-copy="cmd-install" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_install_title"}}"><code id="cmd-install">sudo apt-get install {{$ex}}</code></pre>
+</div>
+<p class="hint">{{t .T "guide_install_note"}} <a href="{{.Home}}#packages">{{t .T "packages_title"}}</a>.</p>
+</section>
+
+<section class="section" id="own" aria-labelledby="h-gown">
+<h2 id="h-gown">{{t .T "guide_own_title"}}</h2>
+<p>{{t .T "guide_own_body"}}</p>
+<div class="block">
+<div class="panel-head"><p>{{t .T "guide_own_example"}}</p><button class="copy" type="button" hidden data-copy="cmd-own" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_own_title"}}"><code id="cmd-own">{{with .M.Repo.Suites}}{{$s := index . 0}}sudo apt-get install -t {{$s.Name}}-{{$.M.Repo.OwnSuffix}} {{$ex}}{{end}}</code></pre>
+</div>
+<p class="hint">{{t .T "pkg_own_which"}} <code>grep Suites: {{sourcesFile}}</code></p>
+<p class="hint">{{t .T "pkg_own_why"}}</p>
+</section>
+
+<section class="section" id="upgrade" aria-labelledby="h-gupgrade">
+<h2 id="h-gupgrade">{{t .T "guide_upgrade_title"}}</h2>
+<p>{{t .T "guide_upgrade_body"}}</p>
+<div class="block">
+<div class="panel-head"><p>apt</p><button class="copy" type="button" hidden data-copy="cmd-upgrade" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_upgrade_title"}}"><code id="cmd-upgrade">sudo apt-get update
+sudo apt-get upgrade</code></pre>
+</div>
+</section>
+
+<section class="section" id="downgrade" aria-labelledby="h-gdowngrade">
+<h2 id="h-gdowngrade">{{t .T "guide_downgrade_title"}}</h2>
+<p>{{t .T "guide_downgrade_body"}}</p>
+<div class="block">
+<div class="panel-head"><p>apt</p><button class="copy" type="button" hidden data-copy="cmd-downgrade" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_downgrade_title"}}"><code id="cmd-downgrade">apt-cache policy {{$ex}}
+sudo apt-get install --allow-downgrades {{$ex}}=VERSION</code></pre>
+</div>
+<p>{{t .T "guide_downgrade_hold"}}</p>
+<div class="block">
+<div class="panel-head"><p>apt-mark</p><button class="copy" type="button" hidden data-copy="cmd-hold" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="apt-mark"><code id="cmd-hold">sudo apt-mark hold {{$ex}}
+sudo apt-mark unhold {{$ex}}</code></pre>
+</div>
+</section>
+
+<section class="section" id="source" aria-labelledby="h-gsource">
+<h2 id="h-gsource">{{t .T "guide_source_title"}}</h2>
+<p>{{t .T "guide_source_body"}}</p>
+{{if $src}}<div class="block">
+<div class="panel-head"><p>{{sourcesFile}}</p><button class="copy" type="button" hidden data-copy="cmd-debsrc" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_source_title"}}"><code id="cmd-debsrc">sudo sed -i 's/^Types: deb$/Types: deb deb-src/' {{sourcesFile}}
+sudo apt-get update
+apt-get source {{index $src 0}}</code></pre>
+</div>
+<p class="hint">{{t .T "guide_source_list"}} {{range $i, $n := $src}}{{if $i}}, {{end}}<a href="{{$.Home}}packages/{{$n}}/">{{$n}}</a>{{end}}.</p>{{end}}
+</section>
+
+<section class="section" id="remove" aria-labelledby="h-gremove">
+<h2 id="h-gremove">{{t .T "guide_remove_title"}}</h2>
+<p>{{t .T "remove_intro"}}</p>
+<div class="block">
+<div class="panel-head"><p>apt</p><button class="copy" type="button" hidden data-copy="cmd-remove" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "guide_remove_title"}}"><code id="cmd-remove">{{.M.Commands.Remove.Script}}</code></pre>
+</div>
+</section>
+
+<section class="section" id="trouble" aria-labelledby="h-gtrouble">
+<h2 id="h-gtrouble">{{t .T "guide_trouble_title"}}</h2>
+<dl class="trouble">
+<dt>{{t .T "guide_trouble_expired"}}</dt>
+<dd>{{t .T "guide_trouble_expired_fix"}}{{if .M.Source}} <a href="{{.M.Source}}/issues">{{t .T "guide_trouble_issue"}}</a>.{{end}}</dd>
+<dt>{{t .T "guide_trouble_key"}}</dt>
+<dd>{{t .T "guide_trouble_key_fix"}}</dd>
+<dt>{{t .T "guide_trouble_missing"}}</dt>
+<dd>{{t .T "guide_trouble_missing_fix"}}</dd>
+<dt>{{t .T "guide_trouble_distro"}}</dt>
+<dd>{{t .T "guide_trouble_distro_fix"}}</dd>
+</dl>
+</section>
+</article>
+</div>
+{{end}}
