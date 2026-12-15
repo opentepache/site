@@ -1,0 +1,32 @@
+{{/* Piezas del catálogo que comparten la portada, /packages/ y las páginas de
+categoría (specs/015-site-catalog de debfactory, research D4 y D5). */}}
+
+{{define "search"}}<form class="search" role="search" hidden action="" data-count="{{t .T "search_count"}}" data-one="{{t .T "search_one"}}" data-none="{{t .T "search_none"}}" data-cats="{{catIndex .}}">
+<label for="q">{{t .T "search_label"}}</label>
+<input id="q" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="{{t .T "search_placeholder"}}">
+</form>
+<p class="hint search-count" aria-live="polite"></p>
+<p class="hint search-none" hidden>{{t .T "search_none"}}{{if .M.Source}} <a href="{{.M.Source}}/issues/new?template=solicitar-paquete.yml">{{t .T "request_link"}}</a>.{{end}}</p>
+{{end}}
+
+{{/* Cats: la fila del catálogo muestra las categorías en lugar de la
+disponibilidad, que está en la portada y en la página del paquete; Rel es la
+ruta de las categorías relativa a la página. */}}
+{{define "pkgtable"}}{{$pg := .Page}}<div class="scroll" tabindex="0" role="region" aria-label="{{t $pg.T "packages_title"}}">
+<table class="pkgs{{if .Cats}} cat{{end}}">
+<thead><tr><th scope="col">{{t $pg.T "col_package"}}</th><th scope="col">{{t $pg.T "col_version"}}</th>{{if not .Cats}}<th scope="col">{{t $pg.T "col_available"}}</th>{{end}}</tr></thead>
+<tbody>{{range .Pkgs}}{{$v := index .Versions 0}}{{$s := summary . $pg.Lang}}
+<tr data-q="{{searchText .}}"><th scope="row"><a href="{{$pg.Home}}packages/{{.Name}}/">{{.Name}}</a>{{if $s.Text}} <span class="summary"{{if $s.Lang}} lang="{{$s.Lang}}"{{end}}>{{$s.Text}}</span>{{end}}{{if $.Cats}}{{with .Categories}}<span class="cats">{{range .}} <a href="{{$.Rel}}{{.}}/">{{catName $pg.T .}}</a>{{end}}</span>{{end}}{{end}}</th><td class="ver">{{$v.Upstream}}</td>{{if not $.Cats}}<td>{{$v.Available}}{{if $v.Missing}}<span class="except">{{tf $pg.T "not_on" $v.Missing}}</span>{{end}}</td>{{end}}</tr>{{end}}
+</tbody>
+</table>
+</div>
+{{end}}
+{{/* catindex: las categorías con paquetes y cuántos tiene cada una
+   (specs/015-site-catalog de debfactory, US2). En una página de categoría,
+   la actual va marcada y sin enlace. */}}
+{{define "catindex"}}{{with .M.CategoryIDs}}<nav class="catindex" aria-labelledby="h-cats">
+<h2 id="h-cats">{{if $.Cat}}{{t $.T "cat_others"}}{{else}}{{t $.T "categories_title"}}{{end}}</h2>
+<ul>{{range .}}
+<li>{{if eq . $.Cat}}<span aria-current="page">{{catName $.T .}}</span>{{else}}<a href="{{$.Home}}packages/category/{{.}}/">{{catName $.T .}}</a>{{end}} <span class="when">{{len ($.M.CategoryPackages .)}}</span></li>{{end}}
+</ul>
+</nav>{{end}}{{end}}

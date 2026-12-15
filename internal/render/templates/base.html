@@ -39,7 +39,7 @@
 <nav class="nav" aria-label="{{t .T "nav_label"}}">
 <a href="{{.Home}}#add">{{t .T "nav_install"}}</a>
 <a href="{{.Home}}{{guidePath}}">{{t .T "nav_guide"}}</a>
-<a href="{{.Home}}#packages">{{t .T "nav_packages"}}</a>
+<a href="{{.Home}}packages/">{{t .T "nav_packages"}}</a>
 <a href="{{.Home}}#key">{{t .T "nav_key"}}</a>
 {{if .M.Source}}<a href="{{.M.Source}}">{{t .T "nav_source"}}</a>{{end}}
 {{range .Alt}}{{if not .Current}}<a class="lang" href="{{.Href}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{.Name}}</a>{{end}}{{end}}

@@ -185,3 +185,49 @@ guide_trouble_missing: "apt says it cannot find the package"
 guide_trouble_missing_fix: "Run sudo apt-get update after adding the repository. If it still doesn't show up, check on the package's page whether it is published for your release and architecture."
 guide_trouble_distro: "apt installs my distribution's version, not this one"
 guide_trouble_distro_fix: "That is expected: your distribution comes first. Follow step 5 to install this repository's."
+# Catalog, search and categories (debfactory specs/015-site-catalog).
+see_catalog: See all packages by category
+catalog_title: All packages
+catalog_intro: "%d signed .deb packages for Debian and Ubuntu. Filter by name, by what they do or by category, or open a category."
+catalog_seo_title: "All packages: recent free software for Debian and Ubuntu | %s"
+catalog_seo_desc: "%d free, signed .deb packages for Debian and Ubuntu, by category: terminals, editors, Git, containers, programming tools and more."
+categories_title: Categories
+search_label: Filter packages
+search_placeholder: "name, what it does or category"
+search_count: "%d packages"
+search_one: 1 package
+search_none: No package matches.
+cat_seo_title: "%s for Debian and Ubuntu (.deb) | %s"
+cat_count: "%d signed .deb packages."
+cat_others: Other categories
+pkg_categories: Categories
+derived_note: "Derivatives use the suite of the release they are based on:"
+derived_title: Derivatives
+derived_col: Derivative
+derived_based: Based on
+derived_row: base of
+seo_derived: "Also for %s."
+cat_terminal: Terminals & multiplexers
+cat_terminal_desc: Recent terminal emulators and multiplexers for Debian and Ubuntu.
+cat_shell: Shell & prompt
+cat_shell_desc: Prompt, history, navigation and utilities for the shell.
+cat_editors: Editors
+cat_editors_desc: Text and code editors, and what they need to work.
+cat_tui: Terminal UIs
+cat_tui_desc: Programs with a text user interface (TUI) for Git, Docker, Kubernetes, files and more.
+cat_files: Files & search
+cat_files_desc: Find, browse, measure and send files from the terminal.
+cat_git: Git & version control
+cat_git_desc: Tools for Git and other version control systems.
+cat_ci: CI & GitHub Actions
+cat_ci_desc: Run and check GitHub Actions workflows and other continuous integration tasks.
+cat_containers: Containers & Kubernetes
+cat_containers_desc: Tools for Docker, container images and Kubernetes clusters.
+cat_programming: Programming tools
+cat_programming_desc: Languages, version and package managers, linters, formatters and language servers.
+cat_system: System & monitoring
+cat_system_desc: Monitor processes and resources, measure disk usage and benchmark commands.
+cat_web: Web & network
+cat_web_desc: HTTP clients, static site generators and sending files over the network.
+cat_security: Security & secrets
+cat_security_desc: "Find and protect secrets: passwords, keys and encrypted files."

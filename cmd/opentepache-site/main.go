@@ -135,7 +135,7 @@ func dispatch(ctx context.Context, args []string, stdout, stderr io.Writer) erro
 		if err != nil {
 			return err
 		}
-		if err := render.Build(m, *out, render.Options{Version: version.Version, Reserved: render.DefaultReserved()}); err != nil {
+		if err := render.Build(m, *out, render.Options{Version: version.Version, Reserved: render.DefaultReserved(), Warn: warn(stderr)}); err != nil {
 			return err
 		}
 		fmt.Fprintln(stdout, *out)
@@ -178,7 +178,7 @@ func publish(ctx context.Context, cfg *config.Config, destName string, dry bool,
 	if m.Serial != gen.Serial {
 		return &model.StaleError{Data: m.Serial, Current: gen.Serial}
 	}
-	opt := render.Options{Version: version.Version, Reserved: gen.Reserved(), Keep: cfg.Keep}
+	opt := render.Options{Version: version.Version, Reserved: gen.Reserved(), Keep: cfg.Keep, Warn: warn(stderr)}
 	dir, err := render.BuildDigest(m, filepath.Join(cfg.Data, "site"), opt)
 	if err != nil {
 		return err
@@ -260,4 +260,10 @@ func serve(ctx context.Context, dir, addr string, stdout io.Writer) error {
 		return err
 	}
 	return nil
+}
+
+// warn escribe un aviso de la generación en stderr, con el prefijo de la
+// orden.
+func warn(w io.Writer) func(string) {
+	return func(s string) { fmt.Fprintf(w, "opentepache-site: aviso: %s\n", s) }
 }

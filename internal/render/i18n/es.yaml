@@ -185,3 +185,49 @@ guide_trouble_missing: "apt dice que no encuentra el paquete"
 guide_trouble_missing_fix: "Corre sudo apt-get update después de agregar el repositorio. Si sigue sin aparecer, mira en la página del paquete si se publica para tu versión y tu arquitectura."
 guide_trouble_distro: "apt instala la versión de mi distribución, no la de aquí"
 guide_trouble_distro_fix: "Es lo esperado: tu distribución va primero. Sigue el paso 5 para instalar la de este repositorio."
+# Catálogo, buscador y categorías (debfactory specs/015-site-catalog).
+see_catalog: Ver todos los paquetes por categoría
+catalog_title: Todos los paquetes
+catalog_intro: "%d paquetes .deb firmados para Debian y Ubuntu. Filtra por nombre, por lo que hacen o por categoría, o abre una categoría."
+catalog_seo_title: "Todos los paquetes: software libre reciente para Debian y Ubuntu | %s"
+catalog_seo_desc: "%d paquetes .deb firmados y gratuitos para Debian y Ubuntu, por categoría: terminales, editores, Git, contenedores, herramientas de programación y más."
+categories_title: Categorías
+search_label: Filtrar paquetes
+search_placeholder: "nombre, para qué sirve o categoría"
+search_count: "%d paquetes"
+search_one: 1 paquete
+search_none: Ningún paquete coincide.
+cat_seo_title: "%s para Debian y Ubuntu (.deb) | %s"
+cat_count: "%d paquetes .deb firmados."
+cat_others: Otras categorías
+pkg_categories: Categorías
+derived_note: "Las derivadas usan la suite de la versión en la que se basan:"
+derived_title: Derivadas
+derived_col: Derivada
+derived_based: Se basa en
+derived_row: base de
+seo_derived: "También para %s."
+cat_terminal: Terminales y multiplexores
+cat_terminal_desc: Emuladores de terminal y multiplexores recientes para Debian y Ubuntu.
+cat_shell: Shell y línea de órdenes
+cat_shell_desc: Prompt, historial, navegación y utilidades para el shell.
+cat_editors: Editores
+cat_editors_desc: Editores de texto y de código, y lo que necesitan para funcionar.
+cat_tui: Interfaces de terminal
+cat_tui_desc: Programas con interfaz de texto (TUI) para Git, Docker, Kubernetes, archivos y más.
+cat_files: Archivos y búsqueda
+cat_files_desc: Buscar, recorrer, medir y enviar archivos desde la terminal.
+cat_git: Git y control de versiones
+cat_git_desc: Herramientas para Git y otros sistemas de control de versiones.
+cat_ci: CI y GitHub Actions
+cat_ci_desc: Ejecutar y revisar workflows de GitHub Actions y otras tareas de integración continua.
+cat_containers: Contenedores y Kubernetes
+cat_containers_desc: Herramientas para Docker, imágenes de contenedor y clústeres de Kubernetes.
+cat_programming: Herramientas de programación
+cat_programming_desc: Lenguajes, gestores de versiones y de paquetes, linters, formateadores y servidores de lenguaje.
+cat_system: Sistema y monitoreo
+cat_system_desc: Monitorear procesos y recursos, medir el disco y comparar el rendimiento de órdenes.
+cat_web: Web y red
+cat_web_desc: Clientes HTTP, generadores de sitios web y envío de archivos por la red.
+cat_security: Seguridad y secretos
+cat_security_desc: "Encontrar y proteger secretos: contraseñas, llaves y archivos cifrados."

@@ -41,7 +41,7 @@
 <table>
 <thead><tr><th scope="col">{{t .T "col_distro"}}</th>{{range .M.Repo.Architectures}}<th scope="col">{{.}}</th>{{end}}</tr></thead>
 <tbody>{{range .M.Repo.Suites}}{{$suite := .Name}}
-<tr><th scope="row">{{.Label}} <span class="when">({{.Name}})</span>{{if and $cur.SuiteVersions (has $cur.Suites $suite)}} <code>{{$cur.SuiteVersion $suite}}</code>{{end}}</th>{{range $.M.Repo.Architectures}}{{if and (has $cur.Suites $suite) (has $cur.Architectures .)}}<td class="yes">{{t $.T "available"}}</td>{{else}}<td class="no">{{t $.T "not_available"}}</td>{{end}}{{end}}</tr>{{end}}
+<tr><th scope="row">{{.Label}} <span class="when">({{.Name}})</span>{{if and $cur.SuiteVersions (has $cur.Suites $suite)}} <code>{{$cur.SuiteVersion $suite}}</code>{{end}}{{if has $cur.Suites $suite}}{{with $.M.DerivativesOf $suite}}<span class="except">{{t $.T "derived_row"}} {{range $i, $d := .}}{{if $i}}, {{end}}{{$d.Label}}{{end}}</span>{{end}}{{end}}</th>{{range $.M.Repo.Architectures}}{{if and (has $cur.Suites $suite) (has $cur.Architectures .)}}<td class="yes">{{t $.T "available"}}</td>{{else}}<td class="no">{{t $.T "not_available"}}</td>{{end}}{{end}}</tr>{{end}}
 </tbody>
 </table>
 </div>
@@ -88,6 +88,7 @@
 {{if $p.License}}<dt>{{t .T "license"}}</dt><dd>{{$p.License}}</dd>{{end}}
 {{if $p.Homepage}}<dt>{{t .T "upstream"}}</dt><dd><a href="{{$p.Homepage}}" rel="noopener">{{if $p.Upstream}}{{$p.Upstream}}{{else}}{{$p.Homepage}}{{end}}</a></dd>{{end}}
 <dt>{{t .T "col_arch"}}</dt><dd>{{join $cur.Architectures ", "}}</dd>
+{{with $p.Categories}}<dt>{{t $.T "pkg_categories"}}</dt><dd class="cats">{{range $i, $c := .}}{{if $i}}, {{end}}<a href="{{$.Home}}packages/category/{{$c}}/">{{catName $.T $c}}</a>{{end}}</dd>{{end}}
 {{range $p.EmbeddedIn $cur.Upstream}}<dt>{{t $.T "embedded"}}</dt><dd>{{.Library}} {{.Version}} <span class="embedded-note">{{t $.T "embedded_note"}}</span></dd>
 {{end}}</dl>
 </aside>

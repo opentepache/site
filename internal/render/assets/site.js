@@ -18,6 +18,7 @@
   }
 
   function ready() {
+    search();
     var toggle = document.querySelector("button.theme");
     if (toggle) {
       var sync = function () { toggle.setAttribute("aria-pressed", current() === "dark" ? "true" : "false"); };
@@ -46,6 +47,59 @@
           });
         });
       })(buttons[i]);
+    }
+  }
+
+  // Buscador del catálogo (debfactory specs/015-site-catalog, research D5):
+  // filtra las filas de la tabla en el navegador. Sin este script el
+  // formulario no aparece y la lista sigue completa.
+  function fold(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function search() {
+    var form = document.querySelector("form.search");
+    var input = form && form.querySelector("input");
+    var rows = document.querySelectorAll("table.pkgs tbody tr");
+    if (!input || !rows.length || !"".normalize) return;
+    var cats = {};
+    try { cats = JSON.parse(form.getAttribute("data-cats") || "{}"); } catch (e) { /* sin categorías */ }
+    var status = document.querySelector(".search-count");
+    var none = document.querySelector(".search-none");
+    var text = [];
+    for (var i = 0; i < rows.length; i++) {
+      var ids = (rows[i].getAttribute("data-q") || "").split(" ");
+      var names = [];
+      for (var j = 0; j < ids.length; j++) if (cats[ids[j]]) names.push(cats[ids[j]]);
+      text.push(fold(rows[i].querySelector("th").textContent) + " " + names.join(" "));
+    }
+    var timer;
+    function run() {
+      var words = fold(input.value).split(/\s+/).filter(Boolean);
+      var shown = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var ok = true;
+        for (var j = 0; j < words.length && ok; j++) ok = text[i].indexOf(words[j]) >= 0;
+        rows[i].hidden = !ok;
+        if (ok) shown++;
+      }
+      none.hidden = shown > 0;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        status.textContent = !words.length ? "" : shown === 1 ? form.getAttribute("data-one") :
+          shown ? form.getAttribute("data-count").replace("%d", shown) : form.getAttribute("data-none");
+      }, 300);
+    }
+    form.hidden = false;
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    input.addEventListener("input", run);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { input.value = ""; run(); }
+    });
+    var q = /[?&]q=([^&]*)/.exec(location.search);
+    if (q) {
+      try { input.value = decodeURIComponent(q[1].replace(/\+/g, " ")); } catch (e) { /* q mal formada */ }
+      run();
     }
   }
 
