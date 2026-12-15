@@ -71,8 +71,10 @@ func TestHomePage(t *testing.T) {
 		`<a class="lang" href="/es/" hreflang="es" lang="es">Español</a>`,
 		`<link rel="alternate" hreflang="x-default" href="https://apt.opentepache.org/">`,
 		`<link rel="canonical" href="https://apt.opentepache.org/">`,
-		// Tabla: sin descripción, disponibilidad en texto y excepciones aparte (FR-004).
-		`<tr><th scope="row"><a href="/packages/bob/">bob</a></th><td class="ver">4.3.0</td><td class="when"><time datetime="2026-11-13">2026-11-13</time></td><td>Debian 13, 14, sid · Ubuntu 24.04, 26.04<span class="except">not on Debian 12</span></td><td class="arch">amd64, arm64</td></tr>`,
+		// Fila compacta: nombre y resumen, versión, disponibilidad en texto y
+		// excepciones aparte; sin fecha ni arquitecturas (specs/015 de
+		// debfactory, FR-007; reemplaza FR-004 de la 006).
+		`<th scope="row"><a href="/packages/bob/">bob</a> <span class="summary">version manager for Neovim</span></th><td class="ver">4.3.0</td><td>Debian 13, 14, sid · Ubuntu 24.04, 26.04<span class="except">not on Debian 12</span></td></tr>`,
 		`<td>Debian 12, 13, 14, sid · Ubuntu 24.04, 26.04</td>`,
 		`<button class="copy" type="button" hidden data-copy="cmd-add"`,
 		`<button class="theme" type="button" hidden`,
@@ -86,8 +88,8 @@ func TestHomePage(t *testing.T) {
 			t.Errorf("falta %q en la portada", want)
 		}
 	}
-	if strings.Contains(home, "version manager for Neovim") {
-		t.Error("la tabla de la portada no debe llevar descripciones (FR-004)")
+	if strings.Contains(home, "bob installs, switches") || strings.Contains(home, `class="arch"`) {
+		t.Error("la tabla de la portada no lleva la descripción larga ni las arquitecturas")
 	}
 	// Seguridad y prioridad como backports, con la suite propia del Origin.
 	plain := html.UnescapeString(home)
@@ -109,8 +111,9 @@ func TestHomeEmpty(t *testing.T) {
 	if !strings.Contains(home, "No packages are published yet.") || !strings.Contains(home, `data-debfactory-step="add"`) {
 		t.Error("portada vacía incompleta")
 	}
-	if _, err := os.Stat(filepath.Join(out, "packages")); !os.IsNotExist(err) {
-		t.Error("no debería haber páginas de paquete")
+	// Solo el catálogo vacío: ninguna página de paquete.
+	if entries, _ := os.ReadDir(filepath.Join(out, "packages")); len(entries) != 1 || entries[0].Name() != "index.html" {
+		t.Errorf("no debería haber páginas de paquete: %v", entries)
 	}
 }
 
@@ -137,6 +140,7 @@ func TestEscape(t *testing.T) {
 
 func TestPackagePage(t *testing.T) {
 	m := loadFixture(t)
+	m.Derivatives = nil // las derivadas, en TestDerivatives
 	out := build(t, m)
 	for _, p := range m.Packages {
 		if _, err := os.Stat(filepath.Join(out, "packages", p.Name, "index.html")); err != nil {
@@ -200,6 +204,7 @@ func TestPackageWithoutManifest(t *testing.T) {
 // TestSEO: títulos, JSON-LD, sitemap y robots (FR-025, FR-026).
 func TestSEO(t *testing.T) {
 	m := loadFixture(t)
+	m.Derivatives = nil // las derivadas, en TestDerivatives
 	out := build(t, m)
 	// JSON-LD válido en cada página.
 	files, _ := Files(out)
@@ -238,7 +243,7 @@ func TestSEO(t *testing.T) {
 	if err := xml.Unmarshal([]byte(read(t, out, "sitemap.xml")), &sm); err != nil {
 		t.Fatal(err)
 	}
-	if len(sm.URLs) != 2*(2+len(m.Packages)) { // portada, guía y paquetes
+	if len(sm.URLs) != 2*(3+len(m.Packages)+len(m.CategoryIDs())) { // portada, guía, catálogo, paquetes y categorías
 		t.Errorf("sitemap con %d URL", len(sm.URLs))
 	}
 	locs := map[string]string{}
@@ -256,9 +261,12 @@ func TestSEO(t *testing.T) {
 	// Gratis y el catálogo en los datos estructurados; idioma para Open
 	// Graph; favicon declarado y en la raíz; las páginas normales se indexan.
 	home := read(t, out, "es/index.html")
+	if catalog := read(t, out, "es/packages/index.html"); !strings.Contains(catalog,
+		`{"@type":"ListItem","position":2,"url":"https://apt.opentepache.org/es/packages/bob/"}`) {
+		t.Error("falta bob en el ItemList del catálogo")
+	}
 	for _, want := range []string{
-		`"isAccessibleForFree":true`, `"@type":"ItemList"`, `"numberOfItems":4`,
-		`{"@type":"ListItem","name":"bob","position":2,"url":"https://apt.opentepache.org/es/packages/bob/"}`,
+		`"isAccessibleForFree":true`,
 		`<meta property="og:locale" content="es_MX">`, `<meta property="og:locale:alternate" content="en_US">`,
 		`<link rel="icon" href="/favicon.ico" sizes="32x32">`, `<link rel="icon" href="/assets/favicon.`,
 		`<link rel="apple-touch-icon" href="/apple-touch-icon.png">`, `<meta name="theme-color" content="#12161c">`,
@@ -374,7 +382,7 @@ func TestLanguages(t *testing.T) {
 			en = append(en, n)
 		}
 	}
-	if strings.Join(en, ",") != strings.Join(es, ",") || len(en) != 2+len(m.Packages) {
+	if strings.Join(en, ",") != strings.Join(es, ",") || len(en) != 3+len(m.Packages)+len(m.CategoryIDs()) {
 		t.Fatalf("páginas en = %v, es = %v", en, es)
 	}
 	data2 := regexp.MustCompile(`<code[^>]*>[^<]*</code>|<time[^>]*>[^<]*</time>|<td class="ver">[^<]*</td>`)

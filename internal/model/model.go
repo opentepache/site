@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -26,7 +27,80 @@ type Model struct {
 	Repo     Repo      `json:"repo"`
 	Commands Commands  `json:"commands"`
 	Packages []Package `json:"packages"`
+	// Derivatives son distribuciones basadas en una suite soportada que el
+	// sitio nombra (site.derivatives de la configuración; specs/015 de
+	// debfactory, research D3). No se compilan ni se prueban aparte.
+	Derivatives []Derivative `json:"derivatives,omitempty"`
 }
+
+// Derivative es una distribución derivada basada en una suite: "Linux Mint
+// 22" usa los paquetes de noble.
+type Derivative struct {
+	Name    string `json:"name"`    // "Linux Mint"
+	Version string `json:"version"` // "22"
+	Suite   string `json:"suite"`   // una de repo.suites
+	Label   string `json:"label"`   // "Linux Mint 22"
+}
+
+// DerivativesOf son las derivadas basadas en una suite, en el orden de la
+// configuración.
+func (m *Model) DerivativesOf(suite string) []Derivative {
+	var out []Derivative
+	for _, d := range m.Derivatives {
+		if d.Suite == suite {
+			out = append(out, d)
+		}
+	}
+	return out
+}
+
+// Categories es la lista cerrada de categorías, en el orden en que el sitio
+// las presenta. Es la copia de manifest.Categories de debfactory: si cambia en
+// un repositorio, cambia en el otro en el mismo ciclo, primero aquí
+// (specs/015-site-catalog de debfactory, contracts/site-data.md).
+var Categories = []string{"terminal", "shell", "editors", "tui", "files", "git", "ci",
+	"containers", "programming", "system", "web", "security"}
+
+// CategoryIDs son las categorías con al menos un paquete, en el orden de
+// Categories y después las que esta versión no conoce, por nombre.
+func (m *Model) CategoryIDs() []string {
+	used := map[string]bool{}
+	for _, p := range m.Packages {
+		for _, c := range p.Categories {
+			used[c] = true
+		}
+	}
+	var out, unknown []string
+	for _, c := range Categories {
+		if used[c] {
+			out = append(out, c)
+			delete(used, c)
+		}
+	}
+	for c := range used {
+		unknown = append(unknown, c)
+	}
+	slices.Sort(unknown)
+	return append(out, unknown...)
+}
+
+// CategoryPackages son los paquetes de una categoría, en el orden del
+// catálogo.
+func (m *Model) CategoryPackages(id string) []Package {
+	var out []Package
+	for _, p := range m.Packages {
+		if slices.Contains(p.Categories, id) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// KnownCategory dice si una categoría está en la lista cerrada.
+func KnownCategory(id string) bool { return slices.Contains(Categories, id) }
+
+// categoryID es un identificador de categoría válido como segmento de ruta.
+var categoryID = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
 
 // Repo describe el repositorio APT.
 type Repo struct {
@@ -101,6 +175,10 @@ type Package struct {
 	// Embedded son las copias embebidas declaradas en el manifiesto
 	// (constitución VII, 1.16.0): el sitio MUST mostrarlas.
 	Embedded []Embedded `json:"embedded,omitempty"`
+	// Categories son las del manifiesto, en el orden de Categories
+	// (specs/015-site-catalog de debfactory, research D1). Vacío en un
+	// site.json anterior a esa fase o si el paquete no tiene manifiesto.
+	Categories []string `json:"categories,omitempty"`
 }
 
 // Embedded es una copia embebida de una biblioteca en el binario oficial: la
@@ -196,11 +274,12 @@ type OwnCmd struct {
 // aplicación.
 const Schema = 1
 
-// ReservedNames son nombres de paquete que chocan con rutas de primer nivel
-// del sitio (assets/, es/, guide/). Es la copia de manifest.ReservedNames de
-// debfactory: si cambia en un repositorio, cambia en el otro en el mismo ciclo
+// ReservedNames son nombres de paquete que chocan con rutas del sitio:
+// assets/, es/ y guide/ en la raíz, y category en packages/category/, las
+// páginas de categoría. Es la copia de manifest.ReservedNames de debfactory:
+// si cambia en un repositorio, cambia en el otro en el mismo ciclo
 // (contracts/site-data.md).
-var ReservedNames = []string{"assets", "es", "guide"}
+var ReservedNames = []string{"assets", "es", "guide", "category"}
 
 // SchemaError es un site.json con un schema que esta versión no entiende
 // (código de salida 5, contracts/cli.md).
@@ -253,6 +332,11 @@ func (m *Model) Validate() error {
 		}
 		if slices.Contains(ReservedNames, p.Name) {
 			return fmt.Errorf("site.json: el paquete %q usa un nombre reservado por el sitio", p.Name)
+		}
+		for _, c := range p.Categories {
+			if !categoryID.MatchString(c) {
+				return fmt.Errorf("site.json: el paquete %q tiene una categoría %q no válida para una ruta del sitio", p.Name, c)
+			}
 		}
 	}
 	return nil

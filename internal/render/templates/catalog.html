@@ -1,0 +1,12 @@
+{{define "content"}}
+<div class="wrap">
+<nav class="crumbs" aria-label="{{t .T "breadcrumb"}}"><ol><li><a href="{{.Home}}">{{.M.Name}}</a></li><li aria-current="page">{{t .T "packages_title"}}</li></ol></nav>
+<section class="section catalog" aria-labelledby="h-catalog">
+<h1 id="h-catalog">{{t .T "catalog_title"}}</h1>
+<p class="lede">{{tf .T "catalog_intro" (len .M.Packages)}}</p>
+{{template "catindex" .}}
+{{if .M.Packages}}{{template "search" .}}{{template "pkgtable" (table . .M.Packages true "category/")}}{{else}}<p>{{t .T "no_packages"}}</p>{{end}}
+{{if .M.Source}}<p class="hint request">{{t .T "request_text"}} <a href="{{.M.Source}}/issues/new?template=solicitar-paquete.yml">{{t .T "request_link"}}</a>. {{t .T "star_text"}} <a href="{{.M.Source}}">{{t .T "star_link"}}</a>.</p>{{end}}
+</section>
+</div>
+{{end}}

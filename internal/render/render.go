@@ -29,6 +29,14 @@ const ModelFile = "site.json"
 // idioma. "guide" está en model.ReservedNames: ningún paquete la pisa.
 const GuidePath = "guide/"
 
+// CatalogPath es la página con todos los paquetes (specs/015-site-catalog
+// de debfactory, research D6); las de cada paquete cuelgan de ella.
+const CatalogPath = "packages/"
+
+// CategoryPath es la página de una categoría, relativa a la raíz de un
+// idioma (specs/015-site-catalog de debfactory, contracts/pages.md).
+func CategoryPath(id string) string { return CatalogPath + "category/" + id + "/" }
+
 // GuideSteps son las secciones de la guía, en orden: cada una es un ancla de
 // la página, un HowToStep de su JSON-LD y las claves guide_<paso>_* de las
 // traducciones.
@@ -55,6 +63,10 @@ type Options struct {
 	// Keep son archivos subidos a mano (verificaciones de buscadores): el
 	// sitio nunca los genera (FR-016c).
 	Keep []string
+	// Warn recibe los avisos que no detienen la generación, como una
+	// categoría que esta versión no conoce (specs/015-site-catalog de
+	// debfactory). Nil los descarta.
+	Warn func(string)
 }
 
 // DefaultReserved son las rutas reservadas sin generación (preview).
@@ -63,22 +75,33 @@ func DefaultReserved() map[string]bool { return map[string]bool{model.KeyringFil
 // page es lo que recibe cada plantilla.
 type page struct {
 	M      *model.Model
-	P      *model.Package // nil en la portada
-	V      *model.Version // página de procedencia
-	Prov   *provView      // página de procedencia
+	P      *model.Package  // nil en la portada
+	Cat    string          // página de categoría
+	Pkgs   []model.Package // los paquetes de la categoría
+	V      *model.Version  // página de procedencia
+	Prov   *provView       // página de procedencia
 	Lang   string
 	T      Strings
-	Home   string // ruta de la portada en este idioma: "/" o "/es/"
-	Self   string // ruta de esta página
-	Alt    []alt  // la misma página en cada idioma
-	CSS    string // ruta de la hoja de estilos
-	JS     string // ruta del script opcional (FR-018)
-	OG     string // URL absoluta de la imagen Open Graph (FR-026)
-	Icon   string // ruta del favicon SVG
-	Title  string // <title> (FR-025)
-	Gen    string // opentepache-site X.Y.Z (FR-018)
-	Desc   string // meta descripción (FR-025)
+	I18n   map[string]Strings // los textos de todos los idiomas (buscador)
+	Home   string             // ruta de la portada en este idioma: "/" o "/es/"
+	Self   string             // ruta de esta página
+	Alt    []alt              // la misma página en cada idioma
+	CSS    string             // ruta de la hoja de estilos
+	JS     string             // ruta del script opcional (FR-018)
+	OG     string             // URL absoluta de la imagen Open Graph (FR-026)
+	Icon   string             // ruta del favicon SVG
+	Title  string             // <title> (FR-025)
+	Gen    string             // opentepache-site X.Y.Z (FR-018)
+	Desc   string             // meta descripción (FR-025)
 	JSONLD template.JS
+}
+
+// tableView es lo que recibe la plantilla pkgtable.
+type tableView struct {
+	Page page
+	Pkgs []model.Package
+	Cats bool
+	Rel  string // ruta de packages/category/ relativa a la página
 }
 
 type alt struct {
@@ -164,15 +187,44 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 	if err != nil {
 		return err
 	}
+	catalogTmpl, err := parse("catalog.html")
+	if err != nil {
+		return err
+	}
+	categoryTmpl, err := parse("category.html")
+	if err != nil {
+		return err
+	}
+	for _, c := range m.CategoryIDs() {
+		if !model.KnownCategory(c) && opt.Warn != nil {
+			opt.Warn(fmt.Sprintf("categoría desconocida %q: se muestra con su identificador (actualiza opentepache-site)", c))
+		}
+	}
 	for _, lang := range Langs {
 		t := strs[lang]
-		base := page{M: m, Lang: lang, T: t, Home: langRoot(lang), CSS: "/" + cssPath, JS: "/" + jsPath, OG: m.URL + "/" + ogPath,
+		base := page{M: m, Lang: lang, T: t, I18n: strs, Home: langRoot(lang), CSS: "/" + cssPath, JS: "/" + jsPath, OG: m.URL + "/" + ogPath,
 			Icon: "/" + iconPath, Gen: "opentepache-site " + opt.Version}
 		home := base
 		home.Self, home.Alt = langRoot(lang), alts(strs, lang, "")
 		home.Title, home.Desc, home.JSONLD = homeSEO(m, t, lang)
 		if err := render(files, index, home); err != nil {
 			return err
+		}
+		catalog := base
+		catalog.Self, catalog.Alt = langRoot(lang)+CatalogPath, alts(strs, lang, CatalogPath)
+		catalog.Title, catalog.Desc, catalog.JSONLD = catalogSEO(m, t, lang)
+		if err := render(files, catalogTmpl, catalog); err != nil {
+			return err
+		}
+		for _, c := range m.CategoryIDs() {
+			cp := base
+			rel := CategoryPath(c)
+			cp.Cat, cp.Pkgs = c, m.CategoryPackages(c)
+			cp.Self, cp.Alt = langRoot(lang)+rel, alts(strs, lang, rel)
+			cp.Title, cp.Desc, cp.JSONLD = categorySEO(m, t, lang, c, cp.Pkgs)
+			if err := render(files, categoryTmpl, cp); err != nil {
+				return err
+			}
 		}
 		guide := base
 		guide.Self, guide.Alt = langRoot(lang)+GuidePath, alts(strs, lang, GuidePath)
@@ -286,7 +338,7 @@ func alts(strs map[string]Strings, cur, rel string) []alt {
 
 func parse(name string) (*template.Template, error) {
 	t, err := template.New(name).Option("missingkey=error").Funcs(funcs).
-		ParseFS(templatesFS, "templates/base.html", "templates/"+name)
+		ParseFS(templatesFS, "templates/base.html", "templates/rows.html", "templates/"+name)
 	if err != nil {
 		return nil, siteErr("plantilla %s: %v", name, err)
 	}
@@ -360,6 +412,14 @@ var funcs = template.FuncMap{
 		}
 		return m.Packages[0].Name
 	},
+	// table arma la tabla compacta del catálogo (rows.html): la página, los
+	// paquetes y si cada fila muestra sus categorías.
+	"table": func(pg page, pkgs []model.Package, cats bool, rel string) tableView {
+		return tableView{Page: pg, Pkgs: pkgs, Cats: cats, Rel: rel}
+	},
+	"catIndex":   catIndex,
+	"searchText": searchText,
+	"catName":    catName,
 	"guidePath":  func() string { return GuidePath },
 	"guideSteps": func() []string { return GuideSteps },
 	// key arma una clave de traducción: key "guide_" paso "_title".
@@ -376,6 +436,7 @@ var funcs = template.FuncMap{
 		return name
 	},
 	// tf es t con argumentos: el texto fijo es un formato de fmt (%s).
+	"catLede": catLede,
 	"tf": func(s Strings, key string, args ...any) (string, error) {
 		v, ok := s[key]
 		if !ok {

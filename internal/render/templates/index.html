@@ -44,20 +44,14 @@
 <pre class="cmd" tabindex="0" aria-label="{{.Label}}"><code id="cmd-add-{{.Suite}}" data-debfactory-step="{{.Step}}">{{.Script}}</code></pre>{{end}}{{end}}
 </div>{{end}}
 </div>
-<p class="hint">{{t .T "add_note"}} <a href="#remove">{{t .T "remove_title"}}</a>.</p>
+{{with .M.Derivatives}}<p class="hint derived">{{t $.T "derived_note"}} {{range $i, $d := .}}{{if $i}} · {{end}}{{$d.Label}} → {{suiteLabel $.M $d.Suite}} <span class="when">({{$d.Suite}})</span>{{end}}.</p>
+{{end}}<p class="hint">{{t .T "add_note"}} <a href="#remove">{{t .T "remove_title"}}</a>.</p>
 </section>
 
 <section class="section" id="packages" aria-labelledby="h-packages">
 <h2 id="h-packages">{{t .T "packages_title"}}</h2>
-{{if .M.Packages}}<p class="hint">{{t .T "packages_intro"}}</p>
-<div class="scroll" tabindex="0" role="region" aria-labelledby="h-packages">
-<table class="pkgs">
-<thead><tr><th scope="col">{{t .T "col_package"}}</th><th scope="col">{{t .T "col_version"}}</th><th scope="col">{{t .T "col_date"}}</th><th scope="col">{{t .T "col_available"}}</th><th scope="col">{{t .T "col_arch"}}</th></tr></thead>
-<tbody>{{range .M.Packages}}{{$v := index .Versions 0}}
-<tr><th scope="row"><a href="{{$.Home}}packages/{{.Name}}/">{{.Name}}</a></th><td class="ver">{{$v.Upstream}}</td><td class="when"><time datetime="{{$v.Published}}">{{$v.Published}}</time></td><td>{{$v.Available}}{{if $v.Missing}}<span class="except">{{tf $.T "not_on" $v.Missing}}</span>{{end}}</td><td class="arch">{{join $v.Architectures ", "}}</td></tr>{{end}}
-</tbody>
-</table>
-</div>{{else}}<p>{{t .T "no_packages"}}</p>{{end}}
+{{if .M.Packages}}<p class="hint">{{t .T "packages_intro"}} <a href="{{.Home}}packages/">{{t .T "see_catalog"}}</a></p>
+{{template "search" .}}{{template "pkgtable" (table . .M.Packages false "")}}{{else}}<p>{{t .T "no_packages"}}</p>{{end}}
 {{if .M.Source}}<p class="hint request">{{t .T "request_text"}} <a href="{{.M.Source}}/issues/new?template=solicitar-paquete.yml">{{t .T "request_link"}}</a>. {{t .T "star_text"}} <a href="{{.M.Source}}">{{t .T "star_link"}}</a>.</p>{{end}}
 </section>
 

@@ -19,6 +19,16 @@
 </tbody>
 </table>
 </div>
+{{with .M.Derivatives}}<h3 id="h-derived">{{t $.T "derived_title"}}</h3>
+<p>{{t $.T "derived_note"}}</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="h-derived">
+<table>
+<thead><tr><th scope="col">{{t $.T "derived_col"}}</th><th scope="col">{{t $.T "derived_based"}}</th><th scope="col">{{t $.T "guide_col_suite"}}</th></tr></thead>
+<tbody>{{range .}}
+<tr><th scope="row">{{.Label}}</th><td>{{suiteLabel $.M .Suite}}</td><td><code>{{.Suite}}</code></td></tr>{{end}}
+</tbody>
+</table>
+</div>{{end}}
 <div class="block">
 <div class="panel-head"><p>{{t .T "guide_suite_check"}}</p><button class="copy" type="button" hidden data-copy="cmd-osrel" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
 <pre class="cmd" tabindex="0" aria-label="{{t .T "guide_suite_title"}}"><code id="cmd-osrel">. /etc/os-release &amp;&amp; echo &#34;$ID $VERSION_CODENAME&#34;</code></pre>

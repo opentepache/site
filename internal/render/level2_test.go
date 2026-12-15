@@ -11,6 +11,7 @@ import (
 // debfactory al exportar).
 func TestLevel2Page(t *testing.T) {
 	m := loadFixture(t, "level2.json")
+	m.Derivatives = nil // las derivadas, en TestDerivatives
 	page := read(t, build(t, m), "packages/tepache-hello/index.html")
 	for _, want := range []string{
 		`(bookworm)</span> <code>1.0.0-0~tepache1&#43;deb12</code></th><td class="yes">`, // html/template escapa "+"

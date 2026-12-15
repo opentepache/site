@@ -42,7 +42,7 @@ func TestQuality(t *testing.T) {
 		}
 		checkPage(t, n, doc, m.URL)
 	}
-	if pages != 2*(2+len(m.Packages)) { // portada, guía y paquetes
+	if pages != 2*(3+len(m.Packages)+len(m.CategoryIDs())) { // portada, guía, catálogo, paquetes y categorías
 		t.Errorf("%d páginas", pages)
 	}
 }
@@ -183,4 +183,19 @@ func luminance(hex string) float64 {
 		}
 	}
 	return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]
+}
+
+// TestBudget150 (specs/015-site-catalog de debfactory, FR-018, SC-006): con
+// 150 paquetes, las páginas que listan todo el catálogo siguen bajo 100 KB con
+// su CSS y su script.
+func TestBudget150(t *testing.T) {
+	out := build(t, bigFixture(t, 150))
+	assets := len(styleCSS) + len(scriptJS)
+	for _, n := range []string{"index.html", "es/index.html", "packages/index.html", "es/packages/index.html"} {
+		if size := len(read(t, out, n)) + assets; size > MaxPageBytes {
+			t.Errorf("%s: %d bytes con CSS y JS (máximo %d)", n, size, MaxPageBytes)
+		} else {
+			t.Logf("%s: %d bytes con CSS y JS", n, size)
+		}
+	}
 }

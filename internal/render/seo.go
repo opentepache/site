@@ -30,16 +30,79 @@ func homeSEO(m *model.Model, t Strings, lang string) (title, desc string, ld tem
 		"isAccessibleForFree": true,
 		"publisher":           map[string]any{"@id": orgID(m)},
 	}
-	// El catálogo: cada paquete con su página, para que buscadores y agentes
-	// lo encuentren sin recorrer la tabla.
-	items := make([]map[string]any, 0, len(m.Packages))
-	for i, p := range m.Packages {
-		items = append(items, map[string]any{"@type": "ListItem", "position": i + 1, "name": p.Name,
+	// El ItemList del catálogo vive en /packages/ (catalogSEO): en la portada
+	// no cabría con 150 paquetes en 100 KB (specs/015 de debfactory, D4).
+	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), site}})
+	return title, desc, ld
+}
+
+// itemList es la lista de paquetes de una página de colección: cada uno con
+// su página, para que buscadores y agentes los encuentren sin recorrer la
+// tabla.
+func itemList(m *model.Model, lang, name string, pkgs []model.Package) map[string]any {
+	items := make([]map[string]any, 0, len(pkgs))
+	for i, p := range pkgs {
+		// Posición y URL bastan (el nombre está en la página enlazada): así
+		// el catálogo de 150 paquetes cabe en 100 KB.
+		items = append(items, map[string]any{"@type": "ListItem", "position": i + 1,
 			"url": m.URL + langRoot(lang) + "packages/" + p.Name + "/"})
 	}
-	list := map[string]any{"@type": "ItemList", "name": t["packages_title"], "numberOfItems": len(items), "itemListElement": items}
-	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), site, list}})
+	return map[string]any{"@type": "ItemList", "name": name, "numberOfItems": len(items), "itemListElement": items}
+}
+
+// catalogSEO devuelve el título, la meta descripción y el JSON-LD de
+// /packages/: CollectionPage con el ItemList de todo el catálogo.
+func catalogSEO(m *model.Model, t Strings, lang string) (title, desc string, ld template.JS) {
+	title = fmt.Sprintf(t["catalog_seo_title"], m.Name)
+	desc = fmt.Sprintf(t["catalog_seo_desc"], len(m.Packages))
+	url := m.URL + langRoot(lang) + CatalogPath
+	pg := map[string]any{
+		"@type":       "CollectionPage",
+		"name":        t["catalog_title"],
+		"url":         url,
+		"inLanguage":  lang,
+		"description": desc,
+		"isPartOf":    map[string]any{"@id": siteID(m, lang)},
+		"publisher":   map[string]any{"@id": orgID(m)},
+		"mainEntity":  itemList(m, lang, t["packages_title"], m.Packages),
+	}
+	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), pg,
+		crumbs(m, lang, [2]string{t["packages_title"], url})}})
 	return title, desc, ld
+}
+
+// categorySEO es el título, la meta descripción y el JSON-LD de la página
+// de una categoría: CollectionPage con el ItemList de sus paquetes y
+// BreadcrumbList portada → paquetes → categoría (contracts/pages.md).
+func categorySEO(m *model.Model, t Strings, lang, id string, pkgs []model.Package) (title, desc string, ld template.JS) {
+	name := catName(t, id)
+	title = fmt.Sprintf(t["cat_seo_title"], name, m.Name)
+	desc = catLede(t, id, len(pkgs))
+	url := m.URL + langRoot(lang) + CategoryPath(id)
+	pg := map[string]any{
+		"@type":       "CollectionPage",
+		"name":        name,
+		"url":         url,
+		"inLanguage":  lang,
+		"description": desc,
+		"isPartOf":    map[string]any{"@id": siteID(m, lang)},
+		"publisher":   map[string]any{"@id": orgID(m)},
+		"mainEntity":  itemList(m, lang, name, pkgs),
+	}
+	ld = jsonLD(map[string]any{"@context": "https://schema.org", "@graph": []any{org(m), pg,
+		crumbs(m, lang, [2]string{t["packages_title"], m.URL + langRoot(lang) + CatalogPath}, [2]string{name, url})}})
+	return title, desc, ld
+}
+
+// latest es la publicación más reciente de unos paquetes (fechas ISO).
+func latest(pkgs []model.Package) string {
+	var d string
+	for _, p := range pkgs {
+		if len(p.Versions) > 0 && p.Versions[0].Published > d {
+			d = p.Versions[0].Published
+		}
+	}
+	return d
 }
 
 // orgID y siteID son los @id del repositorio como organización y del sitio
@@ -90,7 +153,22 @@ func packageSEO(m *model.Model, p *model.Package, t Strings, lang string) (title
 	// final: si el buscador corta, se pierde lo menos importante.
 	desc = fmt.Sprintf(t["seo_pkg_desc"], p.Name, cur.Upstream, compactSuites(m, cur.Suites, t["seo_and"]),
 		strings.Join(cur.Architectures, ", "))
-	if s := sentence(summary); s != "" {
+	s := sentence(summary)
+	// Las derivadas que usan sus suites, por nombre y sin versión, solo si
+	// todo cabe en 170 caracteres (specs/015-site-catalog de debfactory).
+	var names []string
+	for _, d := range m.Derivatives {
+		if slices.Contains(cur.Suites, d.Suite) && !slices.Contains(names, d.Name) {
+			names = append(names, d.Name)
+		}
+	}
+	if len(names) > 0 {
+		with := desc + " " + fmt.Sprintf(t["seo_derived"], joinAnd(names, t["seo_and"]))
+		if total := with + " " + s; utf8.RuneCountInString(strings.TrimSpace(total)) <= 170 {
+			desc = with
+		}
+	}
+	if s != "" {
 		desc += " " + s
 	}
 	if summary == "" {
@@ -102,6 +180,11 @@ func packageSEO(m *model.Model, p *model.Package, t Strings, lang string) (title
 			if s.Name == in {
 				oses = append(oses, s.Label)
 			}
+		}
+	}
+	for _, d := range m.Derivatives {
+		if slices.Contains(cur.Suites, d.Suite) {
+			oses = append(oses, d.Label)
 		}
 	}
 	app := map[string]any{
@@ -274,6 +357,10 @@ func sitemap(m *model.Model) []byte {
 	}
 	entry("", m.Updated)
 	entry(GuidePath, m.Updated)
+	entry(CatalogPath, m.Updated)
+	for _, c := range m.CategoryIDs() {
+		entry(CategoryPath(c), latest(m.CategoryPackages(c)))
+	}
 	for _, p := range m.Packages {
 		entry("packages/"+p.Name+"/", p.Versions[0].Published)
 		for _, v := range p.Versions {
@@ -306,6 +393,7 @@ func llms(m *model.Model, t Strings) []byte {
 		"install-tested on every supported release before it is signed and published.\n\n",
 		strings.Join(m.Repo.Architectures, " and "))
 	w("- Website: %s/ (English) and %s/es/ (Spanish), with a page per package.\n", m.URL, m.URL)
+	w("- All packages, with search and categories: %s/%s\n", m.URL, CatalogPath)
 	w("- Step-by-step guide (add, install, upgrade, downgrade, source, remove, troubleshooting): %s/%s\n", m.URL, GuidePath)
 	for _, f := range m.Repo.Keyring.Fingerprints {
 		w("- Signing key (master key) fingerprint: `%s`\n", f)
@@ -320,6 +408,19 @@ func llms(m *model.Model, t Strings) []byte {
 	}
 	w("\nOn Linux Mint, Pop!_OS and other derivatives, use the suite of the Ubuntu or Debian release " +
 		"they are based on.\n\n")
+	if len(m.Derivatives) > 0 {
+		w("## Derivatives\n\nNamed here because they use the packages of a supported release; they are not built or tested separately.\n\n| Derivative | Based on | Suite |\n|---|---|---|\n")
+		for _, d := range m.Derivatives {
+			label := d.Suite
+			for _, s := range m.Repo.Suites {
+				if s.Name == d.Suite {
+					label = s.Label
+				}
+			}
+			w("| %s | %s | `%s` |\n", d.Label, label, d.Suite)
+		}
+		w("\n")
+	}
 
 	if len(m.Commands.Suites) > 0 {
 		first := m.Commands.Suites[0]
@@ -352,10 +453,24 @@ func llms(m *model.Model, t Strings) []byte {
 		for _, e := range p.EmbeddedIn(cur.Upstream) {
 			w(" Embeds its own copy of %s %s (official binary; system security updates do not reach it).", e.Library, e.Version)
 		}
+		if len(p.Categories) > 0 {
+			var names []string
+			for _, c := range p.Categories {
+				names = append(names, catName(t, c))
+			}
+			w(" Categories: %s.", strings.Join(names, ", "))
+		}
 		if p.Homepage != "" {
 			w(" Project: %s", p.Homepage)
 		}
 		w("\n")
+	}
+
+	if ids := m.CategoryIDs(); len(ids) > 0 {
+		w("\n## Categories\n\n")
+		for _, c := range ids {
+			w("- [%s](%s/%s): %d packages.\n", catName(t, c), m.URL, CategoryPath(c), len(m.CategoryPackages(c)))
+		}
 	}
 
 	w("\n## Remove the repository\n\n```sh\n%s\n```\n\nInstalled packages are kept.\n\n", m.Commands.Remove.Script)
@@ -389,4 +504,13 @@ func xmlEscape(s string) string {
 		}
 	}
 	return b.String()
+}
+
+// joinAnd une una lista con comas y la conjunción del idioma antes del
+// último: "Linux Mint, LMDE and Pop!_OS".
+func joinAnd(list []string, and string) string {
+	if len(list) < 2 {
+		return strings.Join(list, "")
+	}
+	return strings.Join(list[:len(list)-1], ", ") + and + list[len(list)-1]
 }

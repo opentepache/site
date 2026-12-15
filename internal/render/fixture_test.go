@@ -1,6 +1,7 @@
 package render
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -46,4 +47,32 @@ func read(t *testing.T, dir, name string) string {
 		t.Fatal(err)
 	}
 	return string(data)
+}
+
+// bigFixture es el fixture del contrato con n paquetes sintéticos: resumen
+// de largo realista en los dos idiomas, dos categorías y la versión actual en
+// todas las suites. Mide el presupuesto de 100 KB de las páginas que listan
+// todo el catálogo (specs/015-site-catalog de debfactory, research D4).
+func bigFixture(t *testing.T, n int) *model.Model {
+	t.Helper()
+	m := loadFixture(t)
+	base := m.Packages[0]
+	var suites []string
+	for _, s := range m.Repo.Suites {
+		suites = append(suites, s.Name)
+	}
+	m.Packages = nil
+	for i := range n {
+		p := base
+		p.Name = fmt.Sprintf("pkg%03d", i) // el largo medio de los nombres reales
+		es := "herramienta de línea de órdenes rápida y sencilla para tareas comunes"
+		p.Summary = model.Text{EN: "fast and simple command-line tool for everyday tasks and more", ES: &es}
+		p.Categories = []string{model.Categories[i%len(model.Categories)], model.Categories[(i+3)%len(model.Categories)]}
+		v := base.Versions[0]
+		v.Suites = suites
+		v.ProvenanceFile = nil
+		p.Versions = []model.Version{v}
+		m.Packages = append(m.Packages, p)
+	}
+	return m
 }
