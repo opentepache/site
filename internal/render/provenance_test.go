@@ -50,12 +50,19 @@ func TestProvenancePage(t *testing.T) {
 		"https://github.com/opentepache/packages/actions/runs/7", `href="https://search.sigstore.dev/?hash=bb22"`,
 		"Built and tested on GitHub", "the maintainer&#39;s machine rebuilt the .deb", "debfactory verify bob " + v,
 		`<a href="/packages/bob/` + v + `/provenance.json">`, "#12",
-		// Una por versión: fuera de los resultados de búsqueda, enlaces sí.
-		`<meta name="robots" content="noindex, follow">`,
+		// Se indexa: su propio JSON-LD y su meta descripción.
+		`"@type":"WebPage"`, `"softwareVersion":"4.3.0"`, `"datePublished":"2026-11-13"`,
+		`<meta name="description" content="Provenance of bob 4.3.0 (package ` + v,
 	} {
 		if !strings.Contains(en, want) {
 			t.Errorf("falta %q en la página de procedencia", want)
 		}
+	}
+	if strings.Contains(en, `name="robots"`) {
+		t.Error("la página de procedencia no debe llevar meta robots")
+	}
+	if sm := read(t, out, "sitemap.xml"); !strings.Contains(sm, "<loc>https://apt.opentepache.org/es/"+rel+"</loc>") {
+		t.Error("la página de procedencia falta en el sitemap")
 	}
 	es := read(t, out, "es/"+rel+"index.html")
 	if !strings.Contains(es, "Procedencia de bob "+v) || !strings.Contains(es, "upstream no firma sus versiones") {

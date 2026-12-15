@@ -42,7 +42,7 @@ func TestQuality(t *testing.T) {
 		}
 		checkPage(t, n, doc, m.URL)
 	}
-	if pages != 2*(1+len(m.Packages)) {
+	if pages != 2*(2+len(m.Packages)) { // portada, guía y paquetes
 		t.Errorf("%d páginas", pages)
 	}
 }

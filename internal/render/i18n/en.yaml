@@ -141,3 +141,47 @@ prov_verify_title: Verify it yourself
 prov_verify_intro: "With the public tool, no credentials needed:"
 prov_json: Download provenance.json
 prov_link: provenance
+# Step-by-step guide (guide/) and SEO of the new pages.
+nav_guide: guide
+og_image_alt: "OpenTepache: APT repository of recent free software for Debian and Ubuntu"
+prov_desc: "Provenance of %s %s (package %s, published %s): where it came from, what was checked before signing it and how to verify it yourself."
+guide_seo_title: "Guide: install and maintain %s packages on Debian and Ubuntu"
+guide_seo_desc: "Step by step: add the APT repository, check its key, install, upgrade, go back to an earlier version, get the source code and remove it."
+guide_title: Step-by-step guide
+guide_crumb: Guide
+guide_intro: "Everything you need to use the repository, from start to finish. Each step has its command ready to copy; the examples use a package from the catalog."
+guide_toc: Contents
+guide_col_suite: Suite
+guide_suite_title: 1. Find your release
+guide_suite_body: "The repository publishes one suite for each Debian and Ubuntu release it supports. Find yours in the table:"
+guide_suite_check: Your distribution and its codename
+guide_suite_note: "On Debian sid, /etc/os-release gives the testing codename: you can use that suite or sid. On Linux Mint, Pop!_OS and other derivatives, use the one of the Ubuntu or Debian release they are based on."
+guide_add_title: 2. Add the repository
+guide_add_body: "This block detects your release, downloads the repository key, writes the sources file and updates the package list. Copy it and paste it in a terminal:"
+guide_add_note: "If you'd rather pick the release yourself, the home page has a block for each one:"
+guide_key_title: 3. Check the key
+guide_install_title: 4. Install a package
+guide_install_body: "With the repository added, packages install like any other apt package:"
+guide_install_note: "The full list, with each package's page and where it is available:"
+guide_own_title: 5. If your distribution also has it
+guide_own_body: "Like backports, the repository has low priority (NotAutomatic and ButAutomaticUpgrades): if your distribution also has the package, apt installs its own. To install this repository's, ask for it with its own suite; from then on it is upgraded from here."
+guide_own_example: Example (change the suite to yours)
+guide_upgrade_title: 6. Upgrade
+guide_upgrade_body: "New versions arrive with the normal system upgrade. The repository indexes are signed every week and expire after 30 days, so apt notices if someone serves it an old copy."
+guide_downgrade_title: 7. Go back to an earlier version
+guide_downgrade_body: "The repository keeps some earlier versions of each package. apt-cache policy lists them; install the one you want with its exact version (replace VERSION with it):"
+guide_downgrade_hold: "To keep apt upgrade from upgrading it again until you want, hold it; unhold releases it:"
+guide_source_title: 8. Get the source code
+guide_source_body: "Packages built from source publish their source package next to the binary. Enable deb-src in the sources file and get it with apt-get source (no sudo needed):"
+guide_source_list: "Built from source:"
+guide_remove_title: 9. Remove the repository
+guide_trouble_title: 10. If something goes wrong
+guide_trouble_expired: "apt-get update says the Release of apt.opentepache.org is expired"
+guide_trouble_expired_fix: "The repository was not signed again in time. Don't install anything from it meanwhile and let us know:"
+guide_trouble_issue: open an issue on GitHub
+guide_trouble_key: "apt says it cannot verify the signature (NO_PUBKEY)"
+guide_trouble_key_fix: "The key changed or the key file is missing. Download it again with the third line of the block in step 2 and check it as in step 3; the sources file does not change."
+guide_trouble_missing: "apt says it cannot find the package"
+guide_trouble_missing_fix: "Run sudo apt-get update after adding the repository. If it still doesn't show up, check on the package's page whether it is published for your release and architecture."
+guide_trouble_distro: "apt installs my distribution's version, not this one"
+guide_trouble_distro_fix: "That is expected: your distribution comes first. Follow step 5 to install this repository's."

@@ -25,6 +25,15 @@ const MaxPageBytes = 100 * 1024
 // ModelFile es el modelo publicado junto a las páginas (research D1).
 const ModelFile = "site.json"
 
+// GuidePath es la ruta de la guía paso a paso, relativa a la raíz de cada
+// idioma. "guide" está en model.ReservedNames: ningún paquete la pisa.
+const GuidePath = "guide/"
+
+// GuideSteps son las secciones de la guía, en orden: cada una es un ancla de
+// la página, un HowToStep de su JSON-LD y las claves guide_<paso>_* de las
+// traducciones.
+var GuideSteps = []string{"suite", "add", "key", "install", "own", "upgrade", "downgrade", "source", "remove", "trouble"}
+
 // reservedDirs son los directorios del repositorio APT que el sitio nunca
 // pisa (FR-016a): por prefijo. Los archivos del repositorio los da
 // Options.Reserved (files de gen-N.json).
@@ -53,26 +62,23 @@ func DefaultReserved() map[string]bool { return map[string]bool{model.KeyringFil
 
 // page es lo que recibe cada plantilla.
 type page struct {
-	M    *model.Model
-	P    *model.Package // nil en la portada
-	V    *model.Version // página de procedencia
-	Prov *provView      // página de procedencia
-	Lang string
-	T    Strings
-	Home string // ruta de la portada en este idioma: "/" o "/es/"
-	Self string // ruta de esta página
-	Alt  []alt  // la misma página en cada idioma
-	CSS  string // ruta de la hoja de estilos
-	JS   string // ruta del script opcional (FR-018)
-	OG   string // URL absoluta de la imagen Open Graph (FR-026)
-	Icon string // ruta del favicon SVG
-	// NoIndex pide a los buscadores no indexar la página (sí seguir sus
-	// enlaces): las de procedencia.
-	NoIndex bool
-	Title   string // <title> (FR-025)
-	Gen     string // opentepache-site X.Y.Z (FR-018)
-	Desc    string // meta descripción (FR-025)
-	JSONLD  template.JS
+	M      *model.Model
+	P      *model.Package // nil en la portada
+	V      *model.Version // página de procedencia
+	Prov   *provView      // página de procedencia
+	Lang   string
+	T      Strings
+	Home   string // ruta de la portada en este idioma: "/" o "/es/"
+	Self   string // ruta de esta página
+	Alt    []alt  // la misma página en cada idioma
+	CSS    string // ruta de la hoja de estilos
+	JS     string // ruta del script opcional (FR-018)
+	OG     string // URL absoluta de la imagen Open Graph (FR-026)
+	Icon   string // ruta del favicon SVG
+	Title  string // <title> (FR-025)
+	Gen    string // opentepache-site X.Y.Z (FR-018)
+	Desc   string // meta descripción (FR-025)
+	JSONLD template.JS
 }
 
 type alt struct {
@@ -154,6 +160,10 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 	if err != nil {
 		return err
 	}
+	guideTmpl, err := parse("guide.html")
+	if err != nil {
+		return err
+	}
 	for _, lang := range Langs {
 		t := strs[lang]
 		base := page{M: m, Lang: lang, T: t, Home: langRoot(lang), CSS: "/" + cssPath, JS: "/" + jsPath, OG: m.URL + "/" + ogPath,
@@ -162,6 +172,12 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 		home.Self, home.Alt = langRoot(lang), alts(strs, lang, "")
 		home.Title, home.Desc, home.JSONLD = homeSEO(m, t, lang)
 		if err := render(files, index, home); err != nil {
+			return err
+		}
+		guide := base
+		guide.Self, guide.Alt = langRoot(lang)+GuidePath, alts(strs, lang, GuidePath)
+		guide.Title, guide.Desc, guide.JSONLD = guideSEO(m, t, lang)
+		if err := render(files, guideTmpl, guide); err != nil {
 			return err
 		}
 		for i := range m.Packages {
@@ -190,11 +206,10 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 				pp := pg
 				pp.V, pp.Prov, pp.Self, pp.Alt = v, &pv, langRoot(lang)+vrel, alts(strs, lang, vrel)
 				pp.Title = fmt.Sprintf(t["prov_title"], p.Name, v.Version)
-				pp.Desc, pp.JSONLD = t["prov_intro"], ""
-				// Una por versión y casi iguales entre sí: fuera de los
-				// resultados de búsqueda (la del paquete es la que se indexa),
-				// pero se siguen sus enlaces y se pueden leer.
-				pp.NoIndex = true
+				// Se indexan como las demás: cada una tiene sus hashes, sus
+				// atestaciones y sus pruebas, y responde a "<programa>
+				// <versión> .deb" mejor que la del paquete.
+				pp.Desc, pp.JSONLD = provenanceSEO(m, p, v, t, lang, pp.Title)
 				if err := render(files, provTmpl, pp); err != nil {
 					return err
 				}
@@ -325,7 +340,30 @@ var funcs = template.FuncMap{
 		}
 		return out
 	},
-	"has":   func(list []string, v string) bool { return slices.Contains(list, v) },
+	"has": func(list []string, v string) bool { return slices.Contains(list, v) },
+	// fromSource son los paquetes cuya versión actual se compila desde el
+	// código fuente (nivel 2: traen la orden para bajarlo).
+	"fromSource": func(m *model.Model) []string {
+		var out []string
+		for _, p := range m.Packages {
+			if len(p.Versions) > 0 && p.Versions[0].Source != "" {
+				out = append(out, p.Name)
+			}
+		}
+		return out
+	},
+	// examplePkg es el paquete de los ejemplos de la guía: el primero del
+	// catálogo, para que cada orden se pueda copiar tal cual.
+	"examplePkg": func(m *model.Model) string {
+		if len(m.Packages) == 0 {
+			return "neovim"
+		}
+		return m.Packages[0].Name
+	},
+	"guidePath":  func() string { return GuidePath },
+	"guideSteps": func() []string { return GuideSteps },
+	// key arma una clave de traducción: key "guide_" paso "_title".
+	"key":   func(parts ...string) string { return strings.Join(parts, "") },
 	"join":  strings.Join,
 	"upper": strings.ToUpper,
 	// suiteLabel es el nombre legible de una suite ("Debian 12").

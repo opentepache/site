@@ -141,3 +141,47 @@ prov_verify_title: Compruébalo tú
 prov_verify_intro: "Con la herramienta pública, sin credenciales:"
 prov_json: Descargar provenance.json
 prov_link: procedencia
+# Guía paso a paso (guide/) y SEO de las páginas nuevas.
+nav_guide: guía
+og_image_alt: "OpenTepache: repositorio APT de software libre reciente para Debian y Ubuntu"
+prov_desc: "Procedencia de %s %s (paquete %s, publicado el %s): de dónde salió, qué se comprobó antes de firmarlo y cómo verificarlo tú."
+guide_seo_title: "Guía: instalar y mantener paquetes de %s en Debian y Ubuntu"
+guide_seo_desc: "Paso a paso: agregar el repositorio APT, comprobar la llave, instalar, actualizar, volver a una versión anterior, bajar el código fuente y quitarlo."
+guide_title: Guía paso a paso
+guide_crumb: Guía
+guide_intro: "Todo lo que hace falta para usar el repositorio, de principio a fin. Cada paso trae la orden para copiarla; los ejemplos usan un paquete del catálogo."
+guide_toc: Contenido
+guide_col_suite: Suite
+guide_suite_title: 1. Identifica tu versión
+guide_suite_body: "El repositorio publica una suite por cada versión de Debian y Ubuntu que soporta. Busca la tuya en la tabla:"
+guide_suite_check: Tu distribución y su nombre clave
+guide_suite_note: "En Debian sid, /etc/os-release dice el nombre de testing: puedes usar esa suite o sid. En Linux Mint, Pop!_OS y otras derivadas, usa la de la versión de Ubuntu o Debian en la que se basan."
+guide_add_title: 2. Agrega el repositorio
+guide_add_body: "Este bloque detecta tu versión, descarga la llave del repositorio, escribe el archivo de fuentes y actualiza la lista de paquetes. Cópialo y pégalo en una terminal:"
+guide_add_note: "Si prefieres elegir la versión tú, la portada tiene un bloque para cada una:"
+guide_key_title: 3. Comprueba la llave
+guide_install_title: 4. Instala un paquete
+guide_install_body: "Con el repositorio agregado, se instala como cualquier otro paquete de apt:"
+guide_install_note: "La lista completa, con la página de cada paquete y dónde está disponible:"
+guide_own_title: 5. Si tu distribución también lo tiene
+guide_own_body: "Como backports, el repositorio tiene prioridad baja (NotAutomatic y ButAutomaticUpgrades): si tu distribución también tiene el paquete, apt instala el suyo. Para instalar el de este repositorio, pídelo con su suite propia; desde entonces se actualiza desde aquí."
+guide_own_example: Ejemplo (cambia la suite por la tuya)
+guide_upgrade_title: 6. Actualiza
+guide_upgrade_body: "Las versiones nuevas llegan con la actualización normal del sistema. Los índices del repositorio se firman cada semana y caducan a los 30 días, así que apt nota si alguien le sirve una copia vieja."
+guide_downgrade_title: 7. Vuelve a una versión anterior
+guide_downgrade_body: "El repositorio conserva algunas versiones anteriores de cada paquete. apt-cache policy las muestra; instala la que quieras con su versión exacta (cambia VERSION por ella):"
+guide_downgrade_hold: "Para que apt upgrade no lo vuelva a actualizar hasta que tú quieras, retenlo; unhold lo libera:"
+guide_source_title: 8. Baja el código fuente
+guide_source_body: "Los paquetes que se compilan desde el código fuente publican su paquete fuente junto al binario. Activa deb-src en el archivo de fuentes y bájalo con apt-get source (no necesita sudo):"
+guide_source_list: "Se compilan desde el código fuente:"
+guide_remove_title: 9. Quita el repositorio
+guide_trouble_title: 10. Si algo falla
+guide_trouble_expired: "apt-get update dice que el Release de apt.opentepache.org caducó (is expired)"
+guide_trouble_expired_fix: "El repositorio no se volvió a firmar a tiempo. No instales nada de él mientras tanto y avísanos:"
+guide_trouble_issue: abre un issue en GitHub
+guide_trouble_key: "apt dice que no puede verificar la firma (NO_PUBKEY)"
+guide_trouble_key_fix: "La llave cambió o el archivo de la llave no está. Vuelve a descargarla con la tercera línea del bloque del paso 2 y compruébala como en el paso 3; el archivo de fuentes no cambia."
+guide_trouble_missing: "apt dice que no encuentra el paquete"
+guide_trouble_missing_fix: "Corre sudo apt-get update después de agregar el repositorio. Si sigue sin aparecer, mira en la página del paquete si se publica para tu versión y tu arquitectura."
+guide_trouble_distro: "apt instala la versión de mi distribución, no la de aquí"
+guide_trouble_distro_fix: "Es lo esperado: tu distribución va primero. Sigue el paso 5 para instalar la de este repositorio."
