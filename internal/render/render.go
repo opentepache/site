@@ -74,26 +74,29 @@ func DefaultReserved() map[string]bool { return map[string]bool{model.KeyringFil
 
 // page es lo que recibe cada plantilla.
 type page struct {
-	M      *model.Model
-	P      *model.Package  // nil en la portada
-	Cat    string          // página de categoría
-	Pkgs   []model.Package // los paquetes de la categoría
-	V      *model.Version  // página de procedencia
-	Prov   *provView       // página de procedencia
-	Lang   string
-	T      Strings
-	I18n   map[string]Strings // los textos de todos los idiomas (buscador)
-	Home   string             // ruta de la portada en este idioma: "/" o "/es/"
-	Self   string             // ruta de esta página
-	Alt    []alt              // la misma página en cada idioma
-	CSS    string             // ruta de la hoja de estilos
-	JS     string             // ruta del script opcional (FR-018)
-	OG     string             // URL absoluta de la imagen Open Graph (FR-026)
-	Icon   string             // ruta del favicon SVG
-	Title  string             // <title> (FR-025)
-	Gen    string             // opentepache-site X.Y.Z (FR-018)
-	Desc   string             // meta descripción (FR-025)
-	JSONLD template.JS
+	M    *model.Model
+	P    *model.Package  // nil en la portada
+	Cat  string          // página de categoría
+	Pkgs []model.Package // los paquetes de la categoría
+	V    *model.Version  // página de procedencia
+	Prov *provView       // página de procedencia
+	Lang string
+	T    Strings
+	I18n map[string]Strings // los textos de todos los idiomas (buscador)
+	Home string             // ruta de la portada en este idioma: "/" o "/es/"
+	Self string             // ruta de esta página
+	Alt  []alt              // la misma página en cada idioma
+	CSS  string             // ruta de la hoja de estilos
+	JS   string             // ruta del script opcional (FR-018)
+	OG   string             // URL absoluta de la imagen Open Graph (FR-026)
+	Icon string             // ruta del favicon SVG
+	// NoIndex pide a los buscadores no indexar la página (sí seguir sus
+	// enlaces): las de procedencia.
+	NoIndex bool
+	Title   string // <title> (FR-025)
+	Gen     string // opentepache-site X.Y.Z (FR-018)
+	Desc    string // meta descripción (FR-025)
+	JSONLD  template.JS
 }
 
 // tableView es lo que recibe la plantilla pkgtable.
@@ -258,9 +261,10 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 				pp := pg
 				pp.V, pp.Prov, pp.Self, pp.Alt = v, &pv, langRoot(lang)+vrel, alts(strs, lang, vrel)
 				pp.Title = fmt.Sprintf(t["prov_title"], p.Name, v.Version)
-				// Se indexan como las demás: cada una tiene sus hashes, sus
-				// atestaciones y sus pruebas, y responde a "<programa>
-				// <versión> .deb" mejor que la del paquete.
+				// Una por versión y casi iguales entre sí: fuera de los
+				// resultados de búsqueda (la del paquete es la que se indexa),
+				// pero se siguen sus enlaces y se pueden leer.
+				pp.NoIndex = true
 				pp.Desc, pp.JSONLD = provenanceSEO(m, p, v, t, lang, pp.Title)
 				if err := render(files, provTmpl, pp); err != nil {
 					return err

@@ -58,11 +58,12 @@ func TestProvenancePage(t *testing.T) {
 			t.Errorf("falta %q en la página de procedencia", want)
 		}
 	}
-	if strings.Contains(en, `name="robots"`) {
-		t.Error("la página de procedencia no debe llevar meta robots")
+	// Una por versión: fuera de los resultados de búsqueda, enlaces sí.
+	if !strings.Contains(en, `<meta name="robots" content="noindex, follow">`) {
+		t.Error("la página de procedencia debe llevar noindex, follow")
 	}
-	if sm := read(t, out, "sitemap.xml"); !strings.Contains(sm, "<loc>https://apt.opentepache.org/es/"+rel+"</loc>") {
-		t.Error("la página de procedencia falta en el sitemap")
+	if sm := read(t, out, "sitemap.xml"); strings.Contains(sm, rel+"</loc>") {
+		t.Error("la página de procedencia (noindex) no debe estar en el sitemap")
 	}
 	es := read(t, out, "es/"+rel+"index.html")
 	if !strings.Contains(es, "Procedencia de bob "+v) || !strings.Contains(es, "upstream no firma sus versiones") {
