@@ -362,12 +362,8 @@ func sitemap(m *model.Model) []byte {
 		entry(CategoryPath(c), latest(m.CategoryPackages(c)))
 	}
 	for _, p := range m.Packages {
+		// Las de procedencia no: llevan noindex.
 		entry("packages/"+p.Name+"/", p.Versions[0].Published)
-		for _, v := range p.Versions {
-			if len(v.ProvenanceFile) > 0 {
-				entry("packages/"+p.Name+"/"+v.Version+"/", v.Published)
-			}
-		}
 	}
 	b.WriteString("</urlset>\n")
 	return b.Bytes()

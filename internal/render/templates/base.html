@@ -8,7 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#12161c">
 <meta name="generator" content="{{.Gen}}">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+{{if .NoIndex}}<meta name="robots" content="noindex, follow">
+{{end}}<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="{{.Icon}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="{{.M.URL}}{{.Self}}">
