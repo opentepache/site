@@ -6,7 +6,8 @@ Guía para agentes de código en este repositorio. La constitución de debfactor
 Esta aplicación genera y sube el sitio de OpenTepache a partir de `<data>/site/site.json`. El
 diseño está en `specs/011-site-app/` de debfactory: `contracts/site-data.md` es el formato de
 entrada, `contracts/cli.md` define las órdenes y los códigos de salida, y `data-model.md` describe
-la configuración y el registro de subida.
+la configuración y el registro de subida. Los tutoriales se definen en `specs/020-tutorials/`;
+`contracts/estilo.md` es la guía para escribirlos y revisarlos.
 
 ## Comandos
 
@@ -16,10 +17,12 @@ la configuración y el registro de subida.
 
 ## Mapa del código
 
-- `cmd/opentepache-site/`: la CLI (`publish`, `preview`, `serve`, `version`).
+- `cmd/opentepache-site/`: la CLI (`publish`, `preview`, `serve`, `tutorials`, `version`).
 - `internal/model`: tipos de `site.json` (`schema: 1`), lectura estricta y la generación vigente
   (`gen-N.json`).
 - `internal/render`: páginas, SEO, traducciones, plantillas y recursos.
+- `tutorials/<id>/{en,es}.md`: los textos, incluidos en el binario. `internal/tutorial` los lee, los
+  valida y los convierte en HTML.
 - `internal/upload`: subida por fases con rclone, registro de subida y borrado diferido.
 - `internal/lock`, `internal/config`, `internal/version`: bloqueo de `<data>/lock`,
   configuración de la PC y versión del binario.

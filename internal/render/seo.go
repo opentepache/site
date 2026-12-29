@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"opentepache-site/internal/model"
+	"opentepache-site/internal/tutorial"
 )
 
 // homeSEO devuelve el título, la meta descripción y el JSON-LD de la portada
@@ -338,23 +339,24 @@ func jsonLD(v any) template.JS {
 
 // sitemap lista todas las páginas en todos los idiomas, con sus alternativas
 // y la fecha de publicación más reciente (FR-026).
-func sitemap(m *model.Model) []byte {
+func sitemap(m *model.Model, tuts []*tutorial.Tutorial) []byte {
 	var b bytes.Buffer
 	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
 	b.WriteString(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n")
-	entry := func(rel, lastmod string) {
-		for _, lang := range Langs {
+	entryIn := func(langs []string, rel, lastmod string) {
+		for _, lang := range langs {
 			fmt.Fprintf(&b, "  <url>\n    <loc>%s</loc>\n", xmlEscape(m.URL+langRoot(lang)+rel))
 			if lastmod != "" {
 				fmt.Fprintf(&b, "    <lastmod>%s</lastmod>\n", lastmod)
 			}
-			for _, alt := range Langs {
+			for _, alt := range langs {
 				fmt.Fprintf(&b, "    <xhtml:link rel=\"alternate\" hreflang=\"%s\" href=\"%s\"/>\n", alt, xmlEscape(m.URL+langRoot(alt)+rel))
 			}
-			fmt.Fprintf(&b, "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"%s\"/>\n", xmlEscape(m.URL+langRoot(Langs[0])+rel))
+			fmt.Fprintf(&b, "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"%s\"/>\n", xmlEscape(m.URL+langRoot(langs[0])+rel))
 			b.WriteString("  </url>\n")
 		}
 	}
+	entry := func(rel, lastmod string) { entryIn(Langs, rel, lastmod) }
 	entry("", m.Updated)
 	entry(GuidePath, m.Updated)
 	entry(CatalogPath, m.Updated)
@@ -364,6 +366,16 @@ func sitemap(m *model.Model) []byte {
 	for _, p := range m.Packages {
 		// Las de procedencia no: llevan noindex.
 		entry("packages/"+p.Name+"/", p.Versions[0].Published)
+	}
+	if len(tuts) > 0 {
+		last := ""
+		for _, t := range tuts {
+			last = max(last, t.Updated)
+		}
+		entry(TutorialsPath, last)
+		for _, t := range tuts {
+			entryIn(tutLangs(t), tutPath(t.ID), t.Updated)
+		}
 	}
 	b.WriteString("</urlset>\n")
 	return b.Bytes()
@@ -380,7 +392,7 @@ func robots(m *model.Model) []byte {
 // inglés, generado desde lo publicado: qué es, la llave, las suites, cómo
 // agregarlo e instalar, y cada paquete con su versión y disponibilidad. t son
 // los textos en inglés.
-func llms(m *model.Model, t Strings) []byte {
+func llms(m *model.Model, t Strings, tuts []*tutorial.Tutorial) []byte {
 	var b strings.Builder
 	w := func(format string, a ...any) { fmt.Fprintf(&b, format, a...) }
 	w("# %s\n\n", m.Name)
@@ -466,6 +478,14 @@ func llms(m *model.Model, t Strings) []byte {
 		w("\n## Categories\n\n")
 		for _, c := range ids {
 			w("- [%s](%s/%s): %d packages.\n", catName(t, c), m.URL, CategoryPath(c), len(m.CategoryPackages(c)))
+		}
+	}
+
+	if len(tuts) > 0 {
+		w("\n## Tutorials\n\n")
+		for _, tt := range tuts {
+			r := newTutRef(m, tt, Langs[0])
+			w("- [%s](%s%s): %s\n", r.Title, m.URL, r.Href, r.Desc)
 		}
 	}
 

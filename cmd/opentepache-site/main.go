@@ -21,8 +21,10 @@ import (
 	"opentepache-site/internal/lock"
 	"opentepache-site/internal/model"
 	"opentepache-site/internal/render"
+	"opentepache-site/internal/tutorial"
 	"opentepache-site/internal/upload"
 	"opentepache-site/internal/version"
+	"opentepache-site/tutorials"
 )
 
 // Códigos de salida (contracts/cli.md).
@@ -43,6 +45,7 @@ func (e usageError) Error() string { return e.msg }
 const usage = `uso:
   opentepache-site publish  [--data DIR] [--dest NAME] [--dry-run] [--config FILE]
   opentepache-site preview  --in site.json --out DIR
+  opentepache-site tutorials --in site.json
   opentepache-site serve    --dir DIR [--addr 127.0.0.1:8080]
   opentepache-site version`
 
@@ -135,10 +138,38 @@ func dispatch(ctx context.Context, args []string, stdout, stderr io.Writer) erro
 		if err != nil {
 			return err
 		}
-		if err := render.Build(m, *out, render.Options{Version: version.Version, Reserved: render.DefaultReserved(), Warn: warn(stderr)}); err != nil {
+		tuts, err := tutorial.Load(tutorials.FS, render.Langs)
+		if err != nil {
+			return err
+		}
+		if err := render.Build(m, *out, render.Options{Version: version.Version, Reserved: render.DefaultReserved(), Warn: warn(stderr), Tutorials: tuts}); err != nil {
 			return err
 		}
 		fmt.Fprintln(stdout, *out)
+		return nil
+	case "tutorials":
+		// Los que se probaron con una versión distinta de la publicada
+		// (specs/020-tutorials de debfactory, FR-019).
+		in := fs.String("in", "", "site.json")
+		if err := parse(); err != nil {
+			return err
+		}
+		if *in == "" {
+			return usageError{"tutorials necesita --in FILE"}
+		}
+		m, err := model.Read(*in)
+		if err != nil {
+			return err
+		}
+		tuts, err := tutorial.Load(tutorials.FS, render.Langs)
+		if err != nil {
+			return err
+		}
+		stale := render.StaleTutorials(m, tuts)
+		for _, s := range stale {
+			fmt.Fprintf(stdout, "%s: %s probado con %s, publicada %s (revisado el %s)\n", s.ID, s.Package, s.Tested, s.Current, s.Updated)
+		}
+		fmt.Fprintf(stdout, "%d tutoriales, %d paquetes por revisar\n", len(tuts), len(stale))
 		return nil
 	case "serve":
 		dir := fs.String("dir", "", "árbol generado")
@@ -178,7 +209,11 @@ func publish(ctx context.Context, cfg *config.Config, destName string, dry bool,
 	if m.Serial != gen.Serial {
 		return &model.StaleError{Data: m.Serial, Current: gen.Serial}
 	}
-	opt := render.Options{Version: version.Version, Reserved: gen.Reserved(), Keep: cfg.Keep, Warn: warn(stderr)}
+	tuts, err := tutorial.Load(tutorials.FS, render.Langs)
+	if err != nil {
+		return err
+	}
+	opt := render.Options{Version: version.Version, Reserved: gen.Reserved(), Keep: cfg.Keep, Warn: warn(stderr), Tutorials: tuts}
 	dir, err := render.BuildDigest(m, filepath.Join(cfg.Data, "site"), opt)
 	if err != nil {
 		return err

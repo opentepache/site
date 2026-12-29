@@ -34,7 +34,16 @@
 </div>
 </section>
 
-<section aria-labelledby="h-availability">
+{{with .PkgTuts}}<section aria-labelledby="h-tutorials">
+<h2 id="h-tutorials">{{t $.T "man_tutorials"}}</h2>
+<div class="body">
+<ul class="tuts">{{range .}}
+<li><a href="{{.Href}}"{{if .Lang}} lang="{{.Lang}}" hreflang="{{.Lang}}"{{end}}>{{.Title}}</a>{{if .Lang}} <span class="when">({{t $.T (key "tut_in_" .Lang)}})</span>{{end}}</li>{{end}}
+</ul>
+</div>
+</section>
+
+{{end}}<section aria-labelledby="h-availability">
 <h2 id="h-availability">{{t .T "man_availability"}}</h2>
 <div class="body">
 <div class="scroll" tabindex="0" role="region" aria-labelledby="h-availability">

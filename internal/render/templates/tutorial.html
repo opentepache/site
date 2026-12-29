@@ -1,0 +1,26 @@
+{{define "content"}}{{$v := .Tut}}
+<div class="wrap">
+<nav class="crumbs" aria-label="{{t .T "breadcrumb"}}"><ol><li><a href="{{.Home}}">{{.M.Name}}</a></li><li><a href="{{.Home}}tutorials/">{{t .T "tut_index_title"}}</a></li><li aria-current="page">{{$v.Title}}</li></ol></nav>
+<div class="man tut">
+<article>
+<h1>{{$v.Title}}</h1>
+<p class="lede">{{.Desc}}</p>
+<div class="block">
+<div class="panel-head"><p>{{t .T "install_note_before"}} <a href="{{.Home}}#add">{{t .T "install_note_link"}}</a></p><button class="copy" type="button" hidden data-copy="cmd-install" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "tut_install"}}"><code id="cmd-install">{{$v.Install}}</code></pre>
+</div>
+{{if $v.Own}}<p class="hint">{{tf .T "tut_own" .M.Name}}</p>{{end}}
+{{$v.Body}}
+</article>
+
+<aside class="facts" aria-labelledby="h-facts">
+<h2 id="h-facts" class="sr-only">{{t .T "details_title"}}</h2>
+<dl>{{range $v.Pkgs}}
+<dt><a href="{{$.Home}}packages/{{.P.Name}}/">{{.P.Name}}</a></dt><dd class="ver">{{.Current}}{{if ne .Current .Tested}} <span class="embedded-note">{{tf $.T "tut_tested" .Tested}}</span>{{end}}</dd>{{end}}
+<dt>{{t .T "tut_updated"}}</dt><dd><time datetime="{{$v.Updated}}">{{$v.Updated}}</time></dd>
+</dl>
+<p class="hint">{{t .T "tut_facts"}}</p>
+</aside>
+</div>
+</div>
+{{end}}
