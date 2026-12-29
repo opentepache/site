@@ -1,0 +1,19 @@
+checked: "8.30.1"
+related: [sops, prek, osv-scanner, zizmor]
+en:
+  about: "Gitleaks looks for passwords, API keys and tokens that ended up written in your code or in its git history. It is for anyone who wants to catch a leaked secret before publishing a repository, by hand, in a pre-commit hook or in CI."
+  features:
+    - "Scan the whole git history of a repository, not only the current files"
+    - "Scan directories that are not under git, or text from standard input"
+    - "Check only the staged changes before making a commit"
+    - "Save JSON or SARIF reports with the secrets redacted"
+    - "Add your own rules in a TOML file or skip findings already known"
+es:
+  summary: "encontrar contraseñas y claves de API escritas en el código"
+  about: "Gitleaks busca contraseñas, claves de API y tokens que acabaron escritos en tu código o en su historial de git. Sirve para detectar un secreto antes de publicar un repositorio, a mano, en un hook de pre-commit o en integración continua."
+  features:
+    - "Examinar todo el historial de git de un repositorio, no solo los archivos actuales"
+    - "Examinar directorios sin git o texto que llega por la entrada estándar"
+    - "Revisar solo los cambios preparados antes de hacer un commit"
+    - "Guardar informes en JSON o SARIF con los secretos ocultos"
+    - "Añadir tus reglas en un archivo TOML u omitir hallazgos ya conocidos"

@@ -1,0 +1,19 @@
+checked: "1.9.4"
+related: [buf, xh, vegeta]
+en:
+  about: "grpcurl sends requests to gRPC servers from the command line, much as curl does for HTTP, and shows the replies as JSON. It is handy for testing and debugging services. It discovers them through server reflection, or reads their definition from .proto or protoset files."
+  features:
+    - "Call a method passing the request as JSON, directly or from stdin"
+    - "List the services and methods a server exposes"
+    - "Describe services and messages, with a JSON template of the input"
+    - "Add headers, such as an authorization token, to each call"
+    - "Connect with TLS, client certificates, plain text or a Unix socket"
+es:
+  summary: "llama a servicios gRPC desde la terminal, con JSON"
+  about: "grpcurl envía peticiones a servidores gRPC desde la línea de órdenes, como hace curl con HTTP, y muestra las respuestas en JSON. Sirve para probar y depurar servicios. Los descubre por reflexión del servidor, o lee su definición de archivos .proto o protoset."
+  features:
+    - "Invocar un método con la petición en JSON, directa o por la entrada estándar"
+    - "Listar los servicios y métodos que expone un servidor"
+    - "Describir servicios y mensajes, con una plantilla JSON de la entrada"
+    - "Añadir cabeceras, como un token de autorización, a cada llamada"
+    - "Conectarte con TLS, certificados de cliente, sin cifrar o por un socket Unix"

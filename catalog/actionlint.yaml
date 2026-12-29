@@ -1,0 +1,19 @@
+checked: "1.7.12"
+related: [zizmor, act, typos, shfmt]
+en:
+  about: "actionlint reads GitHub Actions workflow files and reports mistakes before you push them, from wrong keys to type errors in expressions. It is for anyone who maintains workflows. To check the scripts in run steps it also needs shellcheck installed."
+  features:
+    - "Check all the workflows of a repository by running it with no arguments"
+    - "Catch misspelled properties and type errors inside expressions"
+    - "Find untrusted input, such as a commit message, pasted into a script"
+    - "Check the shell scripts of run steps with shellcheck"
+    - "Ignore chosen messages and output the rest as JSON or your own template"
+es:
+  summary: "revisar los workflows de GitHub Actions antes de subirlos"
+  about: "actionlint lee los workflows de GitHub Actions y señala los errores antes de que los subas, desde una clave mal escrita hasta un fallo de tipos en una expresión. Sirve a quien mantiene workflows. Para revisar los scripts de run necesita además shellcheck."
+  features:
+    - "Revisar todos los workflows de un repositorio ejecutándolo sin argumentos"
+    - "Detectar propiedades mal escritas y errores de tipos en las expresiones"
+    - "Encontrar datos no fiables, como un mensaje de commit, metidos en un script"
+    - "Comprobar con shellcheck los scripts de shell de los pasos run"
+    - "Ignorar mensajes concretos y sacar el resto en JSON o con tu plantilla"

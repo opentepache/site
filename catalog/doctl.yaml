@@ -1,0 +1,21 @@
+checked: "2.20.0"
+related: [terragrunt, k9s, kompose]
+en:
+  about: "doctl is DigitalOcean's command line client: it manages Droplets, Kubernetes clusters, databases, App Platform apps and other resources, for people who prefer the terminal or scripts to the control panel. It needs a DigitalOcean account; sign in with doctl auth login or with an API token."
+  features:
+    - "Create, list and delete Droplets, and connect to them over SSH"
+    - "Create Kubernetes clusters and save their kubeconfig for kubectl"
+    - "Deploy App Platform apps and read their logs"
+    - "Manage database clusters, their users and their firewall rules"
+    - "Switch between several accounts with named authentication contexts"
+    - "Get output as JSON to process it in your own scripts"
+es:
+  summary: "administra tu cuenta de DigitalOcean desde la terminal"
+  about: "doctl es el cliente de línea de órdenes de DigitalOcean: gestiona Droplets, clústeres de Kubernetes, bases de datos, apps de App Platform y otros recursos, para quien prefiere la terminal o los scripts al panel web. Necesita una cuenta de DigitalOcean; entra con doctl auth login o con un token de API."
+  features:
+    - "Crear, listar y borrar Droplets, y conectarte a ellos por SSH"
+    - "Crear clústeres de Kubernetes y guardar su kubeconfig para kubectl"
+    - "Desplegar apps en App Platform y leer sus registros"
+    - "Gestionar clústeres de bases de datos, sus usuarios y reglas de firewall"
+    - "Alternar entre varias cuentas con contextos de autenticación con nombre"
+    - "Obtener la salida en JSON para procesarla en tus scripts"

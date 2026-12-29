@@ -1,0 +1,19 @@
+checked: "2.75.0"
+related: [starship, sops, atuin, direnv]
+en:
+  about: "chezmoi keeps your configuration files (dotfiles) in a git repository and applies them to each machine you use. It is for anyone who wants the same setup on a laptop, a desktop and servers, with room for the differences between them and for secrets that must not sit in plain text. New versions arrive through apt, so you do not need chezmoi upgrade."
+  features:
+    - "Review with a diff what will change before applying it"
+    - "Adapt one file to each machine using templates"
+    - "Encrypt sensitive files before they go into the repository"
+    - "Pull secrets from password managers such as Bitwarden, 1Password or pass"
+    - "Set up a new machine from your repository with chezmoi init --apply"
+es:
+  summary: "gestor de dotfiles para varias máquinas desde un repositorio git"
+  about: "chezmoi guarda tus archivos de configuración (dotfiles) en un repositorio git y los aplica en cada máquina que usas. Es para quien quiere el mismo entorno en el portátil, el equipo de escritorio y los servidores, con margen para sus diferencias y para secretos que no deben quedar en texto plano. Las versiones nuevas llegan por apt, así que no necesitas chezmoi upgrade."
+  features:
+    - "Revisar con un diff lo que va a cambiar antes de aplicarlo"
+    - "Adaptar un mismo archivo a cada máquina con plantillas"
+    - "Cifrar los archivos confidenciales antes de que entren en el repositorio"
+    - "Tomar secretos de gestores de contraseñas como Bitwarden, 1Password o pass"
+    - "Preparar una máquina nueva desde tu repositorio con chezmoi init --apply"

@@ -1,0 +1,19 @@
+checked: "1.39.0"
+related: [uv, oxlint, direnv, bob]
+en:
+  about: "fnm (Fast Node Manager) keeps several versions of Node.js side by side and lets you pick one for each project. It needs a line in your shell setup to work, for example eval \"$(fnm env)\" in .bashrc, and a network connection to download versions."
+  features:
+    - "Install a specific version or the latest LTS"
+    - "Switch versions automatically on entering a folder, with --use-on-cd"
+    - "Follow the version written in .node-version or .nvmrc"
+    - "Set the default version for new terminals"
+    - "Run one command with another version without switching"
+es:
+  summary: "instala y cambia de versión de Node.js según el proyecto"
+  about: "fnm (Fast Node Manager) mantiene varias versiones de Node.js a la vez y te deja elegir una para cada proyecto. Para funcionar necesita una línea en la configuración de tu shell, por ejemplo eval \"$(fnm env)\" en .bashrc, y conexión a la red para descargar versiones."
+  features:
+    - "Instalar una versión concreta o la LTS más reciente"
+    - "Cambiar automáticamente de versión al entrar en una carpeta, con --use-on-cd"
+    - "Respetar la versión anotada en .node-version o .nvmrc"
+    - "Definir la versión predeterminada para las terminales nuevas"
+    - "Ejecutar una orden con otra versión sin cambiar la actual"

@@ -1,0 +1,21 @@
+checked: "1.2.4"
+related: [terraform-docs, sops, doctl]
+en:
+  about: "Terragrunt is a layer on top of OpenTofu or Terraform for infrastructure split into many modules: it reuses configuration between them and runs them in dependency order. You need OpenTofu or Terraform installed; neither is included. It uses tofu if it finds it, and terraform otherwise."
+  features:
+    - "Plan or apply many modules with a single command: run --all"
+    - "Pass outputs from one module into another through dependencies"
+    - "Share backend and input settings across modules from one place"
+    - "Generate a group of modules from a terragrunt.stack.hcl file"
+    - "List your modules and see the dependency tree between them"
+    - "Format and validate your HCL files"
+es:
+  summary: "orquesta módulos de OpenTofu o Terraform sin repetir configuración"
+  about: "Terragrunt es una capa sobre OpenTofu o Terraform para infraestructura repartida en muchos módulos: reutiliza la configuración entre ellos y los ejecuta en el orden de sus dependencias. Necesita OpenTofu o Terraform, que no vienen incluidos. Usa tofu si lo encuentra y, si no, terraform."
+  features:
+    - "Planificar o aplicar muchos módulos con una sola orden: run --all"
+    - "Pasar salidas de un módulo a otro mediante dependencias"
+    - "Compartir desde un solo sitio el backend y las variables entre módulos"
+    - "Generar un grupo de módulos a partir de un archivo terragrunt.stack.hcl"
+    - "Listar tus módulos y ver el árbol de dependencias entre ellos"
+    - "Formatear y validar tus archivos HCL"

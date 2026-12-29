@@ -1,0 +1,21 @@
+checked: "0.13.1"
+related: [lazydocker, k3d, act]
+en:
+  about: "dive opens a Docker or OCI image in the terminal and shows what each layer adds, changes or removes, plus an estimate of wasted space, so you can make the image smaller. It reads images from Docker, from Podman or from a docker-archive file."
+  features:
+    - "Browse the file tree of an image layer by layer"
+    - "Spot which files were added, modified or removed in each layer"
+    - "Estimate how much space is wasted by duplicated or leftover files"
+    - "Build an image with Docker and analyze it right away, using dive build"
+    - "Fail a CI job when an image wastes more space than you allow, with --ci"
+    - "Write the layer analysis to a JSON file with --json"
+es:
+  summary: "explora capa por capa lo que ocupa una imagen de contenedor"
+  about: "dive abre en la terminal una imagen Docker u OCI y enseña qué añade, cambia o borra cada capa, con una estimación del espacio desperdiciado, para que puedas reducirla. Toma las imágenes de Docker, de Podman o de un archivo docker-archive."
+  features:
+    - "Recorrer el árbol de archivos de una imagen capa por capa"
+    - "Ver qué archivos se añadieron, modificaron o eliminaron en cada capa"
+    - "Estimar cuánto espacio se pierde en archivos duplicados o sobrantes"
+    - "Construir una imagen con Docker y analizarla al momento, con dive build"
+    - "Hacer fallar la CI si una imagen desperdicia más de lo permitido, con --ci"
+    - "Guardar el análisis de las capas en un archivo JSON con --json"

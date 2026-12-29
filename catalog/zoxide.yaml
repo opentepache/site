@@ -1,0 +1,19 @@
+checked: "0.11.0"
+related: [fzf, atuin, yazi, starship]
+en:
+  about: "zoxide remembers the folders you visit and takes you back to them from a few letters. You use it through z and zi, not zoxide, after adding a line to your shell setup, for example eval \"$(zoxide init bash)\" in .bashrc. The interactive picker zi needs fzf."
+  features:
+    - "Jump to a folder you use often by typing part of its name"
+    - "Choose among several matches in an interactive list with zi"
+    - "Bring over your history from autojump, z, fasd or atuin"
+    - "Keep chosen folders out of the database with _ZO_EXCLUDE_DIRS"
+    - "Use other names instead of z and zi, such as cd and cdi, with --cmd"
+es:
+  summary: "cambia de carpeta escribiendo parte de su nombre"
+  about: "zoxide recuerda las carpetas que visitas y te lleva de vuelta a ellas con unas pocas letras. Se usa con las órdenes z y zi, tras añadir una línea a la configuración de tu shell, por ejemplo eval \"$(zoxide init bash)\" en .bashrc. El selector interactivo zi necesita fzf."
+  features:
+    - "Saltar a una carpeta habitual escribiendo parte de su nombre"
+    - "Elegir entre varias coincidencias en una lista interactiva con zi"
+    - "Traer tu historial desde autojump, z, fasd o atuin"
+    - "Dejar fuera de la base de datos ciertas carpetas con _ZO_EXCLUDE_DIRS"
+    - "Usar otros nombres en lugar de z y zi, como cd y cdi, con --cmd"

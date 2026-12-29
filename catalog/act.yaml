@@ -1,0 +1,21 @@
+checked: "0.2.99"
+related: [actionlint, zizmor, lazydocker, prek]
+en:
+  about: "act runs your GitHub Actions workflows on your own machine, so you can try a change to them without pushing a commit. The command is act-cli, and it needs Docker or a compatible engine to create the job containers."
+  features:
+    - "List the jobs of a repository and draw how their stages depend on each other"
+    - "Run all the jobs of an event, such as push, or only the job you name"
+    - "Pass secrets and variables on the command line or from files"
+    - "Run only the matrix combination you want to debug"
+    - "Choose which container image stands in for each GitHub runner"
+    - "Rerun the workflow automatically when the files of the repository change"
+es:
+  summary: "ejecutar en tu equipo los workflows de GitHub Actions"
+  about: "act ejecuta en tu equipo los workflows de GitHub Actions, para probar un cambio sin subir un commit. La orden es act-cli y necesita Docker o un motor compatible para crear los contenedores de cada job."
+  features:
+    - "Listar los jobs de un repositorio y dibujar cómo dependen unos de otros"
+    - "Ejecutar todos los jobs de un evento, como push, o solo el que indiques"
+    - "Pasar secretos y variables en la línea de órdenes o desde archivos"
+    - "Ejecutar solo la combinación de la matriz que quieras depurar"
+    - "Elegir la imagen de contenedor que sustituye a cada runner de GitHub"
+    - "Repetir el workflow automáticamente cuando cambian los archivos del repositorio"

@@ -1,0 +1,19 @@
+checked: "0.6.2"
+related: [typos, gitleaks, lazygit, ruff]
+en:
+  about: "prek installs and runs the Git hooks a project declares in .pre-commit-config.yaml or prek.toml, with no need for Python. It is for teams that already use pre-commit or want checks before each commit. Some hooks download their own tools the first time they run."
+  features:
+    - "Reuse your existing pre-commit configuration without rewriting it"
+    - "Run hooks on all files, on a directory or on the last commit"
+    - "Run hooks in parallel by giving them the same priority"
+    - "Keep separate configurations for each project of a monorepo"
+    - "Update the hook repositories to their latest versions"
+es:
+  summary: "gestor de hooks de Git compatible con pre-commit"
+  about: "prek instala y ejecuta los hooks de Git que un proyecto declara en .pre-commit-config.yaml o prek.toml, sin necesitar Python. Es para equipos que ya usan pre-commit o quieren revisiones antes de cada commit. Algunos hooks descargan sus herramientas la primera vez."
+  features:
+    - "Aprovechar tu configuración de pre-commit sin reescribirla"
+    - "Ejecutar los hooks sobre todos los archivos, un directorio o el último commit"
+    - "Ejecutar hooks en paralelo dándoles la misma prioridad"
+    - "Mantener una configuración distinta para cada proyecto de un monorepositorio"
+    - "Actualizar los repositorios de hooks a sus versiones más recientes"

@@ -17,6 +17,8 @@ import (
 	"syscall"
 	"time"
 
+	textcat "opentepache-site/catalog"
+	"opentepache-site/internal/catalog"
 	"opentepache-site/internal/config"
 	"opentepache-site/internal/lock"
 	"opentepache-site/internal/model"
@@ -46,6 +48,7 @@ const usage = `uso:
   opentepache-site publish  [--data DIR] [--dest NAME] [--dry-run] [--config FILE]
   opentepache-site preview  --in site.json --out DIR
   opentepache-site tutorials --in site.json
+  opentepache-site catalog  --in site.json
   opentepache-site serve    --dir DIR [--addr 127.0.0.1:8080]
   opentepache-site version`
 
@@ -142,7 +145,11 @@ func dispatch(ctx context.Context, args []string, stdout, stderr io.Writer) erro
 		if err != nil {
 			return err
 		}
-		if err := render.Build(m, *out, render.Options{Version: version.Version, Reserved: render.DefaultReserved(), Warn: warn(stderr), Tutorials: tuts}); err != nil {
+		texts, err := catalog.Load(textcat.FS)
+		if err != nil {
+			return err
+		}
+		if err := render.Build(m, *out, render.Options{Version: version.Version, Reserved: render.DefaultReserved(), Warn: warn(stderr), Tutorials: tuts, Catalog: texts}); err != nil {
 			return err
 		}
 		fmt.Fprintln(stdout, *out)
@@ -170,6 +177,33 @@ func dispatch(ctx context.Context, args []string, stdout, stderr io.Writer) erro
 			fmt.Fprintf(stdout, "%s: %s probado con %s, publicada %s (revisado el %s)\n", s.ID, s.Package, s.Tested, s.Current, s.Updated)
 		}
 		fmt.Fprintf(stdout, "%d tutoriales, %d paquetes por revisar\n", len(tuts), len(stale))
+		return nil
+	case "catalog":
+		// Los paquetes sin textos y los que se comprobaron con una versión
+		// distinta de la publicada (specs/021-package-pages de debfactory).
+		in := fs.String("in", "", "site.json")
+		if err := parse(); err != nil {
+			return err
+		}
+		if *in == "" {
+			return usageError{"catalog necesita --in FILE"}
+		}
+		m, err := model.Read(*in)
+		if err != nil {
+			return err
+		}
+		texts, err := catalog.Load(textcat.FS)
+		if err != nil {
+			return err
+		}
+		stale, missing := render.StaleCatalog(m, texts)
+		for _, p := range missing {
+			fmt.Fprintf(stdout, "%s: sin textos\n", p)
+		}
+		for _, s := range stale {
+			fmt.Fprintf(stdout, "%s: comprobado con %s, publicada %s\n", s.Package, s.Tested, s.Current)
+		}
+		fmt.Fprintf(stdout, "%d paquetes, %d sin textos, %d por revisar\n", len(m.Packages), len(missing), len(stale))
 		return nil
 	case "serve":
 		dir := fs.String("dir", "", "árbol generado")
@@ -213,7 +247,11 @@ func publish(ctx context.Context, cfg *config.Config, destName string, dry bool,
 	if err != nil {
 		return err
 	}
-	opt := render.Options{Version: version.Version, Reserved: gen.Reserved(), Keep: cfg.Keep, Warn: warn(stderr), Tutorials: tuts}
+	texts, err := catalog.Load(textcat.FS)
+	if err != nil {
+		return err
+	}
+	opt := render.Options{Version: version.Version, Reserved: gen.Reserved(), Keep: cfg.Keep, Warn: warn(stderr), Tutorials: tuts, Catalog: texts}
 	dir, err := render.BuildDigest(m, filepath.Join(cfg.Data, "site"), opt)
 	if err != nil {
 		return err

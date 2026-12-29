@@ -1,0 +1,21 @@
+checked: "0.25.2"
+related: [dive, k9s, lazygit, k3d]
+en:
+  about: "lazydocker puts your containers, Compose services, images and volumes on one terminal screen, with their logs and usage, and runs the usual actions with a key or the mouse. It saves you from typing docker commands over and over. It needs Docker installed, which is not included."
+  features:
+    - "Follow the logs of a container or a Compose service"
+    - "Watch CPU and memory graphs for each container"
+    - "Restart, stop or remove containers, and rebuild Compose services"
+    - "Open a shell in a container or attach to its main process"
+    - "Prune unused containers, images and volumes to free disk space"
+    - "Add your own commands in the configuration file"
+es:
+  summary: "interfaz de terminal para Docker y Docker Compose"
+  about: "lazydocker reúne en una pantalla de terminal tus contenedores, servicios de Compose, imágenes y volúmenes, con sus registros y consumo, y lanza las acciones habituales con una tecla o el ratón. Te ahorra repetir órdenes de docker. Necesita Docker instalado, que no viene incluido."
+  features:
+    - "Seguir los registros de un contenedor o de un servicio de Compose"
+    - "Ver gráficas de CPU y memoria de cada contenedor"
+    - "Reiniciar, parar o borrar contenedores, y reconstruir servicios de Compose"
+    - "Abrir una shell en un contenedor o conectarte a su proceso principal"
+    - "Limpiar contenedores, imágenes y volúmenes sin usar para liberar disco"
+    - "Añadir órdenes propias en el archivo de configuración"

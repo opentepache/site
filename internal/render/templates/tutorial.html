@@ -7,7 +7,7 @@
 <p class="lede">{{.Desc}}</p>
 <div class="block">
 <div class="panel-head"><p>{{t .T "install_note_before"}} <a href="{{.Home}}#add">{{t .T "install_note_link"}}</a></p><button class="copy" type="button" hidden data-copy="cmd-install" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
-<pre class="cmd" tabindex="0" aria-label="{{t .T "tut_install"}}"><code id="cmd-install">{{$v.Install}}</code></pre>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "tut_install"}}"><code id="cmd-install">{{sh $v.Install}}</code></pre>
 </div>
 {{if $v.Own}}<p class="hint">{{tf .T "tut_own" .M.Name}}</p>{{end}}
 {{$v.Body}}

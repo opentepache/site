@@ -13,6 +13,13 @@
   --code: #1b222c;
   --ok: #1f7a4d;
   --focus: #1b222c;
+  /* Terminal: oscura en los dos temas (specs/021-package-pages, FR-013) */
+  --term: #0d1116;
+  --term-bar: #1a2029;
+  --term-line: #2a3340;
+  --term-text: #e6edf3;
+  --term-dim: #a3afbb;
+  --term-mark: #f5c518;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -98,6 +105,7 @@ p { margin: .5rem 0 1rem; max-width: 72ch; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .section { padding: 0 0 3.5rem; }
 .hint { color: var(--dim); margin-top: 0; }
+.scroll + .hint, .distro + .hint { margin-top: 1rem; }
 
 /* Elegir distribución: radios y :has(), sin JavaScript */
 .distro { border: 1px solid var(--line); background: var(--surface); }
@@ -115,18 +123,34 @@ p { margin: .5rem 0 1rem; max-width: 72ch; }
   .distro:has(#d-debian:checked) .p-debian,
   .distro:has(#d-ubuntu:checked) .p-ubuntu { display: block; }
 }
-.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding: .6rem 1.25rem; color: var(--dim); border-bottom: 1px dashed var(--line); }
+/* Barra de la ventana de terminal */
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; min-height: 2.5rem; padding: .25rem .5rem .25rem 1rem; background: var(--term-bar); color: var(--term-dim); font-size: .8125rem; border-bottom: 1px solid var(--term-line); }
 .panel-head p { margin: 0; }
+.panel-head p::before { content: ">_"; content: ">_" / ""; color: var(--term-mark); font-weight: 700; margin-right: .6rem; }
+.file .panel-head p::before { content: "≡"; content: "≡" / ""; }
+.panel-head a { color: var(--term-mark); }
+.panel-head .when { color: var(--term-dim); }
+.panel-head :focus-visible, .cmd:focus-visible { outline-color: var(--term-mark); outline-offset: -2px; }
 
 /* Bloques de comandos */
-.cmd, .scroll { scrollbar-color: var(--line) var(--code-bg); }
-.cmd { margin: 0; padding: 1.1rem 1.25rem; background: var(--code-bg); color: var(--code); overflow-x: auto; line-height: 1.6; font-size: .875rem; }
+.scroll { scrollbar-color: var(--line) var(--code-bg); }
+.cmd { margin: 0; font-family: inherit; padding: .9rem 1rem; background: var(--term); color: var(--term-text); overflow-x: auto; line-height: 1.6; font-size: .875rem; scrollbar-color: var(--term-line) var(--term); }
 .cmd code { white-space: pre; font: inherit; }
-.block { border: 1px solid var(--line); background: var(--surface); margin: .5rem 0 1rem; }
+/* Símbolos fuera del texto: no se seleccionan ni se copian */
+.l { display: block; min-height: 1.6em; }
+.l::before { content: attr(data-p); color: var(--term-mark); font-weight: 700; user-select: none; -webkit-user-select: none; }
+.l.c::before { color: var(--term-dim); font-weight: 400; }
+.l.n { color: var(--term-dim); }
+.cmd.out { color: var(--term-dim); }
+.cmd + .cmd.out { padding-top: 0; margin-top: -.35rem; }
+.block { border: 1px solid var(--term-line); border-radius: 6px; overflow: hidden; background: var(--term); margin: .75rem 0 1.4rem; }
+.own .panel-head { min-height: 2.1rem; padding-top: 0; padding-bottom: 0; }
+.own .cmd { padding-top: .55rem; padding-bottom: .55rem; }
 /* Una orden por versión de la distribución, separadas */
-.own .cmd + .panel-head, .panel .cmd + .panel-head { border-top: 1px solid var(--line); }
+.own .cmd + .panel-head, .panel .cmd + .panel-head { border-top: 1px solid var(--term-line); }
 .version-note { margin: 0; padding: .6rem 1.25rem; border-bottom: 1px dashed var(--line); }
-button.copy { background: transparent; border: 1px solid var(--link); color: var(--link); padding: .3rem .8rem; min-height: 2rem; font-size: .8125rem; }
+button.copy:hover { border-color: var(--term-mark); }
+button.copy { flex: none; background: transparent; border: 1px solid transparent; color: var(--term-mark); padding: .3rem .8rem; min-height: 2rem; font-size: .8125rem; }
 code { font: inherit; }
 
 /* Tabla de paquetes */
@@ -193,12 +217,19 @@ tbody th a { font-weight: 700; }
 .yes { color: var(--ok); font-weight: 600; }
 .no { color: var(--dim); }
 
+/* Página de paquete completa (specs/021-package-pages de debfactory) */
+.man section ul { margin: 0 0 1rem; padding-left: 1.75rem; }
+.man section ul.tuts { padding-left: 0; }
+.man section li { max-width: 72ch; }
+.pkgtut h3 { margin: 0 0 .4rem; }
+.pkgtut + .pkgtut { margin-top: 1.5rem; }
+.kv th { width: 13rem; }
+
 /* Tutoriales (specs/020-tutorials de debfactory) */
 .tuts { list-style: none; margin: 0 0 2rem; padding: 0; }
 .tuts li { margin: 0 0 .9rem; }
 .tuts p { margin: 0; color: var(--dim); font-size: .8125rem; }
 .tut h2 { font-size: 1.25rem; color: var(--text); letter-spacing: 0; margin: 2.25rem 0 .6rem; }
-.tut .out { border-left: 3px solid var(--line); color: var(--dim); margin: .5rem 0 1rem; }
 .tut li { margin: .3rem 0; max-width: 72ch; }
 .tut p code, .tut li code, .tut td code { color: var(--code); background: var(--code-bg); padding: 0 .25em; }
 .tut .scroll { margin-bottom: 1rem; }

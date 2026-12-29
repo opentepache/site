@@ -12,12 +12,12 @@
 <div class="body">
 <div class="block">
 <div class="panel-head"><p>{{t .T "install_note_before"}} <a href="{{.Home}}#add">{{t .T "install_note_link"}}</a></p><button class="copy" type="button" hidden data-copy="cmd-install" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
-<pre class="cmd" tabindex="0" aria-label="{{t .T "man_synopsis"}}"><code id="cmd-install">{{$p.Install}}</code></pre>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "man_synopsis"}}"><code id="cmd-install">{{sh $p.Install}}</code></pre>
 </div>
 {{if $p.InstallOwn}}<p class="hint">{{tf .T "pkg_own_intro" $p.Name .M.Name}}</p>
 <div class="block own">{{range $p.InstallOwn}}
 <div class="panel-head"><p>{{.Label}} <span class="when">({{.Suite}})</span></p><button class="copy" type="button" hidden data-copy="cmd-own-{{.Suite}}" data-done="{{t $.T "copied"}}">{{t $.T "copy"}}</button></div>
-<pre class="cmd" tabindex="0" aria-label="{{tf $.T "pkg_own_note" $.M.Name}}: {{.Label}}"><code id="cmd-own-{{.Suite}}">{{.Cmd}}</code></pre>{{end}}
+<pre class="cmd" tabindex="0" aria-label="{{tf $.T "pkg_own_note" $.M.Name}}: {{.Label}}"><code id="cmd-own-{{.Suite}}">{{sh .Cmd}}</code></pre>{{end}}
 </div>
 <p class="hint">{{t .T "pkg_own_which"}} <code>grep Suites: {{sourcesFile}}</code></p>
 <p class="hint">{{t .T "pkg_own_why"}}</p>{{end}}
@@ -27,9 +27,15 @@
 <section aria-labelledby="h-description">
 <h2 id="h-description">{{t .T "man_description"}}</h2>
 <div class="body">
-{{if $d.Paras}}<div{{if $d.Lang}} lang="{{$d.Lang}}"{{end}} class="desc">{{range $d.Paras}}
+{{with .Text}}<div class="desc">
+<p>{{.About}}</p>
+<p>{{tf $.T "pkg_features" $p.Name}}</p>
+<ul>{{range .Features}}
+<li>{{.}}</li>{{end}}
+</ul>
+</div>{{else}}{{if $d.Paras}}<div{{if $d.Lang}} lang="{{$d.Lang}}"{{end}} class="desc">{{range $d.Paras}}
 <p>{{.}}</p>{{end}}
-</div>{{end}}
+</div>{{end}}{{end}}
 {{if $p.Upstream}}<p class="hint">{{tf .T "pkg_built" $cur.Upstream $p.Upstream $cur.Available}}</p>{{end}}
 </div>
 </section>
@@ -37,23 +43,45 @@
 {{with .PkgTuts}}<section aria-labelledby="h-tutorials">
 <h2 id="h-tutorials">{{t $.T "man_tutorials"}}</h2>
 <div class="body">
-<ul class="tuts">{{range .}}
-<li><a href="{{.Href}}"{{if .Lang}} lang="{{.Lang}}" hreflang="{{.Lang}}"{{end}}>{{.Title}}</a>{{if .Lang}} <span class="when">({{t $.T (key "tut_in_" .Lang)}})</span>{{end}}</li>{{end}}
+{{range .}}<div class="pkgtut">
+<h3><a href="{{.Href}}"{{if .Lang}} lang="{{.Lang}}" hreflang="{{.Lang}}"{{end}}>{{.Title}}</a>{{if .Lang}} <span class="when">({{t $.T (key "tut_in_" .Lang)}})</span>{{end}}</h3>
+<div{{if .Lang}} lang="{{.Lang}}"{{end}}>
+<p>{{.Desc}}</p>
+<ul>{{range .Steps}}
+<li>{{.}}</li>{{end}}
 </ul>
+</div>
+</div>
+{{end}}</div>
+</section>
+
+{{end}}{{with $p.Contents}}<section aria-labelledby="h-contents">
+<h2 id="h-contents">{{t $.T "man_contents"}}</h2>
+<div class="body">
+<table class="kv">
+<tbody>
+<tr><th scope="row">{{t $.T "ct_commands"}}</th><td>{{if .Commands}}{{range $i, $c := .Commands}}{{if $i}}, {{end}}<code>{{$c}}</code>{{end}}{{else}}{{t $.T "ct_none"}}{{end}}</td></tr>
+<tr><th scope="row">{{t $.T "ct_completions"}}</th><td>{{if .Completions}}{{join .Completions ", "}}{{else}}{{t $.T "ct_none"}}{{end}}</td></tr>
+<tr><th scope="row">{{t $.T "ct_man"}}</th><td>{{if .ManPages}}{{t $.T "available"}}{{else}}{{t $.T "ct_none"}}{{end}}</td></tr>
+<tr><th scope="row">{{t $.T "ct_size"}}</th><td>{{tf $.T "ct_size_value" (size .Download) (kib .Installed) .Arch}}</td></tr>
+<tr><th scope="row">{{t $.T "ct_depends"}}</th><td>{{if .Depends}}{{join .Depends ", "}}{{else}}{{t $.T "ct_no_depends"}}{{end}}</td></tr>
+</tbody>
+</table>
 </div>
 </section>
 
-{{end}}<section aria-labelledby="h-availability">
+{{end}}{{$date := distroDate .M}}<section aria-labelledby="h-availability">
 <h2 id="h-availability">{{t .T "man_availability"}}</h2>
 <div class="body">
 <div class="scroll" tabindex="0" role="region" aria-labelledby="h-availability">
 <table>
-<thead><tr><th scope="col">{{t .T "col_distro"}}</th>{{range .M.Repo.Architectures}}<th scope="col">{{.}}</th>{{end}}</tr></thead>
+<thead><tr><th scope="col">{{t .T "col_distro"}}</th>{{if $date}}<th scope="col">{{t .T "col_theirs"}}</th><th scope="col">{{t .T "col_ours"}}</th>{{end}}{{range .M.Repo.Architectures}}<th scope="col">{{.}}</th>{{end}}</tr></thead>
 <tbody>{{range .M.Repo.Suites}}{{$suite := .Name}}
-<tr><th scope="row">{{.Label}} <span class="when">({{.Name}})</span>{{if and $cur.SuiteVersions (has $cur.Suites $suite)}} <code>{{$cur.SuiteVersion $suite}}</code>{{end}}{{if has $cur.Suites $suite}}{{with $.M.DerivativesOf $suite}}<span class="except">{{t $.T "derived_row"}} {{range $i, $d := .}}{{if $i}}, {{end}}{{$d.Label}}{{end}}</span>{{end}}{{end}}</th>{{range $.M.Repo.Architectures}}{{if and (has $cur.Suites $suite) (has $cur.Architectures .)}}<td class="yes">{{t $.T "available"}}</td>{{else}}<td class="no">{{t $.T "not_available"}}</td>{{end}}{{end}}</tr>{{end}}
+<tr><th scope="row">{{.Label}} <span class="when">({{.Name}})</span>{{if and $cur.SuiteVersions (has $cur.Suites $suite)}} <code>{{$cur.SuiteVersion $suite}}</code>{{end}}{{if has $cur.Suites $suite}}{{with $.M.DerivativesOf $suite}}<span class="except">{{t $.T "derived_row"}} {{range $i, $d := .}}{{if $i}}, {{end}}{{$d.Label}}{{end}}</span>{{end}}{{end}}</th>{{if $date}}{{$r := distroOf $.M $p $suite}}<td{{if not $r.Included}} class="no"{{end}}>{{if not $r.Known}}?{{else if not $r.Included}}{{t $.T "theirs_none"}}{{else if $r.Version}}{{$r.Version}}{{else}}{{t $.T "theirs_some"}}{{end}}</td>{{if has $cur.Suites $suite}}<td class="ver">{{$cur.Upstream}}</td>{{else}}<td class="no">—</td>{{end}}{{end}}{{range $.M.Repo.Architectures}}{{if and (has $cur.Suites $suite) (has $cur.Architectures .)}}<td class="yes">{{t $.T "available"}}</td>{{else}}<td class="no">{{t $.T "not_available"}}</td>{{end}}{{end}}</tr>{{end}}
 </tbody>
 </table>
 </div>
+{{if $date}}<p class="hint">{{with distroAlias $p}}{{tf $.T "theirs_alias" . $p.Name}} {{end}}{{tf .T "theirs_date" $date}}</p>{{end}}
 {{range $p.Excluded}}<p class="hint">{{tf $.T "not_on" (suiteLabel $.M .Suite)}}: <span lang="en">{{.Reason}}</span></p>{{end}}
 {{range $p.ExcludedArches}}<p class="hint">{{tf $.T "not_for" .Arch}}: <span lang="en">{{.Reason}}</span></p>{{end}}
 </div>
@@ -65,7 +93,7 @@
 <p>{{t .T "source_intro"}}</p>
 <div class="block">
 <div class="panel-head"><p>{{t .T "source_note"}}</p><button class="copy" type="button" hidden data-copy="cmd-source" data-done="{{t .T "copied"}}">{{t .T "copy"}}</button></div>
-<pre class="cmd" tabindex="0" aria-label="{{t .T "source_title"}}"><code id="cmd-source">{{$cur.Source}}</code></pre>
+<pre class="cmd" tabindex="0" aria-label="{{t .T "source_title"}}"><code id="cmd-source">{{sh $cur.Source}}</code></pre>
 </div>
 </div>
 </section>{{end}}
@@ -84,6 +112,26 @@
 </div>
 </div>
 </section>{{end}}
+
+{{with .Related}}<section aria-labelledby="h-related">
+<h2 id="h-related">{{t $.T "man_related"}}</h2>
+<div class="body">
+<ul class="tuts">{{range .}}{{$rs := summary . $.Lang}}
+<li><a href="{{$.Home}}packages/{{.Name}}/">{{.Name}}</a><p{{if $rs.Lang}} lang="{{$rs.Lang}}"{{end}}>{{$rs.Text}}</p></li>{{end}}
+</ul>
+</div>
+</section>{{end}}
+
+<section aria-labelledby="h-help">
+<h2 id="h-help">{{t .T "man_help"}}</h2>
+<div class="body">
+<ul>
+{{if .M.Source}}<li>{{t .T "help_package"}} <a href="{{.M.Source}}/issues">{{tf .T "help_report" .M.Name}}</a></li>
+{{end}}{{if $p.Upstream}}<li>{{tf .T "help_program" $p.Name}} <a href="https://github.com/{{$p.Upstream}}/issues" rel="noopener">{{tf .T "help_report" $p.Upstream}}</a></li>
+<li><a href="{{.Release}}" rel="noopener">{{tf .T "help_news" $cur.Upstream}}</a></li>
+{{end}}</ul>
+</div>
+</section>
 </article>
 
 <aside class="facts" aria-labelledby="h-facts">

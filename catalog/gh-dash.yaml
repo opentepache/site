@@ -1,0 +1,19 @@
+checked: "4.28.1"
+related: [lazygit, act, difftastic]
+en:
+  about: "gh-dash is a terminal dashboard that gathers your GitHub pull requests, issues and notifications in sections you define with search filters, so you can act on them without opening the browser. It needs the gh command installed and logged in with your account."
+  features:
+    - "Define sections of pull requests and issues with GitHub search filters"
+    - "Read the diff of a pull request, comment on it, approve it and merge it"
+    - "Check out a pull request in your local clone, once its path is in the configuration"
+    - "Mark notifications as read or done, or unsubscribe from a thread"
+    - "Set your own key bindings and run your own commands from the dashboard"
+es:
+  summary: "panel de terminal para pull requests e issues de GitHub"
+  about: "gh-dash es un panel de terminal que reúne tus pull requests, issues y notificaciones de GitHub en secciones que defines con filtros de búsqueda, para atenderlos sin abrir el navegador. Necesita la orden gh instalada y con la sesión de tu cuenta iniciada."
+  features:
+    - "Definir secciones de pull requests e issues con filtros de búsqueda de GitHub"
+    - "Leer las diferencias de un pull request, comentarlo, aprobarlo y fusionarlo"
+    - "Pasar a la rama de un pull request en tu clon local, si configuras su ruta"
+    - "Marcar notificaciones como leídas o hechas, o dejar de seguir un hilo"
+    - "Configurar tus atajos de teclado y lanzar tus propias órdenes desde el panel"

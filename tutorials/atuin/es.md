@@ -142,7 +142,7 @@ La última búsqueda no imprime nada.
 Sincronizar es opcional. Sube tu historial, cifrado en tu equipo, al servidor de Atuin o a uno propio. Crea la cuenta en el primer equipo, imprime tu clave de cifrado y guárdala en un lugar seguro:
 
 ```sh norun
-atuin register -u <username> -e <email>
+atuin register -u USERNAME -e EMAIL
 atuin key
 atuin sync
 ```
@@ -150,7 +150,7 @@ atuin sync
 En el otro equipo, entra con el mismo usuario. Atuin pide la contraseña y la clave:
 
 ```sh norun
-atuin login -u <username>
+atuin login -u USERNAME
 atuin sync
 ```
 

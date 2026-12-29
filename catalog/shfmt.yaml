@@ -1,0 +1,19 @@
+checked: "3.15.0"
+related: [just, prek, actionlint]
+en:
+  about: "shfmt rewrites shell scripts with a consistent layout, much as other formatters do for their languages. It is for anyone who maintains scripts, alone or in a team, and wants to stop arguing about indentation. It understands POSIX sh, Bash, mksh, Bats and zsh, and can run in an editor, a git hook or continuous integration."
+  features:
+    - "Rewrite files in place or show the changes as a diff"
+    - "Fail a check when a script is not formatted"
+    - "Set indentation and style with flags or an EditorConfig file"
+    - "Format every shell script found in a directory tree"
+    - "Simplify redundant constructs in the code"
+es:
+  summary: "formateador de scripts de shell para POSIX sh, Bash, mksh, Bats y zsh"
+  about: "shfmt reescribe los scripts de shell con una disposición uniforme, como hacen otros formateadores con sus lenguajes. Es para quien mantiene scripts, a solas o en equipo, y quiere dejar de discutir sobre la sangría. Entiende POSIX sh, Bash, mksh, Bats y zsh, y se puede usar desde un editor, un hook de git o la integración continua."
+  features:
+    - "Reescribir los archivos o mostrar los cambios como un diff"
+    - "Hacer fallar una comprobación si un script no está formateado"
+    - "Fijar la sangría y el estilo con opciones o con un archivo EditorConfig"
+    - "Formatear todos los scripts de shell de un árbol de directorios"
+    - "Simplificar las construcciones redundantes del código"

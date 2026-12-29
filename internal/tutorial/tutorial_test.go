@@ -85,7 +85,7 @@ func TestHTML(t *testing.T) {
 	}
 	for _, want := range []string{
 		`<h2 id="s-que-archivos-n">`, `<h2 id="s-que-archivos-n-2">`,
-		`<code id="code-1">echo &#34;&lt;b&gt;&#34; &amp;&amp; ls</code>`, `data-copy="code-1" data-done="copiado">copiar</button>`,
+		`<code id="code-1"><span class="l" data-p="$ ">echo &#34;&lt;b&gt;&#34; &amp;&amp; ls</span></code>`, `data-copy="code-1" data-done="copiado">copiar</button>`,
 		`<pre class="cmd out" tabindex="0" aria-label="Resultado"><code>a &lt; b</code></pre>`,
 		`<div class="scroll" tabindex="0"><table>`, `<th scope="col">Tecla</th>`, "</tbody>\n</table></div>", `<a href="../a/">`,
 	} {

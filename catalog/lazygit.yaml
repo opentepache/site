@@ -1,0 +1,21 @@
+checked: "0.69.0"
+related: [jjui, gh-dash, jujutsu, difftastic, prek]
+en:
+  about: "lazygit is a terminal interface for git that shows files, branches, commits and stashes in panels and works with single keys. It is for people who want to do delicate operations, such as partial commits or rebases, without memorizing git options."
+  features:
+    - "Stage individual lines or whole hunks of a changed file"
+    - "Reorder, squash, edit or drop commits with an interactive rebase"
+    - "Copy commits from one branch and cherry-pick them onto another"
+    - "Amend an old commit with the changes you have staged"
+    - "Undo the last action on commits and branches with a key"
+    - "Create a worktree from a branch and switch to it"
+es:
+  summary: "interfaz de terminal sencilla para git"
+  about: "lazygit es una interfaz de terminal para git que muestra archivos, ramas, commits y stashes en paneles y se maneja con una tecla por acción. Es para quien quiere hacer operaciones delicadas, como commits parciales o rebases, sin memorizar opciones de git."
+  features:
+    - "Preparar líneas sueltas o bloques enteros de un archivo modificado"
+    - "Reordenar, unir, editar o descartar commits con un rebase interactivo"
+    - "Copiar commits de una rama y aplicarlos en otra con cherry-pick"
+    - "Enmendar un commit antiguo con los cambios que tienes preparados"
+    - "Deshacer con una tecla la última acción sobre commits y ramas"
+    - "Crear un árbol de trabajo desde una rama y pasar a él"

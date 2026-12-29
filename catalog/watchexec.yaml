@@ -1,0 +1,19 @@
+checked: "2.10.0"
+related: [just, air, hyperfine]
+en:
+  about: "watchexec watches a folder and runs the command you give it whenever a file changes. It suits anyone who repeats the same step after saving, such as compiling, testing or restarting a server, and it works with any language or build tool."
+  features:
+    - "Rerun your tests or your build every time you save a file"
+    - "Restart a server or another long-running process when its code changes"
+    - "Limit the watch to certain folders and file extensions"
+    - "Skip the files that your .gitignore already excludes"
+    - "Clear the screen before each run or get a desktop notification"
+es:
+  summary: "ejecuta una orden cada vez que cambian tus archivos"
+  about: "watchexec vigila una carpeta y ejecuta la orden que le indiques cada vez que cambia un archivo. Sirve a quien repite el mismo paso después de guardar, como compilar, probar o reiniciar un servidor, y funciona con cualquier lenguaje o herramienta de compilación."
+  features:
+    - "Repetir las pruebas o la compilación cada vez que guardas un archivo"
+    - "Reiniciar un servidor u otro proceso de larga duración cuando cambia su código"
+    - "Limitar la vigilancia a ciertas carpetas y extensiones de archivo"
+    - "Pasar por alto los archivos que tu .gitignore ya excluye"
+    - "Limpiar la pantalla antes de cada ejecución o recibir un aviso de escritorio"

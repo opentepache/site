@@ -1,0 +1,21 @@
+checked: "3.33.2"
+related: [typos, hugo, prek]
+en:
+  about: "Vale checks written text against style rules defined in YAML, either your team's or published guides such as Google's or Microsoft's. It is for people who write documentation. You tell it which styles to apply in a .vale.ini file."
+  features:
+    - "Check Markdown, AsciiDoc, reStructuredText and HTML without flagging code"
+    - "Check the prose in source code comments"
+    - "Write your own rules for terms, repetitions or banned phrases"
+    - "Download style packages with vale sync"
+    - "Set the minimum alert level and get the results as JSON"
+    - "Test your rules against example cases"
+es:
+  summary: "revisar el estilo de tu documentación con reglas propias"
+  about: "Vale revisa un texto según reglas de estilo escritas en YAML, las de tu equipo o las de guías publicadas como las de Google o Microsoft. Es para quien escribe documentación. Los estilos que debe aplicar se indican en un archivo .vale.ini."
+  features:
+    - "Revisar Markdown, AsciiDoc, reStructuredText y HTML sin marcar el código"
+    - "Comprobar la redacción de los comentarios del código fuente"
+    - "Escribir tus propias reglas sobre términos, repeticiones o frases vetadas"
+    - "Descargar paquetes de estilo con vale sync"
+    - "Fijar el nivel mínimo de aviso y obtener el resultado en JSON"
+    - "Probar tus reglas con casos de ejemplo"

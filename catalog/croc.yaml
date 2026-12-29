@@ -1,0 +1,21 @@
+checked: "11.7.5"
+related: [rustic, yazi, xh]
+en:
+  about: "croc sends files and folders from one computer to another: the sender gets a code phrase and the receiver types it. Transfers are end-to-end encrypted and need no open ports, because by default they rely on public relays. The receiver can use croc or a browser."
+  features:
+    - "Send several files or whole folders with a single code phrase"
+    - "Resume a transfer that was interrupted"
+    - "Send a piece of text or pipe data through standard input"
+    - "Show a QR code so the other person can receive from the browser"
+    - "Share a terminal session with someone else using croc ssh"
+    - "Run your own relay instead of the public one"
+es:
+  summary: "enviar archivos cifrados de un equipo a otro con un código"
+  about: "croc envía archivos y carpetas de un equipo a otro: quien envía obtiene una frase de código y quien recibe la escribe. La transferencia va cifrada de extremo a extremo y no exige abrir puertos, pues por defecto se apoya en relés públicos. Se recibe con croc o con el navegador."
+  features:
+    - "Enviar varios archivos o carpetas enteras con una sola frase de código"
+    - "Reanudar una transferencia que se quedó a medias"
+    - "Enviar un texto suelto o datos por la entrada estándar"
+    - "Mostrar un código QR para que la otra persona reciba desde el navegador"
+    - "Compartir una sesión de terminal con otra persona mediante croc ssh"
+    - "Montar tu propio relé en lugar del público"

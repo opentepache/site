@@ -1,0 +1,19 @@
+checked: "0.72.0"
+related: [jujutsu, lazygit, ast-grep, gh-dash]
+en:
+  about: "difftastic compares two versions of a file by the syntax of its language, so reformatted code does not show up as changed and you see the expressions that really differ. It is for reviewing code changes. The command is difft, and git can use it to show diffs."
+  features:
+    - "See the changes of git diff, show and log with a syntax-aware view"
+    - "Compare two directories, matching the files by name"
+    - "Read a file with merge conflicts as a comparison of both sides"
+    - "Choose between a two-column and a single-column view"
+    - "Leave comments out of the comparison to focus on the code"
+es:
+  summary: "comparar código según su sintaxis, no línea por línea"
+  about: "difftastic compara dos versiones de un archivo según la sintaxis de su lenguaje: el código que solo cambió de formato no aparece y ves las expresiones que de verdad difieren. Sirve para revisar cambios. La orden es difft y git puede usarla para sus diferencias."
+  features:
+    - "Ver los cambios de git diff, show y log según la sintaxis del código"
+    - "Comparar dos directorios emparejando los archivos por su nombre"
+    - "Leer un archivo con conflictos de fusión como una comparación de sus dos lados"
+    - "Elegir entre una vista a dos columnas y otra de una sola"
+    - "Dejar los comentarios fuera de la comparación para centrarte en el código"

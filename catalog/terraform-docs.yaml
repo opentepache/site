@@ -1,0 +1,21 @@
+checked: "0.25.1"
+related: [terragrunt, prek, vale]
+en:
+  about: "terraform-docs reads a Terraform module and writes reference documentation with its inputs, outputs, providers, modules and resources. It is for module authors who want the README to match the code. It works from the source files, so Terraform itself is not needed."
+  features:
+    - "Generate Markdown as tables or as a document"
+    - "Insert the result between markers in your README without touching the rest"
+    - "Fail a CI check when the documentation is out of date"
+    - "Choose which sections to show and how to sort them"
+    - "Export as AsciiDoc, JSON, YAML, TOML, XML or a tfvars template"
+    - "Keep the options in a .terraform-docs.yml file in the repository"
+es:
+  summary: "genera la documentación de tus módulos de Terraform"
+  about: "terraform-docs lee un módulo de Terraform y escribe su documentación de referencia: entradas, salidas, proveedores, módulos y recursos. Es para quien mantiene módulos y quiere que el README coincida con el código. Trabaja sobre los archivos fuente, sin necesitar Terraform."
+  features:
+    - "Generar Markdown en forma de tablas o de documento"
+    - "Insertar el resultado entre marcas en tu README sin tocar el resto"
+    - "Hacer fallar la CI cuando la documentación está desactualizada"
+    - "Elegir qué secciones mostrar y cómo ordenarlas"
+    - "Exportar en AsciiDoc, JSON, YAML, TOML, XML o como plantilla tfvars"
+    - "Guardar las opciones en un archivo .terraform-docs.yml del repositorio"

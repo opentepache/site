@@ -1,0 +1,19 @@
+checked: "1.35.0"
+related: [k9s, hl, k3d]
+en:
+  about: "stern follows the logs of several Kubernetes pods and containers at once, picked by name with a regular expression or by label, and colors each source. New pods join as they appear, which helps during deployments. It uses your kubeconfig and needs access to a cluster."
+  features:
+    - "Select pods by name pattern, label, node or namespace"
+    - "Filter containers and exclude the ones that only add noise"
+    - "Include, exclude or highlight lines with regular expressions"
+    - "Show only recent lines, by age or by line count, with timestamps"
+    - "Format output as raw text, JSON or your own template"
+es:
+  summary: "sigue a la vez los registros de muchos pods de Kubernetes"
+  about: "stern sigue a la vez los registros de varios pods y contenedores de Kubernetes, elegidos por nombre con una expresión regular o por etiqueta, y da un color a cada origen. Los pods nuevos se suman solos, algo útil en un despliegue. Usa tu kubeconfig y necesita acceso a un clúster."
+  features:
+    - "Elegir pods por patrón de nombre, etiqueta, nodo o namespace"
+    - "Filtrar contenedores y excluir los que solo meten ruido"
+    - "Incluir, excluir o resaltar líneas con expresiones regulares"
+    - "Mostrar solo lo reciente, por antigüedad o número de líneas, con su hora"
+    - "Dar formato a la salida: texto crudo, JSON o tu propia plantilla"

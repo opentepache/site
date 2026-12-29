@@ -1,0 +1,19 @@
+checked: "3.13.3"
+related: [gitleaks, yq, rustic, chezmoi]
+en:
+  about: "SOPS encrypts the values in YAML, JSON, ENV and INI files and leaves the key names readable, so you can keep secrets in a repository and still review changes. It is for developers and operations teams. You need an age or PGP key, or a service such as AWS KMS or Vault."
+  features:
+    - "Edit an encrypted file in your editor and save it encrypted again"
+    - "Encrypt only the keys that match a pattern and leave the rest in plain text"
+    - "Set rules in .sops.yaml for which keys encrypt each file"
+    - "Pass decrypted values to a program as environment variables"
+    - "Add or remove recipients and rotate the data key"
+es:
+  summary: "cifrar secretos en archivos que se pueden versionar"
+  about: "SOPS cifra los valores de archivos YAML, JSON, ENV e INI y deja legibles los nombres de las claves, para guardar secretos en un repositorio y seguir revisando sus cambios. Es para desarrollo y operaciones. Necesitas una clave age o PGP, o un servicio como AWS KMS o Vault."
+  features:
+    - "Editar un archivo cifrado en tu editor y guardarlo cifrado de nuevo"
+    - "Cifrar solo las claves que coincidan con un patrón y dejar el resto a la vista"
+    - "Fijar en .sops.yaml reglas sobre qué claves cifran cada archivo"
+    - "Entregar los valores descifrados a un programa como variables de entorno"
+    - "Añadir o quitar destinatarios y renovar la clave de datos"

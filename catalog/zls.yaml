@@ -1,0 +1,21 @@
+checked: "0.17.1"
+related: [zig, neovim, fresh-editor]
+en:
+  about: "ZLS is the language server for Zig: it adds code assistance to any editor that speaks the Language Server Protocol, so you have to set the editor up to use the zls command. Its version should match your Zig version in major and minor number, here 0.17."
+  features:
+    - "Complete code and read documentation on hover"
+    - "Jump to definitions and find every reference to a symbol"
+    - "Rename a symbol across your code"
+    - "See errors while you write, with optional checking on each save"
+    - "Format files in the same style as zig fmt"
+    - "Show inferred types as inlay hints next to the code"
+es:
+  summary: "servidor de lenguaje de Zig para tu editor"
+  about: "ZLS es el servidor de lenguaje de Zig: aporta ayuda al programar en cualquier editor compatible con el Language Server Protocol, donde tendrás que indicar que use la orden zls. Su versión debe coincidir con la de tu Zig en los dos primeros números, en este caso 0.17."
+  features:
+    - "Completar código y leer la documentación al pasar sobre un símbolo"
+    - "Saltar a las definiciones y encontrar todas las referencias a un símbolo"
+    - "Renombrar un símbolo en todo tu código"
+    - "Ver errores mientras escribes, con una comprobación opcional al guardar"
+    - "Dar formato a los archivos con el mismo estilo que zig fmt"
+    - "Ver los tipos deducidos como indicaciones junto al código"

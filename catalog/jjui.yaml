@@ -1,0 +1,21 @@
+checked: "0.10.14"
+related: [jujutsu, lazygit, difftastic]
+en:
+  about: "jjui is a terminal interface for Jujutsu repositories: you move through the revision tree and reorganize it with a few keys instead of typing revision identifiers. It is for people who already use or are learning Jujutsu, and needs the jj command installed."
+  features:
+    - "Rebase a revision or a branch by picking the destination in the tree"
+    - "Squash and split revisions, and restore individual files"
+    - "Preview the details and diff of the selected revision or file"
+    - "Go back to an earlier state from the operation log"
+    - "Move bookmarks and push or fetch from the Git remote"
+    - "Filter the visible revisions with revsets, with autocompletion"
+es:
+  summary: "interfaz de terminal para trabajar con Jujutsu"
+  about: "jjui es una interfaz de terminal para repositorios de Jujutsu: recorres el árbol de revisiones y lo reorganizas con pocas teclas, sin escribir identificadores. Es para quien ya usa Jujutsu o lo está aprendiendo, y necesita que la orden jj esté instalada."
+  features:
+    - "Reubicar una revisión o una rama eligiendo el destino en el árbol"
+    - "Unir y dividir revisiones, y restaurar archivos sueltos"
+    - "Ver en una vista previa el detalle y los cambios de lo seleccionado"
+    - "Volver a un estado anterior desde el registro de operaciones"
+    - "Mover marcadores y enviar o traer cambios del remoto de Git"
+    - "Filtrar las revisiones visibles con revsets y autocompletado"

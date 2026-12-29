@@ -1,0 +1,21 @@
+checked: "0.17.1"
+related: [zls, hyperfine, neovim]
+en:
+  about: "Zig is a general-purpose programming language for software close to the machine. The package brings the compiler, the build system, the standard library and a C and C++ compiler that also builds for other platforms. The language has not reached 1.0, so it still changes."
+  features:
+    - "Start a project with zig init and build it with zig build"
+    - "Compile and run a single file with zig run"
+    - "Run the tests written inside your code with zig test"
+    - "Build C and C++ programs for another architecture with zig cc"
+    - "Turn C headers or code into Zig with zig translate-c"
+    - "Format your source files with zig fmt"
+es:
+  summary: "lenguaje Zig con compilador, sistema de compilación y compilador de C"
+  about: "Zig es un lenguaje de programación de propósito general pensado para software cercano a la máquina. El paquete trae el compilador, el sistema de compilación, la biblioteca estándar y un compilador de C y C++ que genera para otras plataformas. El lenguaje aún no llega a la 1.0 y sigue cambiando."
+  features:
+    - "Empezar un proyecto con zig init y compilarlo con zig build"
+    - "Compilar y ejecutar un solo archivo con zig run"
+    - "Ejecutar las pruebas escritas dentro del código con zig test"
+    - "Compilar programas de C y C++ para otra arquitectura con zig cc"
+    - "Traducir cabeceras o código de C a Zig con zig translate-c"
+    - "Dar un formato uniforme a tu código con zig fmt"

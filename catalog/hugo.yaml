@@ -1,0 +1,21 @@
+checked: "0.173.1"
+related: [vale, monolith, watchexec]
+en:
+  about: "Hugo turns Markdown content and templates into a static website that you can host on any web server. It suits blogs, documentation and project or company sites. You start a project with hugo new project, preview it locally with hugo server and publish the files it generates."
+  features:
+    - "Preview the site locally with live reload as you edit"
+    - "Create new pages from templates, with the date and title filled in"
+    - "Bundle and minify JavaScript, and add a content hash to file names"
+    - "Share themes and components between sites with Hugo Modules, if you have Go"
+    - "Include drafts and future-dated posts only when you ask for them"
+    - "Bring an existing Jekyll site over with hugo import jekyll"
+es:
+  summary: "genera sitios web estáticos a partir de Markdown"
+  about: "Hugo convierte contenido en Markdown y plantillas en un sitio estático que puedes alojar en cualquier servidor web. Va bien para blogs, documentación y páginas de proyectos o empresas. Creas el proyecto con hugo new project, lo previsualizas con hugo server y publicas los archivos que genera."
+  features:
+    - "Previsualizar el sitio en local, con recarga automática mientras editas"
+    - "Crear páginas nuevas desde plantillas, con fecha y título ya puestos"
+    - "Empaquetar y minificar JavaScript, y añadir un hash al nombre de los archivos"
+    - "Compartir temas y componentes entre sitios con Hugo Modules, si tienes Go"
+    - "Incluir borradores y entradas con fecha futura solo cuando lo pidas"
+    - "Traer un sitio de Jekyll ya existente con hugo import jekyll"

@@ -1,0 +1,19 @@
+checked: "0.17.8"
+related: [ty, uv, prek]
+en:
+  about: "Ruff checks Python code for mistakes and style problems and also formats it, in a single command line tool that covers what Flake8, isort and Black are often used for. It reads its settings from pyproject.toml or ruff.toml."
+  features:
+    - "Check your code with ruff check and fix many warnings with --fix"
+    - "Format whole files with ruff format, in a style compatible with Black"
+    - "Choose which families of rules apply to your project"
+    - "Ask for the explanation of any rule with ruff rule"
+    - "Recheck automatically while you edit, with --watch"
+es:
+  summary: "analiza y da formato a código Python"
+  about: "Ruff busca fallos y problemas de estilo en código Python y además le da formato, con una sola herramienta que cubre lo que suele hacerse con Flake8, isort y Black. Lee su configuración de pyproject.toml o de ruff.toml."
+  features:
+    - "Revisar el código con ruff check y corregir muchos avisos con --fix"
+    - "Dar formato a los archivos con ruff format, en un estilo compatible con Black"
+    - "Elegir qué familias de reglas se aplican a tu proyecto"
+    - "Pedir la explicación de cualquier regla con ruff rule"
+    - "Repetir la revisión automáticamente mientras editas, con --watch"

@@ -1,0 +1,21 @@
+checked: "0.7.0"
+related: [lazygit, lazydocker, superfile, xh]
+en:
+  about: "lazysql is a terminal interface for looking through databases and changing their data without typing every query. It connects to PostgreSQL, MySQL, SQLite, SQL Server and ClickHouse, using a connection URL or connections saved in its configuration."
+  features:
+    - "Save several connections and switch between them"
+    - "Filter the rows of a table with a WHERE condition"
+    - "Edit, add or delete rows and then save the pending changes"
+    - "Write SQL queries in the built-in editor and reuse them from history"
+    - "Export a table or a query result to CSV"
+    - "Open a connection in read-only mode to avoid accidents"
+es:
+  summary: "interfaz de terminal para explorar y editar bases de datos"
+  about: "lazysql es una interfaz de terminal para recorrer bases de datos y cambiar sus datos sin escribir cada consulta. Se conecta a PostgreSQL, MySQL, SQLite, SQL Server y ClickHouse, con una URL de conexión o con las conexiones guardadas en su configuración."
+  features:
+    - "Guardar varias conexiones y pasar de una a otra"
+    - "Filtrar las filas de una tabla con una condición WHERE"
+    - "Editar, añadir o borrar filas y guardar después los cambios pendientes"
+    - "Escribir consultas SQL en el editor integrado y recuperarlas del historial"
+    - "Exportar a CSV una tabla o el resultado de una consulta"
+    - "Abrir una conexión en modo de solo lectura para evitar accidentes"

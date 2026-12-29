@@ -1,0 +1,19 @@
+checked: "1.8.0"
+related: [yazi, ghostty, monolith, superfile]
+en:
+  about: "viu shows images inside the terminal, handy when you work over SSH or do not want to leave the shell to look at a file. It draws with the Kitty, iTerm or Sixel graphics protocol if your terminal supports one, and with coloured half blocks otherwise, at lower detail."
+  features:
+    - "Set the width or height at which an image is drawn"
+    - "Play animated GIFs and, except with the iTerm protocol, set their frame rate"
+    - "Walk through a folder and show its images, each with its file name"
+    - "Read an image from standard input, for example from a pipe"
+    - "Force a graphics protocol or plain colour blocks if auto-detection fails"
+es:
+  summary: "visor de imágenes para la terminal"
+  about: "viu muestra imágenes dentro de la terminal, útil si trabajas por SSH o no quieres salir de la consola para ver un archivo. Usa el protocolo gráfico de Kitty, iTerm o Sixel si tu terminal admite alguno; si no, dibuja con medios bloques de color, con menos detalle."
+  features:
+    - "Fijar el ancho o el alto con el que se dibuja una imagen"
+    - "Reproducir GIF animados y, salvo con el protocolo de iTerm, elegir su velocidad"
+    - "Recorrer una carpeta y ver sus imágenes, cada una con su nombre de archivo"
+    - "Leer una imagen desde la entrada estándar, por ejemplo de una tubería"
+    - "Forzar un protocolo gráfico o los bloques de color si la detección falla"

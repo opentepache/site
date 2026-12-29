@@ -1,0 +1,21 @@
+checked: "2.8.1"
+related: [gitleaks, zizmor, uv]
+en:
+  about: "OSV-Scanner checks the dependencies of your project against the OSV.dev database of known vulnerabilities, reading lockfiles, SBOMs or container images. It is for developers and maintainers. It queries online services unless you download the databases first."
+  features:
+    - "Scan a project and its subfolders for vulnerable dependencies"
+    - "Inspect the packages inside a container image or an exported image file"
+    - "Get upgrade suggestions for npm and Maven projects, still an experimental feature"
+    - "Report dependencies whose license is not on your allowed list"
+    - "Work offline with databases downloaded beforehand"
+    - "Export the results as HTML, JSON, SARIF or Markdown"
+es:
+  summary: "buscar vulnerabilidades conocidas en las dependencias"
+  about: "OSV-Scanner contrasta las dependencias de tu proyecto con la base de vulnerabilidades conocidas OSV.dev, leyendo lockfiles, SBOM o imágenes de contenedor. Es para quien desarrolla o mantiene software. Consulta servicios en línea salvo que descargues antes las bases."
+  features:
+    - "Analizar un proyecto y sus subcarpetas en busca de dependencias vulnerables"
+    - "Inspeccionar los paquetes de una imagen de contenedor o de su archivo exportado"
+    - "Obtener propuestas de actualización en proyectos npm y Maven, aún experimentales"
+    - "Señalar las dependencias cuya licencia no está en tu lista de permitidas"
+    - "Trabajar sin conexión con bases de datos descargadas previamente"
+    - "Exportar el resultado en HTML, JSON, SARIF o Markdown"

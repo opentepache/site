@@ -155,7 +155,7 @@ func TestPackagePage(t *testing.T) {
 		`<span>version manager for Neovim</span>`,
 		`<dd class="ver">4.3.0</dd>`, "<code>4.3.0-0~tepache1</code>", `<time datetime="2026-11-13">2026-11-13</time>`,
 		"<dd>MIT</dd>", `<a href="https://github.com/MordechaiHadad/bob" rel="noopener">MordechaiHadad/bob</a>`,
-		`<code id="cmd-install">sudo apt install bob</code>`,
+		`<code id="cmd-install"><span class="l" data-p="$ ">sudo apt install bob</span></code>`,
 		`<tr><th scope="row">Debian 12 <span class="when">(bookworm)</span></th><td class="no">no</td><td class="no">no</td></tr>`,
 		`<tr><th scope="row">Debian 13 <span class="when">(trixie)</span></th><td class="yes">yes</td><td class="yes">yes</td></tr>`,
 		`not on Debian 12: <span lang="en">Upstream builds on Ubuntu 24.04 and requires glibc &gt;= 2.39`,
@@ -172,8 +172,8 @@ func TestPackagePage(t *testing.T) {
 	// la distribución, solo donde la versión actual está publicada.
 	for _, want := range []string{
 		`<p>Debian 13 <span class="when">(trixie)</span></p>`,
-		`<code id="cmd-own-trixie">sudo apt install -t trixie-opentepache bob</code>`,
-		`<code id="cmd-own-noble">sudo apt install -t noble-opentepache bob</code>`,
+		`<code id="cmd-own-trixie"><span class="l" data-p="$ ">sudo apt install -t trixie-opentepache bob</span></code>`,
+		`<code id="cmd-own-noble"><span class="l" data-p="$ ">sudo apt install -t noble-opentepache bob</span></code>`,
 		"To install the OpenTepache one, copy the command for your version:",
 		"Which is your version? The one set when you added the repository. To see it: <code>grep Suites: /etc/apt/sources.list.d/debfactory.sources</code>",
 		"It may not be the one your system reports: on Debian sid, if you used Detect, it is the testing one",

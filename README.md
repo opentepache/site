@@ -19,6 +19,7 @@ opentepache-site publish  [--data DIR] [--dest NAME] [--dry-run] [--config FILE]
 opentepache-site preview  --in site.json --out DIR
 opentepache-site serve    --dir DIR [--addr 127.0.0.1:8080]
 opentepache-site tutorials --in site.json
+opentepache-site catalog  --in site.json
 opentepache-site version
 ```
 
@@ -28,6 +29,13 @@ opentepache-site version
   repositorio APT.
 - **`preview`** y **`serve`**: generan y sirven el sitio en local, desde cualquier `site.json`.
 - **`tutorials`**: compara los tutoriales con las versiones publicadas y lista los que toca revisar.
+- **`catalog`**: lista los paquetes sin textos propios y los comprobados con otra versión.
+
+## Textos de los paquetes
+
+Cada paquete tiene su descripción, sus funciones y sus relacionados en `catalog/<paquete>.yaml`, en
+inglés y español. Sin ese archivo, su página muestra la descripción del `.deb`. El formato y el tono
+están en la [guía de textos](https://github.com/opentepache/debfactory/blob/main/specs/021-package-pages/contracts/catalogo.md).
 
 ## Tutoriales
 

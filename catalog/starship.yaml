@@ -1,0 +1,21 @@
+checked: "1.28.1"
+related: [zoxide, atuin, ghostty, direnv]
+en:
+  about: "Starship replaces the shell prompt with one that shows what matters in the current directory, and behaves the same in bash, zsh, fish and other shells. Turn it on by adding eval \"$(starship init bash)\" (or zsh, fish) to your shell setup. Its default symbols look right with a Nerd Font installed in your terminal."
+  features:
+    - "See the git branch and repository status at a glance"
+    - "Know which language and tool versions a project is using"
+    - "Spot failed commands and how long slow ones took"
+    - "Start from a ready-made preset"
+    - "Adjust every module in a single TOML file"
+    - "Ask what each part of the prompt means with starship explain"
+es:
+  summary: "prompt configurable que muestra el contexto en cualquier shell"
+  about: "Starship sustituye el prompt de la shell por uno que muestra lo relevante del directorio actual y se comporta igual en bash, zsh, fish y otras shells. Se activa añadiendo eval \"$(starship init bash)\" (o zsh, fish) a la configuración de tu shell. Sus símbolos predeterminados se ven bien con una Nerd Font instalada en la terminal."
+  features:
+    - "Ver de un vistazo la rama y el estado del repositorio git"
+    - "Saber qué versiones de lenguajes y herramientas usa un proyecto"
+    - "Detectar las órdenes fallidas y cuánto tardaron las lentas"
+    - "Partir de una de las configuraciones prediseñadas"
+    - "Ajustar cada módulo en un único archivo TOML"
+    - "Consultar qué significa cada parte del prompt con starship explain"

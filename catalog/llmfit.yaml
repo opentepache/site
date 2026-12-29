@@ -1,0 +1,21 @@
+checked: "1.1.28"
+related: [maki, btop, herdr]
+en:
+  about: "llmfit detects your RAM, CPU and GPU and ranks language models by how well they would run on them, with estimates of speed and memory use and a suggested quantization. It opens a terminal interface and also starts a local web dashboard, unless you pass --no-dashboard."
+  features:
+    - "Rank models for your hardware, in the interface or as a plain table"
+    - "Work out what hardware a given model and context size would need"
+    - "Simulate another machine by setting its RAM, GPU memory or cores"
+    - "Compare two models side by side"
+    - "Download GGUF models and run them if you have llama.cpp installed"
+    - "Get recommendations as JSON for your scripts"
+es:
+  summary: "averigua qué modelos de lenguaje puede ejecutar tu equipo"
+  about: "llmfit detecta tu RAM, CPU y GPU y ordena modelos de lenguaje según lo bien que funcionarían en ellos, con estimaciones de velocidad y memoria y una cuantización sugerida. Abre una interfaz de terminal y arranca además un panel web local, salvo que uses --no-dashboard."
+  features:
+    - "Ordenar modelos para tu equipo, en la interfaz o como tabla simple"
+    - "Calcular qué hardware pediría un modelo con cierto tamaño de contexto"
+    - "Simular otro equipo indicando su RAM, memoria de GPU o núcleos"
+    - "Comparar dos modelos lado a lado"
+    - "Descargar modelos GGUF y ejecutarlos si tienes llama.cpp instalado"
+    - "Obtener recomendaciones en JSON para tus scripts"

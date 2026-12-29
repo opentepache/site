@@ -1,0 +1,21 @@
+checked: "2.12.0"
+related: [hugo, xh, croc]
+en:
+  about: "monolith saves a web page as a single HTML file, with its images, styles, fonts and scripts embedded, so you can archive or share it and open it without a connection. It takes a URL or a local file. It does not run JavaScript, so content built in the browser may be missing."
+  features:
+    - "Save a page from its URL into a file you choose"
+    - "Leave out JavaScript, images, video, audio, fonts or CSS"
+    - "Cut the saved copy off from the network so it loads nothing remote"
+    - "Pass a cookie file to save pages that require a session"
+    - "Allow or block resources by the domain they come from"
+    - "Choose MHTML as the output format instead of HTML"
+es:
+  summary: "guarda una página web entera en un solo archivo HTML"
+  about: "monolith guarda una página web en un único archivo HTML, con imágenes, estilos, tipografías y scripts incrustados, para archivarla o compartirla y abrirla sin conexión. Acepta una URL o un archivo local. No ejecuta JavaScript, así que lo que se genera en el navegador puede faltar."
+  features:
+    - "Guardar una página desde su URL en el archivo que elijas"
+    - "Dejar fuera JavaScript, imágenes, vídeo, audio, tipografías o CSS"
+    - "Aislar la copia guardada de la red para que no cargue nada remoto"
+    - "Pasar un archivo de cookies para guardar páginas que piden sesión"
+    - "Permitir o bloquear recursos según el dominio del que vienen"
+    - "Elegir MHTML como formato de salida en lugar de HTML"

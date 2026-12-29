@@ -1,0 +1,19 @@
+checked: "1.76.0"
+related: [grpcurl, golangci-lint, prek]
+en:
+  about: "buf is a command line tool for teams that define APIs with Protocol Buffers: it checks the .proto files, formats them, warns about incompatible changes and generates code. Remote plugins and publishing modules need a network and the Buf Schema Registry."
+  features:
+    - "Check .proto files against style and design rules"
+    - "Detect changes that would break compatibility with an earlier version"
+    - "Rewrite .proto files in a consistent format"
+    - "Generate code from the plugins listed in buf.gen.yaml"
+    - "Call gRPC and Connect services from the terminal with buf curl"
+es:
+  summary: "revisa, formatea y genera código de Protocol Buffers"
+  about: "buf es una herramienta para equipos que definen sus API con Protocol Buffers: revisa los archivos .proto, les da formato, avisa de cambios incompatibles y genera código. Los complementos remotos y la publicación de módulos requieren red y el Buf Schema Registry."
+  features:
+    - "Revisar los archivos .proto con reglas de estilo y diseño"
+    - "Detectar cambios que romperían la compatibilidad con una versión anterior"
+    - "Reescribir los archivos .proto con un formato uniforme"
+    - "Generar código con los complementos anotados en buf.gen.yaml"
+    - "Llamar a servicios gRPC y Connect desde la terminal con buf curl"

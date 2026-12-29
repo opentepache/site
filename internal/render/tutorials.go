@@ -20,6 +20,7 @@ type tutRef struct {
 	Title, Desc, Href string
 	Lang              string // idioma del texto si no es el de la página
 	Pkgs              []string
+	Steps             []string // sus secciones, para la página del paquete
 }
 
 // tutGroup son los tutoriales de una categoría en el índice.
@@ -94,7 +95,7 @@ func newTutRef(m *model.Model, t *tutorial.Tutorial, lang string) tutRef {
 		l = tutLangs(t)[0]
 		mark = l
 	}
-	r := tutRef{Title: t.Pages[l].Title, Desc: t.Pages[l].Desc, Href: langRoot(l) + tutPath(t.ID), Lang: mark}
+	r := tutRef{Title: t.Pages[l].Title, Desc: t.Pages[l].Desc, Href: langRoot(l) + tutPath(t.ID), Lang: mark, Steps: t.Pages[l].Steps()}
 	for _, name := range t.Packages {
 		if findPackage(m, name) != nil {
 			r.Pkgs = append(r.Pkgs, name)

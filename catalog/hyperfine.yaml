@@ -1,0 +1,19 @@
+checked: "2.0.0"
+related: [vegeta, scc, btm]
+en:
+  about: "hyperfine is a benchmarking tool for the command line. It runs one or more commands many times and reports mean time, spread, range and peak memory, comparing them with each other. It is for anyone who wants to know whether a change or an alternative is really faster."
+  features:
+    - "Compare several commands and see how much each differs from the first"
+    - "Do warmup runs, or run a command before each measurement"
+    - "Repeat the test over a range or a list of parameter values"
+    - "Choose what to measure: wall time, CPU time or peak memory"
+    - "Export results to Markdown, JSON, CSV or AsciiDoc"
+es:
+  summary: "mide y compara cuánto tardan tus órdenes"
+  about: "hyperfine mide el rendimiento de las órdenes de terminal. Ejecuta muchas veces una o varias y resume el tiempo medio, la dispersión, el rango y el pico de memoria, comparándolas entre sí. Es para quien quiere saber si un cambio o una alternativa es de verdad más rápida."
+  features:
+    - "Comparar varias órdenes y ver cuánto difiere cada una de la primera"
+    - "Hacer pasadas de calentamiento o ejecutar una orden antes de cada medición"
+    - "Repetir la prueba con un rango o una lista de valores de un parámetro"
+    - "Elegir qué medir: tiempo real, tiempo de CPU o pico de memoria"
+    - "Exportar los resultados a Markdown, JSON, CSV o AsciiDoc"

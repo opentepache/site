@@ -1,0 +1,21 @@
+checked: "0.12.0"
+related: [croc, sops, chezmoi, du-dust]
+en:
+  about: "rustic backs up your files into an encrypted repository that stores repeated data only once, on a local disk or on remote services such as SFTP or S3. It uses the same repository format as restic. It can be driven by options or by profiles written in TOML."
+  features:
+    - "Back up folders, excluding paths with patterns or .gitignore rules"
+    - "Restore a whole snapshot or just one path inside it"
+    - "Browse, search and compare snapshots"
+    - "Apply a retention policy by day, week or month and free space"
+    - "Check that the repository is intact"
+    - "Serve snapshots over WebDAV to browse them as files"
+es:
+  summary: "copias de seguridad cifradas y sin duplicados"
+  about: "rustic copia tus archivos a un repositorio cifrado que guarda una sola vez los datos repetidos, en un disco local o en servicios remotos como SFTP o S3. Usa el mismo formato de repositorio que restic. Se maneja con opciones o con perfiles escritos en TOML."
+  features:
+    - "Copiar carpetas, excluyendo rutas con patrones o las reglas de .gitignore"
+    - "Restaurar una instantánea entera o solo una ruta de ella"
+    - "Explorar, buscar y comparar instantáneas"
+    - "Aplicar una retención por días, semanas o meses y liberar espacio"
+    - "Comprobar que el repositorio está íntegro"
+    - "Servir las instantáneas por WebDAV para verlas como archivos"

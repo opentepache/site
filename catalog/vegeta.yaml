@@ -1,0 +1,19 @@
+checked: "12.13.0"
+related: [hyperfine, xh, grpcurl]
+en:
+  about: "vegeta is a load testing tool for HTTP services. It sends requests at the rate you set and records latencies, status codes and errors, so you can see how a service behaves under that load. It is used from the terminal, chaining attack, report and plot."
+  features:
+    - "Send requests at a fixed rate for as long as you set"
+    - "Read targets, headers and bodies from a file or from stdin"
+    - "Summarize results as text, JSON or a latency histogram"
+    - "Draw an HTML chart of latency over time, comparing several runs"
+    - "Save raw results and convert them to JSON or CSV"
+es:
+  summary: "pruebas de carga HTTP a un ritmo constante"
+  about: "vegeta es una herramienta de pruebas de carga para servicios HTTP. Envía peticiones al ritmo que fijes y registra latencias, códigos de estado y errores, para ver cómo responde un servicio con esa carga. Se usa en la terminal encadenando attack, report y plot."
+  features:
+    - "Enviar peticiones a un ritmo fijo durante el tiempo que marques"
+    - "Leer destinos, cabeceras y cuerpos de un archivo o de la entrada estándar"
+    - "Resumir los resultados en texto, JSON o un histograma de latencias"
+    - "Dibujar en HTML la latencia a lo largo del tiempo y comparar varias pasadas"
+    - "Guardar los resultados en bruto y convertirlos a JSON o CSV"

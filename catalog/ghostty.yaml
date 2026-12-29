@@ -1,0 +1,19 @@
+checked: "1.4.0"
+related: [zellij, starship, sesh, herdr]
+en:
+  about: "Ghostty is a terminal emulator that draws with the GPU and uses the native interface of the system. It is for people who spend much of the day in a terminal and want splits, tabs and themes without much setup. It is a graphical application, so it needs a desktop session; everything is adjusted in a plain text configuration file."
+  features:
+    - "Split a window into panes and organise work in tabs"
+    - "Pick among hundreds of bundled themes, with separate light and dark ones"
+    - "Remap keyboard shortcuts and list the current ones"
+    - "Show images in programs that use the Kitty graphics protocol"
+    - "Connect to remote hosts with ghostty +ssh so they recognise the terminal"
+es:
+  summary: "emulador de terminal con interfaz nativa y aceleración por GPU"
+  about: "Ghostty es un emulador de terminal que dibuja con la GPU y usa la interfaz nativa del sistema. Es para quien pasa buena parte del día en la terminal y quiere divisiones, pestañas y temas sin mucha configuración. Es una aplicación gráfica, así que necesita una sesión de escritorio; todo se ajusta en un archivo de texto."
+  features:
+    - "Dividir una ventana en paneles y ordenar el trabajo en pestañas"
+    - "Elegir entre cientos de temas incluidos, con uno para claro y otro para oscuro"
+    - "Cambiar los atajos de teclado y consultar los que están activos"
+    - "Ver imágenes en programas que usan el protocolo gráfico de Kitty"
+    - "Conectarte con ghostty +ssh para que los equipos remotos reconozcan la terminal"

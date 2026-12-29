@@ -1,0 +1,19 @@
+checked: "1.4.0"
+related: [maki, herdr, scc]
+en:
+  about: "rtk-oss runs everyday development commands and trims their output before a coding agent reads it, so the context fills up more slowly. It is for people who work with agents such as Claude Code, Codex or Cursor. The command is called rtk. This build contains the Apache-2.0 hooks and filters, not the separately licensed engine."
+  features:
+    - "Hook it into your agent with rtk init"
+    - "Get compact output from git, test runners, linters and package managers"
+    - "Show only the errors and warnings of any command"
+    - "Check how many tokens you have saved with rtk gain"
+    - "Find commands in past Claude Code sessions that could have been filtered"
+es:
+  summary: "acorta la salida de órdenes para que tu agente de IA gaste menos tokens"
+  about: "rtk-oss ejecuta las órdenes habituales de desarrollo y recorta su salida antes de que la lea un agente de programación, para que el contexto se llene más despacio. Es para quien trabaja con agentes como Claude Code, Codex o Cursor. La orden se llama rtk. Esta compilación trae los hooks y filtros bajo Apache-2.0, sin el motor de licencia aparte."
+  features:
+    - "Integrarlo en tu agente con rtk init"
+    - "Obtener salidas compactas de git, tests, linters y gestores de paquetes"
+    - "Ver solo los errores y avisos de cualquier orden"
+    - "Consultar cuántos tokens has ahorrado con rtk gain"
+    - "Detectar en sesiones anteriores de Claude Code órdenes que se podrían haber filtrado"

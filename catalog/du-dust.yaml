@@ -1,0 +1,21 @@
+checked: "1.2.8"
+related: [fd-find, btop, yazi, scc]
+en:
+  about: "du-dust installs dust, a disk usage viewer in the style of du: it walks a directory and draws the largest folders and files as a tree with bars and percentages, so you can tell at a glance what is filling the disk. Run it with the dust command."
+  features:
+    - "Limit how deep the tree goes and how many entries it shows"
+    - "List only the largest files, or only directories"
+    - "Skip folders or filter paths with regular expressions"
+    - "See which file types take up the most space"
+    - "Count files per folder instead of size, to find crowded ones"
+    - "Export the tree as JSON to process it with other tools"
+es:
+  summary: "mira de un vistazo qué carpetas te llenan el disco"
+  about: "du-dust instala dust, un visor de uso de disco al estilo de du: recorre un directorio y dibuja las carpetas y archivos más grandes en un árbol con barras y porcentajes, para ver enseguida qué está llenando el disco. La orden es dust."
+  features:
+    - "Limitar la profundidad del árbol y el número de entradas que muestra"
+    - "Listar solo los archivos más grandes, o solo los directorios"
+    - "Saltar carpetas o filtrar rutas con expresiones regulares"
+    - "Ver qué tipos de archivo ocupan más espacio"
+    - "Contar archivos por carpeta en vez de tamaño, para hallar las más llenas"
+    - "Exportar el árbol en JSON para procesarlo con otras herramientas"

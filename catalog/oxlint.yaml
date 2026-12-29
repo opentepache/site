@@ -1,0 +1,19 @@
+checked: "1.100.0"
+related: [fnm, ast-grep, typos, ruff]
+en:
+  about: "oxlint is a linter for JavaScript and TypeScript projects, including JSX and the scripts of Vue, Svelte and Astro files. It works without any configuration, its built-in rules do not need Node.js, and many of them come from ESLint and its popular plugins."
+  features:
+    - "Find wrong or useless code by running oxlint in your project"
+    - "Fix many of the problems automatically with --fix"
+    - "Enable or silence rules or whole categories from the command line"
+    - "Enable extra checks for React, imports, accessibility or tests"
+    - "Produce reports for CI in formats such as GitHub, JUnit or SARIF"
+es:
+  summary: "detecta errores en código JavaScript y TypeScript"
+  about: "oxlint revisa proyectos de JavaScript y TypeScript, incluido JSX y el código de los archivos de Vue, Svelte y Astro. Funciona sin configurar nada, sus reglas integradas no necesitan Node.js y muchas proceden de ESLint y de sus complementos más usados."
+  features:
+    - "Encontrar código erróneo o inútil con solo ejecutar oxlint en tu proyecto"
+    - "Corregir automáticamente muchos de los problemas con --fix"
+    - "Activar o silenciar reglas o categorías enteras desde la línea de órdenes"
+    - "Sumar comprobaciones para React, importaciones, accesibilidad o pruebas"
+    - "Generar informes para integración continua en formatos como GitHub, JUnit o SARIF"
