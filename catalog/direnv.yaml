@@ -1,0 +1,19 @@
+checked: "2.38.2"
+related: [just, uv, sops, chezmoi]
+en:
+  about: "direnv loads the variables defined in a directory's .envrc file when you enter it and restores the previous environment when you leave. It is for people who juggle projects with different settings. It needs a hook line in your shell configuration, such as eval \"$(direnv hook bash)\", and it only runs a file after you approve it."
+  features:
+    - "Give each project its own variables without touching your shell profile"
+    - "Approve or block each .envrc before it can run"
+    - "Activate Python, Node.js or Ruby environments with built-in helpers"
+    - "Load an existing .env file from your .envrc"
+    - "Run a single command with a directory's environment using direnv exec"
+es:
+  summary: "carga y descarga variables de entorno según el directorio"
+  about: "direnv carga las variables definidas en el archivo .envrc de un directorio cuando entras en él y deja el entorno como estaba cuando sales. Es para quien alterna entre proyectos con ajustes distintos. Necesita una línea en la configuración de tu shell, como eval \"$(direnv hook bash)\", y solo ejecuta un archivo después de que lo apruebes."
+  features:
+    - "Dar a cada proyecto sus propias variables sin tocar el perfil de tu shell"
+    - "Aprobar o bloquear cada .envrc antes de que pueda ejecutarse"
+    - "Activar entornos de Python, Node.js o Ruby con funciones ya incluidas"
+    - "Cargar un archivo .env existente desde tu .envrc"
+    - "Ejecutar una orden suelta con el entorno de un directorio mediante direnv exec"

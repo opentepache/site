@@ -1,0 +1,19 @@
+checked: "10.5.2"
+related: [ripgrep, fzf, du-dust, yazi]
+en:
+  about: "fd-find finds files and directories by name with a much shorter syntax than find, for anyone who searches projects from the terminal. The command is called fdfind, because another Debian package already uses the name fd; add alias fd=fdfind if you want the short form. By default it leaves out hidden entries and whatever .gitignore excludes."
+  features:
+    - "Search by regular expression or glob pattern"
+    - "Narrow results by type, extension, size or modification date"
+    - "Run a command on each result, several at a time"
+    - "Include hidden and ignored files when you need them"
+    - "Exclude directories or files you are not interested in"
+es:
+  summary: "alternativa sencilla a find para buscar archivos y directorios"
+  about: "fd-find busca archivos y directorios por su nombre con una sintaxis mucho más corta que la de find, para quien rastrea proyectos desde la terminal. La orden se llama fdfind, porque otro paquete de Debian ya usa el nombre fd; añade alias fd=fdfind si prefieres la forma corta. De entrada omite lo oculto y lo que excluye .gitignore."
+  features:
+    - "Buscar con una expresión regular o un patrón glob"
+    - "Acotar los resultados por tipo, extensión, tamaño o fecha de modificación"
+    - "Ejecutar una orden sobre cada resultado, varias a la vez"
+    - "Incluir archivos ocultos e ignorados cuando haga falta"
+    - "Excluir los directorios o archivos que no te interesan"

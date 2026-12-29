@@ -1,0 +1,21 @@
+checked: "0.16.1"
+related: [btop, k9s, hyperfine]
+en:
+  about: "bottom draws in the terminal live graphs of CPU, memory, network and more, next to a list of processes. It is for seeing what is using your machine, locally or over SSH. As in Debian and Ubuntu, both the package and the command are called btm."
+  features:
+    - "Follow CPU, memory and network over time and zoom into the graphs"
+    - "Search processes by name, also with regular expressions"
+    - "View processes as a tree and send them signals to stop them"
+    - "Check disks, temperatures and, with --battery, the battery"
+    - "Arrange the widgets and pick a color theme in a configuration file"
+    - "Switch to a basic mode without graphs for small terminals"
+es:
+  summary: "monitor gráfico de procesos y del sistema para la terminal"
+  about: "bottom dibuja en la terminal gráficas en vivo de CPU, memoria, red y más, junto a la lista de procesos. Sirve para ver qué está consumiendo tu equipo, en local o por SSH. Como en Debian y Ubuntu, tanto el paquete como la orden se llaman btm."
+  features:
+    - "Seguir CPU, memoria y red a lo largo del tiempo y ampliar las gráficas"
+    - "Buscar procesos por su nombre, también con expresiones regulares"
+    - "Ver los procesos en árbol y enviarles señales para detenerlos"
+    - "Consultar discos, temperaturas y, con --battery, la batería"
+    - "Distribuir los paneles y elegir un tema de colores en un archivo de ajustes"
+    - "Pasar a un modo básico sin gráficas para terminales pequeñas"

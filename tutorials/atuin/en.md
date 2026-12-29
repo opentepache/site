@@ -142,7 +142,7 @@ The last search prints nothing.
 Syncing is optional. It uploads your history, encrypted on your machine, to the Atuin server or to one of your own. Create the account on the first machine, then print your encryption key and keep it somewhere safe:
 
 ```sh norun
-atuin register -u <username> -e <email>
+atuin register -u USERNAME -e EMAIL
 atuin key
 atuin sync
 ```
@@ -150,7 +150,7 @@ atuin sync
 On the other machine, sign in with the same user. Atuin asks for the password and the key:
 
 ```sh norun
-atuin login -u <username>
+atuin login -u USERNAME
 atuin sync
 ```
 

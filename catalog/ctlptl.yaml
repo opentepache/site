@@ -1,0 +1,19 @@
+checked: "0.9.6"
+related: [k3d, k9s, stern, kubeconform]
+en:
+  about: "ctlptl creates and removes local Kubernetes clusters for development, from the command line or from a YAML file, and links them to a local image registry. It does not include the cluster engine: you need kind, k3d, minikube or Docker Desktop installed."
+  features:
+    - "Describe a cluster in YAML and bring it up with ctlptl apply"
+    - "Create a local image registry and connect a new cluster to it"
+    - "Set the Kubernetes version or minimum CPUs, on engines that allow it"
+    - "List running clusters and registries, also as YAML or JSON"
+    - "Delete a cluster and, with --cascade=true, the registries connected to it"
+es:
+  summary: "clústeres locales de Kubernetes definidos en un archivo YAML"
+  about: "ctlptl crea y elimina clústeres locales de Kubernetes para desarrollo, con órdenes o desde un archivo YAML, y los conecta a un registro de imágenes local. No trae el motor del clúster: necesitas tener instalado kind, k3d, minikube o Docker Desktop."
+  features:
+    - "Describir un clúster en YAML y levantarlo con ctlptl apply"
+    - "Crear un registro de imágenes local y conectarle un clúster nuevo"
+    - "Fijar la versión de Kubernetes o el mínimo de CPU, si el motor lo admite"
+    - "Listar los clústeres y registros en marcha, también en YAML o JSON"
+    - "Borrar un clúster y, con --cascade=true, los registros conectados a él"

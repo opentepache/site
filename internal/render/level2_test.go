@@ -16,9 +16,9 @@ func TestLevel2Page(t *testing.T) {
 	for _, want := range []string{
 		`(bookworm)</span> <code>1.0.0-0~tepache1&#43;deb12</code></th><td class="yes">`, // html/template escapa "+"
 		`(trixie)</span> <code>1.0.0-0~tepache1&#43;deb13</code></th>`,
-		`<code id="cmd-source">apt-get source tepache-hello</code>`,
+		`<code id="cmd-source"><span class="l" data-p="$ ">apt-get source tepache-hello</span></code>`,
 		`<h2 id="h-source">source code</h2>`, "<code>1.0.0-0~tepache1+…</code>",
-		`<code id="cmd-install">sudo apt install tepache-hello</code>`,
+		`<code id="cmd-install"><span class="l" data-p="$ ">sudo apt install tepache-hello</span></code>`,
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("falta %q en la página de tepache-hello", want)

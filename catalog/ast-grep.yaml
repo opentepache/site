@@ -1,0 +1,19 @@
+checked: "0.51.4"
+related: [ripgrep, difftastic, oxlint, ruff]
+en:
+  about: "ast-grep looks for code by its syntax tree rather than by plain text: you write a pattern that resembles the code you want. It helps with refactoring and with enforcing your own rules on a project. The command is ast-grep; the short alias sg is not included."
+  features:
+    - "Find constructs with patterns that look like the code itself"
+    - "Rewrite every match and review the changes one by one"
+    - "Write lint rules in YAML and check the whole project against them"
+    - "Test your rules before you rely on them"
+    - "List the symbols, imports or exports of your files with ast-grep outline"
+es:
+  summary: "busca y reescribe código según su estructura"
+  about: "ast-grep busca código por su árbol sintáctico y no como texto suelto: escribes un patrón parecido al código que quieres encontrar. Ayuda a refactorizar y a imponer reglas propias en un proyecto. La orden es ast-grep; el alias corto sg no viene incluido."
+  features:
+    - "Encontrar construcciones con patrones que se parecen al propio código"
+    - "Reescribir las coincidencias y revisar los cambios uno por uno"
+    - "Escribir reglas en YAML y revisar con ellas todo el proyecto"
+    - "Probar tus reglas antes de confiar en ellas"
+    - "Listar los símbolos, importaciones o exportaciones de tus archivos con ast-grep outline"

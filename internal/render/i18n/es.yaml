@@ -248,3 +248,27 @@ tut_updated: revisado
 tut_facts: "Las órdenes de esta página se ejecutaron con estas versiones en un Debian 13 limpio."
 tut_terminal: terminal
 tut_output: Resultado
+
+# Página de paquete completa (specs/021-package-pages de debfactory).
+pkg_features: "Con %s puedes:"
+man_contents: QUÉ INSTALA
+ct_commands: Órdenes
+ct_completions: Autocompletado
+ct_man: Página de manual
+ct_size: Tamaño
+ct_size_value: "%s de descarga, %s instalado (%s)"
+ct_depends: Dependencias
+ct_none: no incluye
+ct_no_depends: ninguna
+col_theirs: En la distribución
+col_ours: Aquí
+theirs_none: no lo incluye
+theirs_some: lo incluye
+theirs_alias: "En las distribuciones, este programa es el paquete %s; el que allí se llama %s es otro programa."
+theirs_date: "Versiones de Debian y Ubuntu consultadas el %s."
+man_related: RELACIONADOS
+man_help: AYUDA
+help_package: ¿Falla el paquete?
+help_program: "¿Falla %s?"
+help_report: "Informa en %s"
+help_news: "Novedades de la versión %s"

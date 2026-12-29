@@ -1,0 +1,19 @@
+checked: "18.29.0"
+related: [fzf, zoxide, starship, sesh]
+en:
+  about: "Atuin keeps your shell history in a SQLite database and records where each command ran, how long it took and whether it failed. It is for people who keep hunting for commands they already typed. Turn it on by adding eval \"$(atuin init bash)\" (or zsh, fish) to your shell setup. Syncing between machines is optional and needs an account on a sync server."
+  features:
+    - "Search past commands in an interactive list with Ctrl+R"
+    - "Filter history by directory, exit code or date"
+    - "Bring in the history you already have in bash, zsh, fish and other shells"
+    - "Sync the history between your machines with end-to-end encryption"
+    - "See which commands you use most in a given period"
+es:
+  summary: "historial de la shell en una base de datos, con búsqueda y sincronización"
+  about: "Atuin guarda el historial de tu shell en una base de datos SQLite y anota dónde se ejecutó cada orden, cuánto tardó y si falló. Sirve a quien pasa el día buscando órdenes que ya escribió. Se activa añadiendo eval \"$(atuin init bash)\" (o zsh, fish) a la configuración de tu shell. La sincronización entre equipos es opcional y requiere una cuenta en un servidor de sincronización."
+  features:
+    - "Buscar órdenes anteriores en una lista interactiva con Ctrl+R"
+    - "Filtrar el historial por directorio, código de salida o fecha"
+    - "Importar el historial que ya tienes en bash, zsh, fish y otras shells"
+    - "Sincronizar el historial entre tus equipos con cifrado de extremo a extremo"
+    - "Ver qué órdenes usas más en un periodo determinado"

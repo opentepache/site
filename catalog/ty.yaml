@@ -1,0 +1,19 @@
+checked: "1.5.0"
+related: [ruff, uv, prek]
+en:
+  about: "ty is a type checker for Python, made by the authors of uv and Ruff: it finds mismatches between types before you run the program and explains each one with its context. It also works on projects that are only partly annotated and includes a language server."
+  features:
+    - "Check a whole project or only some paths with ty check"
+    - "Keep it running and see the results again after each change"
+    - "Raise, lower or silence each rule to suit your project"
+    - "Read what a rule means with ty explain rule"
+    - "Get completion, navigation and type hints in your editor"
+es:
+  summary: "comprueba los tipos de tu código Python"
+  about: "ty es un comprobador de tipos para Python, de los autores de uv y Ruff: encuentra incoherencias entre tipos antes de ejecutar el programa y explica cada una con su contexto. Sirve también en proyectos anotados solo en parte e incluye un servidor de lenguaje."
+  features:
+    - "Comprobar un proyecto entero o solo algunas rutas con ty check"
+    - "Dejarlo en marcha y ver los resultados de nuevo tras cada cambio"
+    - "Subir, bajar o silenciar cada regla según tu proyecto"
+    - "Consultar qué significa una regla con ty explain rule"
+    - "Tener autocompletado, navegación e indicaciones de tipos en tu editor"

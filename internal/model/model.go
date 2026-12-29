@@ -31,6 +31,9 @@ type Model struct {
 	// sitio nombra (site.derivatives de la configuración; specs/015 de
 	// debfactory, research D3). No se compilan ni se prueban aparte.
 	Derivatives []Derivative `json:"derivatives,omitempty"`
+	// DistroChecked es la fecha de la última consulta correcta de las
+	// versiones de cada distribución (specs/021-package-pages de debfactory).
+	DistroChecked map[string]string `json:"distro_checked,omitempty"`
 }
 
 // Derivative es una distribución derivada basada en una suite: "Linux Mint
@@ -179,6 +182,29 @@ type Package struct {
 	// (specs/015-site-catalog de debfactory, research D1). Vacío en un
 	// site.json anterior a esa fase o si el paquete no tiene manifiesto.
 	Categories []string `json:"categories,omitempty"`
+	// Contents es lo que instala la versión actual y Distro, lo que trae cada
+	// distribución por suite (specs/021-package-pages de debfactory,
+	// contracts/site-data.md). Vacíos en un site.json anterior.
+	Contents *Contents                `json:"contents,omitempty"`
+	Distro   map[string]DistroVersion `json:"distro,omitempty"`
+}
+
+// Contents es lo que instala un paquete en la arquitectura Arch.
+type Contents struct {
+	Arch        string   `json:"arch"`
+	Commands    []string `json:"commands"`
+	Completions []string `json:"completions"` // bash, fish, zsh
+	ManPages    int      `json:"man_pages"`
+	Depends     []string `json:"depends"`
+	Download    int64    `json:"download"`  // bytes del .deb
+	Installed   int64    `json:"installed"` // KiB
+}
+
+// DistroVersion es el paquete equivalente de la distribución en una suite.
+// Version vacía: lo incluye con una numeración propia.
+type DistroVersion struct {
+	Package string `json:"package"`
+	Version string `json:"version"`
 }
 
 // Embedded es una copia embebida de una biblioteca en el binario oficial: la

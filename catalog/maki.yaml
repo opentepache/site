@@ -1,0 +1,21 @@
+checked: "0.8.3"
+related: [herdr, rtk-oss, llmfit]
+en:
+  about: "maki is a coding agent that reads, edits and runs code in your project from the terminal, built to spend as few context tokens as it can. It is for developers who want to see what the agent does and what it costs. It needs an account or API key with a model provider, or a local model served by Ollama or llama.cpp."
+  features:
+    - "Choose models from several providers and switch between them"
+    - "Delegate tasks to subagents and watch what each one does"
+    - "Track token usage by day, week or month with maki usage"
+    - "Connect MCP servers and extend it with Lua plugins"
+    - "Resume earlier sessions or export them to another machine"
+    - "Run a prompt without the interface to use it in scripts"
+es:
+  summary: "agente de programación con IA para la terminal"
+  about: "maki es un agente de programación que lee, edita y ejecuta código de tu proyecto desde la terminal, pensado para gastar los menos tokens de contexto posibles. Es para quien quiere ver qué hace el agente y cuánto cuesta. Necesita una cuenta o clave de API de un proveedor de modelos, o un modelo local servido con Ollama o llama.cpp."
+  features:
+    - "Elegir modelos de varios proveedores y alternar entre ellos"
+    - "Delegar tareas en subagentes y ver qué hace cada uno"
+    - "Seguir el gasto de tokens por día, semana o mes con maki usage"
+    - "Conectar servidores MCP y ampliarlo con plugins en Lua"
+    - "Retomar sesiones anteriores o exportarlas a otra máquina"
+    - "Lanzar una petición sin interfaz para usarlo en scripts"

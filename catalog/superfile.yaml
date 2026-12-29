@@ -1,0 +1,19 @@
+checked: "1.6.1"
+related: [yazi, zoxide, viu]
+en:
+  about: "superfile is a file manager that runs inside the terminal and shows several directories side by side, with a preview and a sidebar with your usual folders and disks. It is for people who want to move and organise files visually without leaving the shell. The command is called spf."
+  features:
+    - "Open several panels and copy or move files between them"
+    - "Preview the selected file next to the list"
+    - "Compress and extract archives without leaving the program"
+    - "Pin your usual directories to the sidebar"
+    - "Change hotkeys and themes in its configuration files"
+es:
+  summary: "gestor de archivos para la terminal con varios paneles"
+  about: "superfile es un gestor de archivos que funciona dentro de la terminal y muestra varios directorios a la vez, con vista previa y una barra lateral con tus carpetas habituales y discos. Es para quien quiere mover y ordenar archivos de forma visual sin salir de la shell. La orden con la que se abre es spf."
+  features:
+    - "Abrir varios paneles y copiar o mover archivos entre ellos"
+    - "Previsualizar junto a la lista el archivo seleccionado"
+    - "Comprimir y extraer archivos sin salir del programa"
+    - "Fijar en la barra lateral los directorios que más usas"
+    - "Cambiar atajos y temas en sus archivos de configuración"

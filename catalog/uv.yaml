@@ -1,0 +1,19 @@
+checked: "0.14.0"
+related: [ruff, ty, direnv, aqua]
+en:
+  about: "uv handles in one tool what is usually done with pip, virtualenv, pipx, poetry or pyenv: installing packages, creating environments, locking dependencies and getting Python itself. It is used through uv and uvx, and downloading packages or interpreters needs a network."
+  features:
+    - "Create a project and add dependencies with a reproducible lockfile"
+    - "Install several Python versions and pin one per project"
+    - "Try a command line tool with uvx without installing it for good"
+    - "Run a script that declares its own dependencies"
+    - "Keep your pip habits with uv pip and uv venv"
+es:
+  summary: "gestiona paquetes, entornos y versiones de Python"
+  about: "uv reúne en una herramienta lo que suele hacerse con pip, virtualenv, pipx, poetry o pyenv: instalar paquetes, crear entornos, fijar dependencias y conseguir el propio Python. Se usa con las órdenes uv y uvx, y para descargar paquetes o intérpretes necesita red."
+  features:
+    - "Crear un proyecto y añadir dependencias con un archivo de bloqueo reproducible"
+    - "Instalar varias versiones de Python y fijar una en cada proyecto"
+    - "Probar una herramienta con uvx sin dejarla instalada"
+    - "Ejecutar un script que declara sus propias dependencias"
+    - "Seguir trabajando al estilo de pip con uv pip y uv venv"

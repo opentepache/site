@@ -1,0 +1,19 @@
+checked: "0.9.5"
+related: [zellij, maki, rtk-oss, sesh]
+en:
+  about: "herdr runs several coding agents side by side in terminal panes, tabs and workspaces, and shows which ones are working, blocked or idle. It is for people who have more than one agent going and lose track of who is waiting for an answer. The agents are not included: install and sign in to each one yourself. Update it with apt, not with herdr update."
+  features:
+    - "Detach and reattach later while the terminals keep running"
+    - "Spot which agent is waiting for you"
+    - "Attach to a herdr server on another machine over SSH"
+    - "Open git worktrees as separate workspaces"
+    - "Let agents open panes and message each other through its CLI"
+es:
+  summary: "gestor de espacios de trabajo en terminal para agentes de programación"
+  about: "herdr ejecuta varios agentes de programación a la vez en paneles, pestañas y espacios de trabajo de la terminal, y muestra cuál trabaja, cuál está bloqueado y cuál está libre. Es para quien lleva más de un agente y pierde de vista quién espera respuesta. Los agentes no vienen incluidos: instálalos e inicia sesión en cada uno por tu cuenta. Actualízalo con apt, no con herdr update."
+  features:
+    - "Desconectarte y volver más tarde mientras las terminales siguen en marcha"
+    - "Localizar qué agente está esperando tu respuesta"
+    - "Conectarte por SSH a un servidor de herdr en otra máquina"
+    - "Abrir worktrees de git como espacios de trabajo separados"
+    - "Dejar que los agentes abran paneles y se escriban mediante su CLI"

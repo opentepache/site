@@ -1,0 +1,19 @@
+checked: "26.9.1"
+related: [superfile, zoxide, fzf, viu]
+en:
+  about: "Yazi is a keyboard-driven file manager for the terminal; its helper command ya manages plugins. Image previews depend on your terminal, and some previews and searches need extra tools: ffmpeg for video, poppler for PDF, 7-Zip for archives, fd and ripgrep."
+  features:
+    - "Browse folders while you preview code, images and other files"
+    - "Keep several tabs open and select files across different folders"
+    - "Rename many files at once from your text editor"
+    - "Search by name with fd or inside files with ripgrep"
+    - "Add plugins and colour themes with the ya pkg command"
+es:
+  summary: "gestor de archivos para la terminal con vistas previas"
+  about: "Yazi es un gestor de archivos para la terminal que se maneja con el teclado; incluye otra orden, llamada ya, para administrar los complementos. Las vistas previas de imágenes dependen de tu terminal, y algunas vistas previas y búsquedas necesitan otras herramientas: ffmpeg para video, poppler para PDF, 7-Zip para comprimidos, fd y ripgrep."
+  features:
+    - "Recorrer carpetas mientras ves una vista previa del código, imágenes y otros archivos"
+    - "Tener varias pestañas abiertas y seleccionar archivos de carpetas distintas"
+    - "Renombrar muchos archivos a la vez desde tu editor de texto"
+    - "Buscar por nombre con fd o dentro de los archivos con ripgrep"
+    - "Añadir complementos y temas de color con la orden ya pkg"

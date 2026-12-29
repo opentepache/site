@@ -1,0 +1,19 @@
+checked: "2.39.0"
+related: [zellij, zoxide, fzf, ghostty]
+en:
+  about: "sesh creates and switches terminal sessions from one place, mixing the ones already running, the ones you have configured and the directories you use most. It is for people who keep one session per project. It drives tmux by default and also works with herdr and Rex. If you use zoxide, it imports the directories zoxide already knows."
+  features:
+    - "Pick a session or project from an interactive list with preview"
+    - "Define sessions with a startup command for each project"
+    - "Jump back to the previous session with sesh last"
+    - "Clone a repository and open it straight away as a session"
+    - "Open a git worktree for a GitHub issue or pull request, using the gh command"
+es:
+  summary: "gestor de sesiones de tmux que las nombra según el proyecto"
+  about: "sesh crea sesiones de terminal y salta entre ellas desde un solo sitio, juntando las que ya están abiertas, las que tienes configuradas y los directorios que más usas. Es para quien mantiene una sesión por proyecto. Maneja tmux de forma predeterminada y funciona también con herdr y Rex. Si usas zoxide, importa los directorios que ya conoce."
+  features:
+    - "Elegir una sesión o un proyecto en una lista interactiva con vista previa"
+    - "Definir sesiones con una orden de arranque para cada proyecto"
+    - "Volver a la sesión anterior con sesh last"
+    - "Clonar un repositorio y abrirlo enseguida como sesión"
+    - "Abrir un worktree de git para una incidencia o un pull request de GitHub, con la orden gh"

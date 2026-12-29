@@ -1,0 +1,19 @@
+checked: "1.4.8"
+related: [btm, du-dust, bluetui, k9s]
+en:
+  about: "btop shows the use of processor, memory, disks, network and processes in an interactive terminal screen that works with keyboard or mouse. It is for watching a desktop or a server at a glance. This build does not include GPU monitoring."
+  features:
+    - "Filter and sort the process list, or view it as a tree"
+    - "Open the details of a process and send it any signal"
+    - "Change the settings from a menu without editing files"
+    - "Apply one of the included color themes"
+    - "Define layouts as presets and switch between them"
+es:
+  summary: "monitor de recursos con ratón, temas y control de procesos"
+  about: "btop muestra el uso de procesador, memoria, discos, red y procesos en una pantalla interactiva de terminal que se maneja con teclado o ratón. Sirve para vigilar de un vistazo un equipo o un servidor. Esta compilación no incluye la monitorización de la GPU."
+  features:
+    - "Filtrar y ordenar la lista de procesos o verla en árbol"
+    - "Abrir el detalle de un proceso y enviarle cualquier señal"
+    - "Cambiar los ajustes desde un menú sin editar archivos"
+    - "Aplicar uno de los temas de colores incluidos"
+    - "Definir disposiciones como preajustes y alternar entre ellas"

@@ -1,0 +1,21 @@
+checked: "2.66.7"
+related: [uv, fnm, just, chezmoi]
+en:
+  about: "aqua manages command line tools per project: you list them with their versions in aqua.yaml and everyone who uses the file gets the same ones. To run the tools it installs, add the bin folder inside the path printed by aqua root-dir to your PATH. Downloads need a network."
+  features:
+    - "Declare in one file which tools and versions a project uses"
+    - "Search the registry and add packages to the file with aqua generate -i"
+    - "Install everything listed with a single aqua install"
+    - "Record checksums in aqua-checksums.json with aqua update-checksum"
+    - "Raise the versions written in aqua.yaml to the latest with aqua update"
+    - "Delete tools you have not used for a while with aqua vacuum"
+es:
+  summary: "instala herramientas de terminal en las versiones que declares"
+  about: "aqua gestiona herramientas de línea de órdenes por proyecto: las anotas con su versión en aqua.yaml y quien use ese archivo obtiene las mismas. Para ejecutar lo que instala, añade a tu PATH la carpeta bin que hay dentro de la ruta que muestra aqua root-dir. Las descargas requieren red."
+  features:
+    - "Declarar en un archivo qué herramientas y versiones usa un proyecto"
+    - "Buscar en el registro y añadir paquetes al archivo con aqua generate -i"
+    - "Instalar todo lo anotado con un solo aqua install"
+    - "Guardar las sumas de verificación en aqua-checksums.json con aqua update-checksum"
+    - "Subir a las más recientes las versiones anotadas en aqua.yaml con aqua update"
+    - "Borrar con aqua vacuum las herramientas que llevas tiempo sin usar"

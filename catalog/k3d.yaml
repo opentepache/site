@@ -1,0 +1,21 @@
+checked: "5.9.0"
+related: [ctlptl, k9s, kubeconform, lazydocker]
+en:
+  about: "k3d runs k3s, a lightweight Kubernetes distribution, inside Docker containers, so you can have a cluster with one or several nodes on your own machine to develop and test. It needs Docker installed and running, which is not part of this package."
+  features:
+    - "Create a cluster with the number of server and agent nodes you choose"
+    - "Publish cluster ports on your machine to reach your services"
+    - "Load local Docker images into the cluster without pushing them"
+    - "Create a local image registry connected to the cluster"
+    - "Stop, start, restart and delete existing clusters"
+    - "Keep the cluster settings in a config file to recreate it"
+es:
+  summary: "monta clústeres k3s locales dentro de Docker"
+  about: "k3d ejecuta k3s, una distribución ligera de Kubernetes, dentro de contenedores Docker, para que tengas en tu equipo un clúster de uno o varios nodos con el que desarrollar y probar. Necesita Docker instalado y en marcha, que no viene con este paquete."
+  features:
+    - "Crear un clúster con los nodos servidor y agente que elijas"
+    - "Publicar puertos del clúster en tu equipo para llegar a tus servicios"
+    - "Cargar imágenes locales de Docker en el clúster sin subirlas a un registro"
+    - "Crear un registro de imágenes local conectado al clúster"
+    - "Parar, arrancar, reiniciar y borrar clústeres existentes"
+    - "Guardar la configuración del clúster en un archivo para volver a crearlo"

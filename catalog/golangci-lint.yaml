@@ -1,0 +1,19 @@
+checked: "2.16.0"
+related: [air, prek, typos, osv-scanner]
+en:
+  about: "golangci-lint runs a collection of linters over your Go code and gathers their findings in one report, for your own machine or for continuous integration. You need Go installed to analyse a project, and you can choose the linters in a configuration file."
+  features:
+    - "Analyse the whole project with golangci-lint run"
+    - "Choose which linters run and how in a configuration file"
+    - "Apply the automatic fixes that the linters offer"
+    - "Report only the problems added since a given Git revision"
+    - "Format your Go files or preview the differences"
+es:
+  summary: "reúne en una sola orden muchos analizadores de código Go"
+  about: "golangci-lint pasa un conjunto de analizadores sobre tu código Go y junta los hallazgos en un solo informe, en tu equipo o en integración continua. Necesitas tener Go instalado para analizar un proyecto, y puedes elegir los analizadores en un archivo de configuración."
+  features:
+    - "Analizar todo el proyecto con golangci-lint run"
+    - "Elegir en un archivo de configuración qué analizadores se usan y cómo"
+    - "Aplicar las correcciones automáticas que ofrezcan los analizadores"
+    - "Mostrar solo los problemas nuevos desde una revisión de Git"
+    - "Dar formato a tus archivos Go o ver antes las diferencias"

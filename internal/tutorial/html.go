@@ -16,6 +16,8 @@ import (
 	"github.com/yuin/goldmark/renderer"
 	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
+
+	"opentepache-site/internal/shell"
 )
 
 // Labels son los textos de los bloques de código, en el idioma de la página.
@@ -120,27 +122,77 @@ func (r *blocks) code(w util.BufWriter, src []byte, node ast.Node, entering bool
 		return ast.WalkContinue, nil
 	}
 	n := node.(*ast.FencedCodeBlock)
-	var body strings.Builder
-	for i := 0; i < n.Lines().Len(); i++ {
-		s := n.Lines().At(i)
-		body.Write(s.Value(src))
-	}
-	code := template.HTMLEscapeString(strings.TrimSuffix(body.String(), "\n"))
+	body := blockText(n, src)
+	code := template.HTMLEscapeString(body)
 	lang := string(n.Language(src))
 	esc := template.HTMLEscapeString
 	if lang == "text" {
-		fmt.Fprintf(w, "<pre class=\"cmd out\" tabindex=\"0\" aria-label=\"%s\"><code>%s</code></pre>\n", esc(r.labels.Output), code)
+		// La salida que sigue a una orden ya se pintó en su ventana.
+		if p, ok := n.PreviousSibling().(*ast.FencedCodeBlock); ok && string(p.Language(src)) == "sh" {
+			return ast.WalkSkipChildren, nil
+		}
+		fmt.Fprintf(w, "<div class=\"block\">\n%s</div>\n", r.output(n, src))
 		return ast.WalkSkipChildren, nil
 	}
-	label := lang
+	label, class, output := lang, "block file", ""
 	if lang == "sh" {
-		label = r.labels.Terminal
+		label, class = r.labels.Terminal, "block"
+		marked, err := shell.HTML(body)
+		if err != nil {
+			return ast.WalkStop, err
+		}
+		code = string(marked)
+		if next, ok := n.NextSibling().(*ast.FencedCodeBlock); ok && string(next.Language(src)) == "text" {
+			output = r.output(next, src)
+		}
 	}
 	r.n++
-	fmt.Fprintf(w, "<div class=\"block\">\n<div class=\"panel-head\"><p>%s</p><button class=\"copy\" type=\"button\" hidden data-copy=\"code-%d\" data-done=\"%s\">%s</button></div>\n"+
-		"<pre class=\"cmd\" tabindex=\"0\" aria-label=\"%s\"><code id=\"code-%d\">%s</code></pre>\n</div>\n",
-		esc(label), r.n, esc(r.labels.Copied), esc(r.labels.Copy), esc(label), r.n, code)
+	fmt.Fprintf(w, "<div class=\"%s\">\n<div class=\"panel-head\"><p>%s</p><button class=\"copy\" type=\"button\" hidden data-copy=\"code-%d\" data-done=\"%s\">%s</button></div>\n"+
+		"<pre class=\"cmd\" tabindex=\"0\" aria-label=\"%s\"><code id=\"code-%d\">%s</code></pre>\n%s</div>\n",
+		class, esc(label), r.n, esc(r.labels.Copied), esc(r.labels.Copy), esc(label), r.n, code, output)
 	return ast.WalkSkipChildren, nil
+}
+
+// output es el resultado de una orden, dentro de su ventana.
+func (r *blocks) output(n *ast.FencedCodeBlock, src []byte) string {
+	esc := template.HTMLEscapeString
+	return fmt.Sprintf("<pre class=\"cmd out\" tabindex=\"0\" aria-label=\"%s\"><code>%s</code></pre>\n", esc(r.labels.Output), esc(blockText(n, src)))
+}
+
+// blockText es el contenido de un bloque de código, sin el salto final.
+func blockText(n *ast.FencedCodeBlock, src []byte) string {
+	var b strings.Builder
+	for i := 0; i < n.Lines().Len(); i++ {
+		s := n.Lines().At(i)
+		b.Write(s.Value(src))
+	}
+	return strings.TrimSuffix(b.String(), "\n")
+}
+
+// closing son las secciones que cierran todos los tutoriales: no dicen nada
+// de este.
+var closing = map[string]bool{"Common problems": true, "Next steps": true, "Problemas comunes": true, "Para seguir": true}
+
+// Steps son los títulos de las secciones del tutorial, sin las de cierre.
+func (p *Page) Steps() []string {
+	var out []string
+	for n := parse(p.body).FirstChild(); n != nil; n = n.NextSibling() {
+		h, ok := n.(*ast.Heading)
+		if !ok || h.Level != 2 {
+			continue
+		}
+		var b strings.Builder
+		_ = ast.Walk(h, func(c ast.Node, entering bool) (ast.WalkStatus, error) {
+			if t, ok := c.(*ast.Text); ok && entering {
+				b.Write(t.Segment.Value(p.body))
+			}
+			return ast.WalkContinue, nil
+		})
+		if s := b.String(); !closing[s] {
+			out = append(out, s)
+		}
+	}
+	return out
 }
 
 // header abre la fila de títulos de una tabla; las celdas llevan scope.

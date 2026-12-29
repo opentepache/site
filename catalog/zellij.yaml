@@ -1,0 +1,19 @@
+checked: "0.46.2"
+related: [ghostty, sesh, herdr, yazi]
+en:
+  about: "Zellij splits one terminal into panes and tabs and keeps your work in sessions that carry on after you disconnect, which is useful on remote servers and for long jobs. Its bars, file picker and session manager are built-in plugins, and it has an optional web client."
+  features:
+    - "Arrange work in panes, tabs and floating panes"
+    - "Detach from a session and attach to it again later"
+    - "Describe a layout in a file and start sessions already arranged"
+    - "Open panes and send actions to a session from your scripts"
+    - "Reach your sessions from a browser with the web client and a login token"
+es:
+  summary: "multiplexor de terminal con paneles, pestañas y sesiones"
+  about: "Zellij divide una terminal en paneles y pestañas y guarda tu trabajo en sesiones que siguen en marcha aunque te desconectes, útil en servidores remotos y con tareas largas. Sus barras, el selector de archivos y el gestor de sesiones son complementos incluidos, y tiene un cliente web opcional."
+  features:
+    - "Repartir el trabajo en paneles, pestañas y paneles flotantes"
+    - "Salir de una sesión sin cerrarla y volver a entrar más tarde"
+    - "Describir una disposición en un archivo y abrir sesiones ya organizadas"
+    - "Abrir paneles y enviar acciones a una sesión desde tus scripts"
+    - "Entrar a tus sesiones desde un navegador con el cliente web y un token de acceso"

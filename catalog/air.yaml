@@ -1,0 +1,19 @@
+checked: "1.68.0"
+related: [watchexec, just, golangci-lint]
+en:
+  about: "air watches the files of a Go project and, on each change, builds the program again and restarts it, so you do not repeat that by hand while developing web services and other long-running programs. It needs Go installed to run the default build."
+  features:
+    - "Rebuild and restart your application as soon as you save"
+    - "Create a starting .air.toml file with air init"
+    - "Choose which folders and extensions are watched or ignored"
+    - "Run your own commands before each build or when you stop air"
+    - "Reload the browser automatically through its proxy"
+es:
+  summary: "recompila y reinicia tu programa en Go al guardar cambios"
+  about: "air vigila los archivos de un proyecto en Go y, con cada cambio, vuelve a compilar el programa y lo reinicia, para que no lo hagas a mano mientras desarrollas servicios web y otros programas de larga duración. Necesita Go instalado para la compilación por defecto."
+  features:
+    - "Recompilar y reiniciar tu aplicación en cuanto guardas"
+    - "Crear un archivo .air.toml de partida con air init"
+    - "Elegir qué carpetas y extensiones se vigilan o se ignoran"
+    - "Ejecutar tus propias órdenes antes de compilar o al detener air"
+    - "Recargar el navegador automáticamente mediante su proxy"

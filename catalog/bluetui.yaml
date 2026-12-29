@@ -1,0 +1,19 @@
+checked: "0.8.3"
+related: [btop, btm, superfile]
+en:
+  about: "bluetui is a terminal interface to manage Bluetooth on Linux: it shows your adapters and devices and handles them with the keyboard. It is handy on systems without a graphical settings panel. It works through BlueZ, so that service must be running."
+  features:
+    - "Scan for nearby devices and pair with them"
+    - "Connect, disconnect or forget paired devices"
+    - "Mark devices as trusted or favorite and rename them"
+    - "Turn adapters on and off and control whether they are visible"
+    - "Change the key bindings and layout in a configuration file"
+es:
+  summary: "gestionar el Bluetooth desde la terminal"
+  about: "bluetui es una interfaz de terminal para gestionar el Bluetooth en Linux: muestra tus adaptadores y dispositivos y se maneja con el teclado. Resulta útil en sistemas sin panel gráfico de ajustes. Trabaja a través de BlueZ, así que ese servicio debe estar en marcha."
+  features:
+    - "Buscar dispositivos cercanos y emparejarlos con tu equipo"
+    - "Conectar, desconectar u olvidar dispositivos emparejados"
+    - "Marcar dispositivos como de confianza o favoritos y cambiarles el nombre"
+    - "Encender o apagar adaptadores y decidir si son visibles"
+    - "Cambiar los atajos de teclado y la disposición en un archivo de configuración"

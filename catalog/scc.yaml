@@ -1,0 +1,19 @@
+checked: "4.1.0"
+related: [du-dust, hyperfine, difftastic]
+en:
+  about: "scc counts the lines of code, comments and blanks of a project by language, and gives a rough estimate of its complexity and development cost. It helps to size up an unfamiliar repository. Here the command is scc-cli, not scc, to avoid a clash with another program."
+  features:
+    - "See at a glance which languages make up a project"
+    - "Break the count down file by file to find the most complex ones"
+    - "Export the results to JSON, CSV or HTML"
+    - "Leave duplicate files out of the totals"
+    - "Rank files that are complex and change often, using the Git history"
+es:
+  summary: "cuenta líneas de código y estima complejidad y coste"
+  about: "scc cuenta las líneas de código, comentarios y líneas en blanco de un proyecto, por lenguaje, y estima de forma orientativa su complejidad y su coste. Sirve para medir un repositorio que no conoces. Aquí la orden es scc-cli, no scc, para no chocar con otro programa."
+  features:
+    - "Ver de un vistazo qué lenguajes componen un proyecto"
+    - "Desglosar el recuento archivo por archivo para hallar los más complejos"
+    - "Exportar los resultados a JSON, CSV o HTML"
+    - "Dejar los archivos duplicados fuera de los totales"
+    - "Ordenar los archivos complejos que más cambian según el historial de Git"

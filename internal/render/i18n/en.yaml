@@ -248,3 +248,27 @@ tut_updated: reviewed
 tut_facts: "The commands on this page were run with these versions in a clean Debian 13 system."
 tut_terminal: terminal
 tut_output: Output
+
+# Full package page (specs/021-package-pages in debfactory).
+pkg_features: "With %s you can:"
+man_contents: WHAT IT INSTALLS
+ct_commands: Commands
+ct_completions: Shell completion
+ct_man: Manual page
+ct_size: Size
+ct_size_value: "%s to download, %s installed (%s)"
+ct_depends: Dependencies
+ct_none: not included
+ct_no_depends: none
+col_theirs: In the distribution
+col_ours: Here
+theirs_none: not included
+theirs_some: included
+theirs_alias: "In the distributions, this program is the %s package; the one called %s there is a different program."
+theirs_date: "Debian and Ubuntu versions checked on %s."
+man_related: RELATED
+man_help: HELP
+help_package: Is the package broken?
+help_program: "Is %s broken?"
+help_report: "Report it to %s"
+help_news: "What is new in version %s"

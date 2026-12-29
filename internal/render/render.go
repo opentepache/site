@@ -16,7 +16,9 @@ import (
 	"strings"
 	"time"
 
+	"opentepache-site/internal/catalog"
 	"opentepache-site/internal/model"
+	"opentepache-site/internal/shell"
 	"opentepache-site/internal/tutorial"
 )
 
@@ -71,6 +73,9 @@ type Options struct {
 	// Tutorials son los tutoriales del binario (specs/020-tutorials de
 	// debfactory). Sin ninguno, el sitio no tiene esa sección.
 	Tutorials []*tutorial.Tutorial
+	// Catalog son los textos de cada paquete (specs/021-package-pages de
+	// debfactory). Un paquete sin ellos muestra la descripción del .deb.
+	Catalog map[string]*catalog.Entry
 }
 
 // DefaultReserved son las rutas reservadas sin generación (preview).
@@ -99,6 +104,10 @@ type page struct {
 	TutGroups []tutGroup // índice
 	Tut       *tutView   // página de un tutorial
 	PkgTuts   []tutRef   // los de un paquete, en su página
+	// Página de un paquete (specs/021-package-pages de debfactory).
+	Text    *catalog.Text    // sus textos en este idioma; nil si no tiene
+	Related []*model.Package // relacionados
+	Release string           // novedades de la versión, en upstream
 	// NoIndex pide a los buscadores no indexar la página (sí seguir sus
 	// enlaces): las de procedencia.
 	NoIndex bool
@@ -215,6 +224,7 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 	if err != nil {
 		return err
 	}
+	m = withSummaries(m, opt.Catalog)
 	tuts := published(m, opt.Tutorials, opt.Warn)
 	for _, c := range m.CategoryIDs() {
 		if !model.KnownCategory(c) && opt.Warn != nil {
@@ -267,6 +277,21 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 			rel := "packages/" + p.Name + "/"
 			pg.P, pg.Self, pg.Alt = p, langRoot(lang)+rel, alts(strs, lang, rel)
 			pg.PkgTuts = tutorialsOf(m, tuts, p.Name, lang)
+			if e := opt.Catalog[p.Name]; e != nil {
+				text, warn := e.In(lang), opt.Warn
+				if lang != Langs[0] {
+					warn = nil // un aviso por paquete, no por idioma
+				}
+				pg.Text, pg.Related = &text, relatedOf(m, p.Name, e, warn)
+			}
+			var cur *provView
+			if len(p.Versions[0].ProvenanceFile) > 0 {
+				cur = &provView{}
+				if err := json.Unmarshal(p.Versions[0].ProvenanceFile, cur); err != nil {
+					return siteErr("provenance.json de %s %s: %v", p.Name, p.Versions[0].Version, err)
+				}
+			}
+			pg.Release = releaseURL(p, cur)
 			pg.Title, pg.Desc, pg.JSONLD = packageSEO(m, p, t, lang)
 			if err := render(files, pkgTmpl, pg); err != nil {
 				return err
@@ -472,6 +497,13 @@ var funcs = template.FuncMap{
 		}
 		return fmt.Sprintf(v, args...), nil
 	},
+	// sh pinta un bloque de órdenes como una terminal, sin cambiar su texto.
+	"sh":          shell.HTML,
+	"distroOf":    distroOf,
+	"distroDate":  distroDate,
+	"distroAlias": distroAlias,
+	"size":        size,
+	"kib":         func(n int64) string { return size(n * 1024) },
 	"older": func(p *model.Package) []model.Version {
 		if len(p.Versions) < 2 {
 			return nil

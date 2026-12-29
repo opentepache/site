@@ -1,0 +1,19 @@
+checked: "0.77.0"
+related: [fd-find, zoxide, sesh, ripgrep]
+en:
+  about: "fzf takes any list, such as files, history, processes or branches, and lets you narrow it down by typing a few letters. It helps anyone who works in a shell and also serves as the menu inside your own scripts. Key bindings and completion are not active on their own: add eval \"$(fzf --bash)\" (or the --zsh or --fish option) to your shell setup."
+  features:
+    - "Recall commands with Ctrl+R and insert file paths with Ctrl+T"
+    - "Change directory with Alt+C by typing part of its name"
+    - "Preview the highlighted item with any command"
+    - "Select several entries and pass them to another program"
+    - "Bind keys to actions such as reloading the list or running a command"
+es:
+  summary: "buscador difuso interactivo para cualquier lista en la terminal"
+  about: "fzf toma cualquier lista, como archivos, historial, procesos o ramas, y te deja acotarla tecleando unas pocas letras. Ayuda a quien trabaja en la shell y sirve también de menú en tus propios scripts. Los atajos y el autocompletado no se activan solos: añade eval \"$(fzf --bash)\" (o la opción --zsh o --fish) a la configuración de tu shell."
+  features:
+    - "Recuperar órdenes con Ctrl+R e insertar rutas de archivos con Ctrl+T"
+    - "Cambiar de directorio con Alt+C escribiendo parte de su nombre"
+    - "Previsualizar el elemento resaltado con la orden que quieras"
+    - "Seleccionar varias entradas y pasarlas a otro programa"
+    - "Asignar teclas a acciones como recargar la lista o ejecutar una orden"

@@ -1,0 +1,21 @@
+checked: "1.53.0"
+related: [vale, prek, oxlint]
+en:
+  about: "typos finds spelling mistakes in source code and documentation and can fix them. It splits identifiers written in camelCase or snake_case into words, so it works on whole repositories and in CI. It looks for known misspellings of English words."
+  features:
+    - "Check a whole repository, including file names"
+    - "Preview the corrections as a diff before applying them"
+    - "Write the fixes straight into the files"
+    - "Accept your project terms and exclude paths in a configuration file"
+    - "Choose the English variant, such as American or British"
+    - "Get JSON or SARIF output for automated tools"
+es:
+  summary: "corrector ortográfico para código fuente"
+  about: "typos encuentra erratas en el código y la documentación, y puede corregirlas. Separa en palabras los identificadores en camelCase o snake_case, así que sirve para repositorios enteros y para integración continua. Busca errores conocidos en palabras en inglés."
+  features:
+    - "Revisar un repositorio entero, incluidos los nombres de archivo"
+    - "Ver las correcciones como un diff antes de aplicarlas"
+    - "Escribir las correcciones directamente en los archivos"
+    - "Admitir términos de tu proyecto y excluir rutas en un archivo de configuración"
+    - "Elegir la variante del inglés, como la estadounidense o la británica"
+    - "Obtener la salida en JSON o SARIF para herramientas automáticas"

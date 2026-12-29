@@ -1,0 +1,21 @@
+checked: "0.60.0"
+related: [stern, k3d, kubeconform, lazydocker]
+en:
+  about: "K9s is a terminal interface for Kubernetes: it shows cluster resources in live views and lets you act on them with the keyboard, without typing long kubectl commands. It uses your kubeconfig, so you need access to a cluster. Press ? inside it to see the keys."
+  features:
+    - "Jump between resource types, namespaces and contexts and filter the list"
+    - "Read pod logs and open a shell inside a container"
+    - "Describe, edit or delete resources, and restart deployments"
+    - "Forward a port from a pod or service to your machine"
+    - "Explore how resources depend on each other with the XRay view"
+    - "Look around without changing anything, in --readonly mode"
+es:
+  summary: "interfaz de terminal para manejar clústeres de Kubernetes"
+  about: "K9s es una interfaz de terminal para Kubernetes: muestra los recursos del clúster en vistas que se actualizan y te deja actuar sobre ellos con el teclado, sin escribir largas órdenes de kubectl. Usa tu kubeconfig, así que necesitas acceso a un clúster. Pulsa ? para ver las teclas."
+  features:
+    - "Saltar entre tipos de recurso, namespaces y contextos, y filtrar la lista"
+    - "Leer los registros de un pod y abrir una shell dentro de un contenedor"
+    - "Describir, editar o borrar recursos, y reiniciar deployments"
+    - "Redirigir a tu equipo un puerto de un pod o un servicio"
+    - "Explorar cómo dependen unos recursos de otros con la vista XRay"
+    - "Consultar el clúster sin modificar nada, con el modo --readonly"

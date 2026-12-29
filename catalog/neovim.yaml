@@ -1,0 +1,19 @@
+checked: "0.13.0"
+related: [bob, fresh-editor, ripgrep, zls, lazygit]
+en:
+  about: "Neovim is a modal text editor descended from Vim, configured and extended in Lua. It is for programmers and system administrators who want to work from the keyboard and shape the editor to their habits, and are willing to learn its modes. The command is called nvim. Language features need the matching language server installed separately."
+  features:
+    - "Get completion, navigation and diagnostics from language servers"
+    - "Highlight and parse code with Tree-sitter"
+    - "Install plugins with the built-in vim.pack manager"
+    - "Open a terminal inside the editor"
+    - "Compare files side by side with nvim -d"
+es:
+  summary: "editor de texto extensible basado en Vim"
+  about: "Neovim es un editor de texto modal heredero de Vim que se configura y amplía en Lua. Es para quien programa o administra sistemas, quiere manejarlo todo con el teclado y ajustar el editor a sus costumbres, y acepta aprender sus modos. La orden se llama nvim. Las funciones de lenguaje necesitan el servidor de lenguaje correspondiente, que se instala aparte."
+  features:
+    - "Obtener autocompletado, navegación y diagnósticos de servidores de lenguaje"
+    - "Resaltar y analizar el código con Tree-sitter"
+    - "Instalar plugins con el gestor incluido, vim.pack"
+    - "Abrir una terminal dentro del propio editor"
+    - "Comparar archivos lado a lado con nvim -d"

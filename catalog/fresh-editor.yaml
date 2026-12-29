@@ -1,0 +1,21 @@
+checked: "0.5.13"
+related: [neovim, yazi, vale]
+en:
+  about: "Fresh is a text editor for the terminal that works with the usual shortcuts, menus and the mouse, so there are no modes to learn. It suits people who want the comfort of a desktop editor, also over SSH. The command is called fresh, and code intelligence needs the language server for your language. It checks for new versions daily and sends anonymous usage data; fresh --no-upgrade-check turns both off."
+  features:
+    - "Find files and run actions from a command palette"
+    - "Edit several places at once with multiple cursors"
+    - "Jump to definitions and see diagnostics through LSP"
+    - "Work with split views, a file explorer and a built-in terminal"
+    - "Compare two files side by side with fresh --diff"
+    - "Add your own commands with TypeScript plugins"
+es:
+  summary: "editor de texto para la terminal con atajos conocidos y ratón"
+  about: "Fresh es un editor de texto para la terminal que funciona con los atajos habituales, menús y ratón, sin modos que aprender. Es para quien quiere la comodidad de un editor de escritorio, también por SSH. La orden se llama fresh y la ayuda de código necesita el servidor de tu lenguaje. Cada día busca versiones nuevas y envía datos de uso anónimos; fresh --no-upgrade-check desactiva ambas cosas."
+  features:
+    - "Encontrar archivos y lanzar acciones desde una paleta de órdenes"
+    - "Editar varios puntos a la vez con cursores múltiples"
+    - "Saltar a definiciones y ver diagnósticos mediante LSP"
+    - "Trabajar con paneles divididos, explorador de archivos y terminal integrada"
+    - "Comparar dos archivos lado a lado con fresh --diff"
+    - "Añadir tus propias acciones con plugins en TypeScript"

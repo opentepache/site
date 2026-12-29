@@ -1,0 +1,19 @@
+checked: "1.33.1"
+related: [actionlint, osv-scanner, act]
+en:
+  about: "zizmor analyzes GitHub Actions workflows and actions looking for security problems, and explains each one with its severity. It is for people who maintain repositories that run CI. It works offline; some checks and remote repositories need a GitHub token."
+  features:
+    - "Detect code injection through expressions expanded in scripts"
+    - "Find excessive permissions, leaked credentials and unpinned actions"
+    - "Fix some findings automatically with --fix, still experimental"
+    - "Audit a GitHub repository by name, without cloning it"
+    - "Filter the results by severity or confidence and export them as SARIF"
+es:
+  summary: "encontrar fallos de seguridad en GitHub Actions"
+  about: "zizmor analiza workflows y actions de GitHub en busca de problemas de seguridad y explica cada uno con su gravedad. Es para quien mantiene repositorios con integración continua. Funciona sin conexión; algunas revisiones y los repositorios remotos piden un token."
+  features:
+    - "Detectar inyección de código por expresiones que se expanden en scripts"
+    - "Encontrar permisos excesivos, credenciales expuestas y actions sin fijar"
+    - "Corregir algunos hallazgos con --fix, una función aún experimental"
+    - "Auditar un repositorio de GitHub por su nombre, sin clonarlo"
+    - "Filtrar los resultados por gravedad o confianza y exportarlos en SARIF"

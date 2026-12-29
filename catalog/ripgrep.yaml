@@ -1,0 +1,21 @@
+checked: "16.0.0"
+related: [fd-find, fzf, ast-grep, hl]
+en:
+  about: "ripgrep looks for a text or regular expression in every file under a directory, for anyone who searches source code or large folders from the terminal. The command is called rg. By default it skips hidden files, binary files and whatever .gitignore excludes, which usually keeps dependencies and build output out of the results."
+  features:
+    - "Restrict a search to certain file types or glob patterns"
+    - "Show the lines around each match"
+    - "Search patterns that span several lines"
+    - "Preview a replacement in the output without modifying files"
+    - "Look inside compressed files with -z"
+    - "Get results as JSON for other programs"
+es:
+  summary: "busca texto en directorios enteros respetando .gitignore"
+  about: "ripgrep busca un texto o una expresión regular en todos los archivos de un directorio, para quien rastrea código fuente o carpetas grandes desde la terminal. La orden se llama rg. De entrada omite los archivos ocultos, los binarios y lo que excluye .gitignore, y así suelen quedar fuera las dependencias y lo compilado."
+  features:
+    - "Restringir la búsqueda a ciertos tipos de archivo o patrones glob"
+    - "Mostrar las líneas que rodean cada coincidencia"
+    - "Buscar patrones que abarcan varias líneas"
+    - "Previsualizar un reemplazo en la salida sin modificar los archivos"
+    - "Buscar dentro de archivos comprimidos con -z"
+    - "Obtener los resultados en JSON para otros programas"

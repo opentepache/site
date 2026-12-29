@@ -1,0 +1,21 @@
+checked: "0.48.0"
+related: [jjui, lazygit, difftastic, gh-dash]
+en:
+  about: "Jujutsu is a version control system that stores its history in Git repositories, so you can use it with your current remotes while others keep using Git. It suits people who often rewrite and reorder their changes. The command is jj."
+  features:
+    - "Work without a staging area: your edits are recorded in the current commit"
+    - "Undo any operation, including a rebase, and redo it"
+    - "Keep conflicts inside a commit and resolve them when it suits you"
+    - "Squash, split and move commits while their descendants follow"
+    - "Send each fix to the earlier commit that last touched those lines"
+    - "Clone, fetch and push to any Git remote"
+es:
+  summary: "control de versiones compatible con Git y sin área de preparación"
+  about: "Jujutsu es un sistema de control de versiones que guarda el historial en repositorios Git, así que funciona con tus remotos aunque el resto del equipo siga con Git. Conviene a quien reescribe y reordena a menudo sus cambios. La orden es jj."
+  features:
+    - "Trabajar sin área de preparación: lo que editas queda en el commit actual"
+    - "Deshacer cualquier operación, incluido un rebase, y rehacerla"
+    - "Dejar un conflicto guardado en un commit y resolverlo cuando te convenga"
+    - "Unir, dividir y mover commits mientras sus descendientes se reajustan solos"
+    - "Llevar cada arreglo al commit anterior que tocó por última vez esas líneas"
+    - "Clonar, traer y enviar cambios a cualquier remoto de Git"

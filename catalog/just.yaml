@@ -1,0 +1,19 @@
+checked: "1.60.0"
+related: [watchexec, direnv, air, shfmt]
+en:
+  about: "just saves the commands of a project as named recipes in a file called justfile and runs them when you ask. It is for teams and individuals who want to stop remembering long build, test or deploy lines. It is a command runner rather than a build system: unless you say otherwise, a recipe runs every time you ask for it."
+  features:
+    - "Pass arguments to recipes, with default values"
+    - "Chain recipes so that one runs after its dependencies"
+    - "List the available recipes from anywhere inside the project"
+    - "Load variables from a .env file"
+    - "Write a recipe in Python or another language using a shebang line"
+es:
+  summary: "guarda y ejecuta las órdenes habituales de cada proyecto"
+  about: "just guarda las órdenes de un proyecto como recetas con nombre en un archivo llamado justfile y las ejecuta cuando se lo pides. Es para equipos o personas que no quieren memorizar largas líneas de compilación, pruebas o despliegue. Ejecuta órdenes, no es un sistema de compilación: salvo que indiques otra cosa, una receta se ejecuta cada vez que la pides."
+  features:
+    - "Pasar argumentos a las recetas, con valores predeterminados"
+    - "Encadenar recetas para que una se ejecute tras sus dependencias"
+    - "Listar las recetas disponibles desde cualquier lugar del proyecto"
+    - "Cargar variables desde un archivo .env"
+    - "Escribir una receta en Python u otro lenguaje con una línea shebang"

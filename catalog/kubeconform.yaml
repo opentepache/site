@@ -1,0 +1,19 @@
+checked: "0.8.0"
+related: [kompose, k9s, yq, ctlptl]
+en:
+  about: "kubeconform checks Kubernetes manifests against the schemas of the cluster version you target, so invalid fields show up before you apply them. It is made for local checks and CI. It downloads the schemas from the internet unless you point it to local copies."
+  features:
+    - "Validate whole folders of manifests against a chosen Kubernetes version"
+    - "Check custom resources by adding the location of their schemas"
+    - "Reject unknown properties and duplicated keys with -strict"
+    - "Skip certain kinds of resources or those that have no schema"
+    - "Get the results as JSON, JUnit or TAP for your CI pipeline"
+es:
+  summary: "validar manifiestos de Kubernetes antes de aplicarlos"
+  about: "kubeconform comprueba tus manifiestos de Kubernetes con los esquemas de la versión de clúster que elijas, para ver los campos erróneos antes de aplicarlos. Está pensado para uso local y en integración continua. Descarga los esquemas salvo que le des copias locales."
+  features:
+    - "Validar carpetas enteras de manifiestos contra la versión de Kubernetes elegida"
+    - "Comprobar recursos personalizados indicando dónde están sus esquemas"
+    - "Rechazar propiedades desconocidas y claves repetidas con -strict"
+    - "Saltarte ciertos tipos de recurso o los que no tienen esquema"
+    - "Obtener el resultado en JSON, JUnit o TAP para tu integración continua"

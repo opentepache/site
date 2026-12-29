@@ -1,0 +1,21 @@
+checked: "0.36.8"
+related: [stern, ripgrep, yq]
+en:
+  about: "hl turns logs written in JSON or logfmt into coloured lines that are easy to read, and filters them without building a pipeline of other tools. It is for developers and operators who inspect application or service logs from the terminal. It takes files, including compressed ones, or the output of another program."
+  features:
+    - "Show only entries at a given level or above"
+    - "Filter by field values or with query expressions"
+    - "Limit the output to a time range"
+    - "Merge several files in chronological order"
+    - "Follow files live as new lines arrive"
+    - "Read compressed logs without unpacking them first"
+es:
+  summary: "visor de logs en JSON y logfmt que los vuelve legibles"
+  about: "hl convierte los logs escritos en JSON o logfmt en líneas con color fáciles de leer, y los filtra sin encadenar otras herramientas. Es para quien desarrolla u opera servicios y revisa sus logs desde la terminal. Acepta archivos, también comprimidos, o la salida de otro programa."
+  features:
+    - "Mostrar solo las entradas de cierto nivel en adelante"
+    - "Filtrar por el valor de un campo o con expresiones de consulta"
+    - "Limitar la salida a un intervalo de tiempo"
+    - "Mezclar varios archivos en orden cronológico"
+    - "Seguir los archivos en vivo según llegan líneas nuevas"
+    - "Leer logs comprimidos sin descomprimirlos antes"

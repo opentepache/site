@@ -1,0 +1,19 @@
+checked: "1.39.0"
+related: [kubeconform, k3d, yq]
+en:
+  about: "kompose takes the Compose file you use with Docker and writes the matching Kubernetes or OpenShift manifests, such as deployments, services and volume claims. It is a starting point for moving an application to a cluster; review the result before applying it."
+  features:
+    - "Convert a Compose file into YAML manifests with kompose convert"
+    - "Generate a Helm chart instead of loose files"
+    - "Merge several Compose files and pick which profiles to include"
+    - "Set the namespace, replicas and volume type of the result"
+    - "Target OpenShift instead of Kubernetes with --provider"
+es:
+  summary: "convierte archivos Compose en recursos de Kubernetes"
+  about: "kompose toma el archivo Compose que usas con Docker y escribe los manifiestos equivalentes de Kubernetes u OpenShift, como deployments, services y peticiones de volumen. Es un punto de partida para llevar una aplicación a un clúster; revisa el resultado antes de aplicarlo."
+  features:
+    - "Convertir un archivo Compose en manifiestos YAML con kompose convert"
+    - "Generar un chart de Helm en lugar de archivos sueltos"
+    - "Combinar varios archivos Compose y elegir qué perfiles incluir"
+    - "Fijar el namespace, las réplicas y el tipo de volumen del resultado"
+    - "Generar para OpenShift en vez de Kubernetes con --provider"

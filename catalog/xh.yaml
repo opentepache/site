@@ -1,0 +1,21 @@
+checked: "0.26.3"
+related: [grpcurl, vegeta, yq, lazysql]
+en:
+  about: "xh is a command line HTTP client for testing and using APIs. Headers, query parameters and JSON fields are written as simple pairs after the URL, and responses come back colored and formatted. Its syntax follows HTTPie's, so what you know from it mostly applies."
+  features:
+    - "Send JSON, forms or files using short key and value pairs"
+    - "Authenticate with basic, digest or a bearer token"
+    - "Keep cookies and headers across requests with sessions"
+    - "Download files and resume interrupted downloads"
+    - "Print the equivalent curl command with --curl"
+    - "Preview a request without sending it, with --offline"
+es:
+  summary: "envía peticiones HTTP con una sintaxis corta y clara"
+  about: "xh es un cliente HTTP de línea de órdenes para probar y usar APIs. Las cabeceras, los parámetros y los campos JSON se escriben como pares sencillos tras la URL, y las respuestas salen con color y formato. Su sintaxis sigue la de HTTPie, así que casi todo lo que sepas de ella te sirve aquí."
+  features:
+    - "Enviar JSON, formularios o archivos con pares cortos de clave y valor"
+    - "Autenticarte con basic, digest o un token bearer"
+    - "Conservar cookies y cabeceras entre peticiones con sesiones"
+    - "Descargar archivos y reanudar descargas interrumpidas"
+    - "Obtener la orden de curl equivalente con --curl"
+    - "Revisar una petición sin enviarla, con --offline"

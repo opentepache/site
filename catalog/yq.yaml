@@ -1,0 +1,19 @@
+checked: "4.55.1"
+related: [sops, xh, hl, kubeconform]
+en:
+  about: "yq reads and changes structured data files with expressions similar to those of jq, both at the prompt and in scripts. This is Mike Farah's yq, written in Go: installing it replaces your distribution's yq package, which is a different program with the same command name."
+  features:
+    - "Pull a value or a whole section out of a YAML file"
+    - "Edit files in place without losing their comments"
+    - "Convert between YAML, JSON, TOML, XML, CSV and properties"
+    - "Merge several files into a single document"
+    - "Read or change the front matter at the top of a Markdown file"
+es:
+  summary: "consulta y edita YAML, JSON, XML y TOML desde la línea de órdenes"
+  about: "yq lee y modifica archivos de datos estructurados con expresiones parecidas a las de jq, en la terminal o dentro de scripts. Este es el yq de Mike Farah, escrito en Go: al instalarlo sustituye al paquete yq de tu distribución, que es un programa distinto con el mismo nombre de orden."
+  features:
+    - "Extraer un valor o una sección entera de un archivo YAML"
+    - "Modificar un archivo directamente sin perder sus comentarios"
+    - "Convertir entre YAML, JSON, TOML, XML, CSV y properties"
+    - "Fusionar varios archivos en un solo documento"
+    - "Leer o cambiar los metadatos YAML que encabezan un archivo Markdown"

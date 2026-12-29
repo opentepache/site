@@ -1,0 +1,19 @@
+checked: "4.3.0"
+related: [neovim, fnm, zls]
+en:
+  about: "bob downloads Neovim releases into your own user account and lets you switch between them without touching the one installed on the system. It is for people who try nightly builds or need a specific version for their configuration. It needs network access to download, and the directory holding its nvim launcher has to be on your PATH."
+  features:
+    - "Switch to stable, nightly, a release number or a commit built from source"
+    - "Run one installed version once without making it the default"
+    - "Go back to an earlier nightly when the new one breaks something"
+    - "Pin the version in a file you can keep with your configuration"
+    - "List what you have installed and what is available to download"
+es:
+  summary: "gestor de versiones de Neovim"
+  about: "bob descarga versiones de Neovim en tu cuenta de usuario y te deja cambiar entre ellas sin tocar el Neovim del sistema. Es para quien prueba las versiones nightly o necesita una concreta para su configuración. Necesita red para descargar, y el directorio donde deja su lanzador de nvim tiene que estar en tu PATH."
+  features:
+    - "Cambiar a stable, nightly, un número de versión o un commit compilado desde el fuente"
+    - "Ejecutar una vez una versión instalada sin dejarla como predeterminada"
+    - "Volver a una nightly anterior cuando la nueva rompe algo"
+    - "Fijar la versión en un archivo que puedes guardar con tu configuración"
+    - "Listar lo que tienes instalado y lo que puedes descargar"
