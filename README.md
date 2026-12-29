@@ -18,6 +18,7 @@ de debfactory.
 opentepache-site publish  [--data DIR] [--dest NAME] [--dry-run] [--config FILE]
 opentepache-site preview  --in site.json --out DIR
 opentepache-site serve    --dir DIR [--addr 127.0.0.1:8080]
+opentepache-site tutorials --in site.json
 opentepache-site version
 ```
 
@@ -26,6 +27,17 @@ opentepache-site version
   vigente. Después genera el sitio y lo sube con borrado diferido. Nunca toca las rutas del
   repositorio APT.
 - **`preview`** y **`serve`**: generan y sirven el sitio en local, desde cualquier `site.json`.
+- **`tutorials`**: compara los tutoriales con las versiones publicadas y lista los que toca revisar.
+
+## Tutoriales
+
+Cada tutorial es una carpeta de `tutorials/` con un archivo por idioma (`en.md` y `es.md`), y sale
+en `/tutorials/<id>/` y `/es/tutorials/<id>/`, enlazado con las páginas de sus paquetes. La
+estructura, el tono y las comprobaciones están en la
+[guía de estilo](https://github.com/opentepache/debfactory/blob/main/specs/020-tutorials/contracts/estilo.md).
+Antes de publicar uno, sus órdenes se ejecutan con el paquete publicado en un Debian limpio, y lo
+revisa alguien distinto de quien lo escribió. Un archivo que no cumple el formato hace fallar
+`just check`.
 
 ## Desarrollo
 

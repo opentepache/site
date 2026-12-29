@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"opentepache-site/internal/model"
+	"opentepache-site/internal/tutorial"
 )
 
 // MaxPageBytes es el presupuesto de cada página con su CSS (FR-022).
@@ -67,6 +68,9 @@ type Options struct {
 	// categoría que esta versión no conoce (specs/015-site-catalog de
 	// debfactory). Nil los descarta.
 	Warn func(string)
+	// Tutorials son los tutoriales del binario (specs/020-tutorials de
+	// debfactory). Sin ninguno, el sitio no tiene esa sección.
+	Tutorials []*tutorial.Tutorial
 }
 
 // DefaultReserved son las rutas reservadas sin generación (preview).
@@ -90,6 +94,11 @@ type page struct {
 	JS   string             // ruta del script opcional (FR-018)
 	OG   string             // URL absoluta de la imagen Open Graph (FR-026)
 	Icon string             // ruta del favicon SVG
+	// Tutoriales (specs/020-tutorials de debfactory).
+	HasTuts   bool       // hay alguno: enlace en la navegación
+	TutGroups []tutGroup // índice
+	Tut       *tutView   // página de un tutorial
+	PkgTuts   []tutRef   // los de un paquete, en su página
 	// NoIndex pide a los buscadores no indexar la página (sí seguir sus
 	// enlaces): las de procedencia.
 	NoIndex bool
@@ -198,6 +207,15 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 	if err != nil {
 		return err
 	}
+	tutIndexTmpl, err := parse("tutorials.html")
+	if err != nil {
+		return err
+	}
+	tutTmpl, err := parse("tutorial.html")
+	if err != nil {
+		return err
+	}
+	tuts := published(m, opt.Tutorials, opt.Warn)
 	for _, c := range m.CategoryIDs() {
 		if !model.KnownCategory(c) && opt.Warn != nil {
 			opt.Warn(fmt.Sprintf("categoría desconocida %q: se muestra con su identificador (actualiza opentepache-site)", c))
@@ -206,7 +224,7 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 	for _, lang := range Langs {
 		t := strs[lang]
 		base := page{M: m, Lang: lang, T: t, I18n: strs, Home: langRoot(lang), CSS: "/" + cssPath, JS: "/" + jsPath, OG: m.URL + "/" + ogPath,
-			Icon: "/" + iconPath, Gen: "opentepache-site " + opt.Version}
+			Icon: "/" + iconPath, Gen: "opentepache-site " + opt.Version, HasTuts: len(tuts) > 0}
 		home := base
 		home.Self, home.Alt = langRoot(lang), alts(strs, lang, "")
 		home.Title, home.Desc, home.JSONLD = homeSEO(m, t, lang)
@@ -235,6 +253,11 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 		if err := render(files, guideTmpl, guide); err != nil {
 			return err
 		}
+		if len(tuts) > 0 {
+			if err := buildTutorials(files, m, tuts, strs, base, tutIndexTmpl, tutTmpl); err != nil {
+				return err
+			}
+		}
 		for i := range m.Packages {
 			p := &m.Packages[i]
 			if slices.Contains(model.ReservedNames, p.Name) || strings.ContainsAny(p.Name, "/\\") || p.Name == "" {
@@ -243,6 +266,7 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 			pg := base
 			rel := "packages/" + p.Name + "/"
 			pg.P, pg.Self, pg.Alt = p, langRoot(lang)+rel, alts(strs, lang, rel)
+			pg.PkgTuts = tutorialsOf(m, tuts, p.Name, lang)
 			pg.Title, pg.Desc, pg.JSONLD = packageSEO(m, p, t, lang)
 			if err := render(files, pkgTmpl, pg); err != nil {
 				return err
@@ -275,9 +299,9 @@ func Build(m *model.Model, out string, opt Options) (err error) {
 			}
 		}
 	}
-	files["sitemap.xml"] = sitemap(m)
+	files["sitemap.xml"] = sitemap(m, tuts)
 	files["robots.txt"] = robots(m)
-	files["llms.txt"] = llms(m, strs[Langs[0]])
+	files["llms.txt"] = llms(m, strs[Langs[0]], tuts)
 	js, err := json.MarshalIndent(m, "", "  ")
 	if err != nil {
 		return siteErr("%v", err)

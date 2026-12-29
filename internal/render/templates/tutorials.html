@@ -1,0 +1,14 @@
+{{define "content"}}
+<div class="wrap">
+<nav class="crumbs" aria-label="{{t .T "breadcrumb"}}"><ol><li><a href="{{.Home}}">{{.M.Name}}</a></li><li aria-current="page">{{t .T "tut_index_title"}}</li></ol></nav>
+<section class="section catalog" aria-labelledby="h-tutorials">
+<h1 id="h-tutorials">{{t .T "tut_index_title"}}</h1>
+<p class="lede">{{t .T "tut_index_intro"}}</p>
+{{range .TutGroups}}<h2>{{if .ID}}{{catName $.T .ID}}{{else}}{{t $.T "tut_other"}}{{end}}</h2>
+<ul class="tuts">{{range .Tuts}}
+<li><a href="{{.Href}}"{{if .Lang}} lang="{{.Lang}}" hreflang="{{.Lang}}"{{end}}>{{.Title}}</a>{{if .Lang}} <span class="when">({{t $.T (key "tut_in_" .Lang)}})</span>{{end}}
+<p{{if .Lang}} lang="{{.Lang}}"{{end}}>{{.Desc}}</p></li>{{end}}
+</ul>
+{{end}}</section>
+</div>
+{{end}}

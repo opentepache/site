@@ -231,3 +231,20 @@ cat_web: Web & network
 cat_web_desc: HTTP clients, static site generators and sending files over the network.
 cat_security: Security & secrets
 cat_security_desc: "Find and protect secrets: passwords, keys and encrypted files."
+# Tutoriales (debfactory specs/020-tutorials).
+nav_tutorials: tutorials
+man_tutorials: TUTORIALS
+tut_index_title: Tutorials
+tut_index_intro: "How to use the packages in this repository, with commands you can copy. Every command was run with the published package."
+tut_index_seo_title: "Command-line tutorials for Debian and Ubuntu | %s"
+tut_index_seo_desc: "%d step-by-step tutorials for free command-line tools on Debian and Ubuntu, with tested commands and their real output."
+tut_other: Other
+tut_in_en: in English
+tut_in_es: in Spanish
+tut_install: Install the packages of this tutorial
+tut_own: "The first line reads your release from the repository's source file, so that apt installs the %s version even if your distribution has its own."
+tut_tested: "tested with %s"
+tut_updated: reviewed
+tut_facts: "The commands on this page were run with these versions in a clean Debian 13 system."
+tut_terminal: terminal
+tut_output: Output
